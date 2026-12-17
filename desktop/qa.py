@@ -139,7 +139,7 @@ def run(ctl,t,mode,scenario=None,live=False,fixture=''):
   assert '#' not in page.url
   if mode=='upgrade':assert page.input_value('#language')=='en'
   if mode in ('warm','repair'):print(mode,'auto login ready ms',int(1000*(time.monotonic()-started)))
-  app=next((root/'app').glob('0.7.0-*'))
+  app=next((root/'app').glob('0.8.0-*'))
   node=next(p for p in psutil.Process(proc.pid).children() if p.name()=='node.exe')
   assert Path(node.exe()).samefile(app/'runtime/node.exe')
   print(mode,'bundled Node + encrypted account OK')

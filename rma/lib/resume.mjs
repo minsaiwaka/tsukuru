@@ -4,7 +4,7 @@ import {impact} from './impact.mjs'
 import {hash} from './project.mjs'
 import {fileStamp} from './live.mjs'
 import {clip} from './context.mjs'
-const mapFile=/^data\/Map(\d+)\.json$/
+const mapFile=/^data\/Map(\d+)\.(?:json|rxdata|rvdata2)$/i
 const local=new Set(['read_skill','read_attachment','read_result','update_plan','set_goals','plan_production','select_tools',
  'project','inspect_map','pathfind','draft_event','revise_event','draft_link','draft_quest','draft_character','draft_pixel','draft_document',
  'draft_actor','draft_curve','actor_stats','balance_report','simulate_events','verify','knowledge','sprites'])

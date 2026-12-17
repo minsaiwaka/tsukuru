@@ -27,7 +27,7 @@ async function load(url,signal,headers={}){
  return new Promise((resolve,reject)=>{
   const req=request(url,{method:'GET',agent:false,signal:abort,family:4,
    lookup:(host,opts,done)=>done(null,address,4),
-   headers:{'User-Agent':'Tsukuru/0.7.0 (RPG Maker desktop research)','Accept-Encoding':'identity',...headers}},async res=>{
+   headers:{'User-Agent':'Tsukuru/0.8.0 (RPG Maker desktop research)','Accept-Encoding':'identity',...headers}},async res=>{
     try{
      check(res.statusCode===200,'来源返回 HTTP '+res.statusCode+'。')
      check(/^(?:text\/(?:html|plain|markdown)|application\/(?:json|xhtml\+xml|javascript)|text\/javascript)\b/i.test(res.headers['content-type']||''),'网页类型不受支持。')

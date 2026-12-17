@@ -8,6 +8,12 @@
 
 0.7.0 is the first public source snapshot. Earlier entries summarize local Windows builds. The repository starts here, so there are no retroactive tags for those builds.
 
+## 0.8.0
+
+Tsukuru can now create, save and reopen projects in the Windows editions of RPG Maker XP and VX Ace. It can edit map tiles and events, then launch a test copy with **F12**.
+
+Both editors passed the NPC dialogue check. In VX Ace, the agent also corrected the impassable starting terrain. The packaged Windows app repeated both playtests. [Verification details](docs/rgss.md#verified-in-080)
+
 ## 0.7.0
 
 **Preview · 2026-12-17**

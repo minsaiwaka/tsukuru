@@ -37,7 +37,7 @@ function digest(p,ref){
 export function captureProof(p,start){
  const found=new Map()
  for(const row of p.edits.slice(start))for(const file of row.files||[row.file]){
-  const mapId=Number(file.match(/^data\/Map(\d+)\.json$/)?.[1])
+  const mapId=Number(file.match(/^data\/Map(\d+)\.(?:json|rxdata|rvdata2)$/i)?.[1])
   const ref=Number.isInteger(row.cell)?{file,mapId,cell:row.cell}:Number.isInteger(row.encounter)?{file,mapId,encounter:row.encounter}:mapId&&row.eventId?{file,mapId,eventId:row.eventId}:row.recordId?{file,table:row.table,recordId:row.recordId}:{file}
   found.set(JSON.stringify(ref),{...ref,digest:digest(p,ref)})
  }

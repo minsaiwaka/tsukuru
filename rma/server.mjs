@@ -1,4 +1,5 @@
 import {displayState,cellLabels} from './lib/demo-locale.mjs'
+import {createLegacy,availableLegacy} from './lib/rgss-native.mjs'
 import {newMV} from './lib/new-project.mjs'
 import {production} from './lib/production.mjs'
 import {accessControl,autoDeliver} from './lib/access.mjs'
@@ -32,9 +33,9 @@ if(process.argv[2]==='--mcp'){
    msg=JSON.parse(raw)
    if(msg.id===undefined)continue
    let result
-   if(msg.method==='initialize')result={protocolVersion:'2025-06-18',capabilities:{tools:{}},serverInfo:{name:'tsukuru',version:'0.7.0'}}
+   if(msg.method==='initialize')result={protocolVersion:'2025-06-18',capabilities:{tools:{}},serverInfo:{name:'tsukuru',version:'0.8.0'}}
    else if(msg.method==='ping')result={}
-   else if(msg.method==='tools/list')result={tools:definitions(items).map(d=>({name:d.name,description:d.description,inputSchema:d.parameters}))}
+   else if(msg.method==='tools/list')result={tools:definitions(items,p).map(d=>({name:d.name,description:d.description,inputSchema:d.parameters}))}
    else if(msg.method==='tools/call'){
     try{
      const data=await invoke(p,items,msg.params.name,msg.params.arguments||{})
@@ -79,7 +80,7 @@ function workspace(store){
  function delivered(status){
   messages=messages.map(m=>m.owner===sid&&m.delivery==='草稿'?{...m,delivery:status}:m)
  }
- const native={...detect(),favorites:get('local-projects',[]).filter(f=>typeof f==='string'&&fs.existsSync(f))}
+ const native={...detect(),legacy:availableLegacy(),favorites:get('local-projects',[]).filter(f=>typeof f==='string'&&fs.existsSync(f))}
  let stamp='',pendingStamp='',pendingTime=0,lastProbe=0,conflict=false
  const sync=()=>{
   if(project.demo||busy||pending.has(sid)||Date.now()-lastProbe<850)return
@@ -92,7 +93,7 @@ function workspace(store){
    if(conflict)return
    const p=new Project(project.root)
    if(log.length){
-    for(const edit of project.edits)if(edit.file.startsWith('data/')&&p.files.get(edit.file)!==project.files.get(edit.file)){conflict=true;return}
+    for(const edit of project.edits)if(edit.file.toLowerCase().startsWith('data/')&&p.files.get(edit.file)!==project.files.get(edit.file)){conflict=true;return}
     for(const row of log)p.run(row.name,row.args)
    }
    if(p.maps.has(project.focus))p.focus=project.focus
@@ -124,7 +125,7 @@ function workspace(store){
   let nextLog=old?.log||[],warning=''
   if(nextLog.length)try{
    if(old.fingerprint!==fingerprint(p)){
-    check(old.bases&&old.drafts?.length&&old.drafts.every(e=>!e.file.startsWith('data/')||p.files.get(e.file)===old.bases[e.file]),'源文件变化')
+    check(old.bases&&old.drafts?.length&&old.drafts.every(e=>!e.file.toLowerCase().startsWith('data/')||p.files.get(e.file)===old.bases[e.file]),'源文件变化')
    }
    for(const row of nextLog)p.run(row.name,row.args)
   }catch{
@@ -254,10 +255,16 @@ function workspace(store){
     case '/detect':json(detect());return
     case '/editor':json(await runtime(project,'openEditor'));return
     case '/cell':json(cellLabels(project,b.mapId,await invoke(project,[],'inspect_cell',{mapId:b.mapId,x:b.x,y:b.y}),language));return
+    case '/newRGSS':
     case '/newMV':{
      check(typeof b.root==='string'&&b.root&&path.isAbsolute(b.root),'请填写新工程完整路径。')
      check(!path.resolve(b.root).toLowerCase().startsWith(path.resolve(accountBase).toLowerCase()+path.sep),'请在账户目录外创建工程。')
-     load(undefined,newMV(b.root,language));break
+     if(req.url==='/newRGSS'){
+      check(native.legacy.includes(b.version),'Missing RPG Maker installation')
+      const made=await createLegacy(b.version,b.root)
+      load(undefined,made.root)
+     }else load(undefined,newMV(b.root,language))
+     break
     }
     case '/editorPlay':{
      const r=await runtime(project,'start','editor')

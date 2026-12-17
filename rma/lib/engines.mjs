@@ -1,8 +1,11 @@
 // Project detection and capabilities live here, not in the navigation.
+import * as rgss from './rgss-play.mjs'
 import * as mv from './live.mjs'
 export const engines=[
  {version:'MV',label:'RPG Maker MV',marker:'.rpgproject',adapter:mv},
- {version:'MZ',label:'RPG Maker MZ',marker:'.rmmzproject'}
+ {version:'MZ',label:'RPG Maker MZ',marker:'.rmmzproject'},
+ {version:'VXAce',label:'RPG Maker VX Ace',marker:'.rvproj2',adapter:rgss},
+ {version:'XP',label:'RPG Maker XP',marker:'.rxproj',adapter:rgss}
 ]
 export function identify(files){
  const found=engines.filter(e=>files.some(s=>s.toLowerCase().endsWith(e.marker)))

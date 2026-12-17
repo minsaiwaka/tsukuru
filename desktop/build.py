@@ -6,7 +6,7 @@ src=here/'source' if (here/'source').is_dir() else here.parent/'rma'
 deps=here/'deps'
 out=here/'build'
 version=json.loads((src/'package.json').read_text('utf8'))['version']
-files=['server.mjs','package.json','SYSTEM.md','THIRD_PARTY_NOTICES.md','本地账户.md','多模态与平台.md']
+files=['rgss.mjs','server.mjs','package.json','SYSTEM.md','THIRD_PARTY_NOTICES.md','本地账户.md','多模态与平台.md']
 pinned={
  'node.exe':'58E74BF02FC5BBACC41DCB8BEF089961CD5BDDD37830B87784E4FC624D145D1F',
  'ffmpeg.exe':'4989001B5BE5D48018A50F081780702647D11FBE8CFA0C644BFAE09D3A4B29D0',
@@ -26,7 +26,7 @@ def components():
   yield 'licenses/'+name,deps/name
 def source():
  for name in files:yield name,src/name
- for folder,patterns in dict(lib=['*.mjs','bridge.txt','editor.ps1','presentation.txt'],web=['*.js','*.html','*.css','*.svg'],
+ for folder,patterns in dict(lib=['*.mjs','bridge.txt','editor.ps1','rgss-editor.ps1','RgssEditor.cs','rgss-check.rb','presentation.txt'],web=['*.js','*.html','*.css','*.svg'],
    config=['*.mjs','*.cmd'],extensions=['dialogue/plugin.json','dialogue/index.mjs','switches/plugin.json','switches/index.mjs'],
    skills=['rm-battle/SKILL.md','rm-release/SKILL.md','rm-assets/SKILL.md','rm-map-check/SKILL.md','rm-events/SKILL.md','rm-quests/SKILL.md','rm-characters/SKILL.md','rm-balance/SKILL.md','rm-studio/SKILL.md','rm-research/SKILL.md'],
    vendor=['*.mjs','*-LICENSE.txt','references.json','mv-index.json']).items():

@@ -24,7 +24,7 @@ export function mapAction(p,tool,a){
  if(tool==='trace_quest')return traceQuest(p,a)
  if(tool==='inspect_cell')return inspectCell(p,a)
  const m=p.get(a.mapId)
- const edit={file:'data/Map'+String(a.mapId).padStart(3,'0')+'.json',modified:true,x:a.x,y:a.y}
+ const edit={file:p.mapFile(a.mapId),modified:true,x:a.x,y:a.y}
  if(tool==='event_contact'){
   const g=buildMap(p,a.mapId,snapshot(p,a.state)),q=g.all.get(a.eventId)
   guard(q?.page&&inside(m,a.x,a.y),'事件页未激活或玩家位置无效。')
@@ -36,17 +36,19 @@ export function mapAction(p,tool,a){
   guard(page&&e.id===a.eventId,'事件或页码无效。')
   guard(['priorityType','through','trigger'].every(k=>page[k]===a.before[k]),'原始页设置已变化。')
   guard(Object.keys(a.after).some(k=>page[k]!==a.after[k]),'页设置未变化。')
+  if(p.version==='XP'&&a.after.priorityType!=null)guard(a.after.priorityType===2||a.after.priorityType===(page.image?.characterName?1:0),'XP derives priority from its graphic.')
   Object.assign(page,a.after)
   const events=m.events.slice();events[a.eventId]=e
   p.maps.set(a.mapId,{...m,events})
   Object.assign(edit,{page:a.page,eventId:e.id,name:e.name,x:e.x,y:e.y,summary:'P'+a.page+' · 触发 '+page.trigger+' · 优先级 '+page.priorityType+' · 穿透 '+page.through})
  }else{
   guard(tool==='revise_tile'&&inside(m,a.x,a.y),'坐标越界。')
+  if(p.legacy)guard(a.layer<3||p.version==='VXAce'&&a.layer>=4,'Unsupported RGSS layer.')
   const index=(a.layer*m.height+a.y)*m.width+a.x
   guard(m.data[index]===a.before&&a.before!==a.after,'图块旧值不符或未变化。')
   if(a.layer<4){
    guard(Number.isInteger(p.flags(m)?.[a.after])&&a.after<8192,'图块标记缺失或 ID 越界。')
-   guard(a.after===0||[...p.maps.values()].some(t=>t.tilesetId===m.tilesetId&&t.data.indexOf(a.after)>=0&&t.data.indexOf(a.after)<4*t.width*t.height),'仅可引用此图块组已使用的图块。')
+   guard(p.legacy||a.after===0||[...p.maps.values()].some(t=>t.tilesetId===m.tilesetId&&t.data.indexOf(a.after)>=0&&t.data.indexOf(a.after)<4*t.width*t.height),'仅可引用此图块组已使用的图块。')
   }else guard(a.after<=(a.layer===4?15:255),'阴影或区域值超出范围。')
   const data=m.data.slice();data[index]=a.after
   p.maps.set(a.mapId,{...m,data})

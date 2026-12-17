@@ -45,7 +45,7 @@ export const studioTools=[roomTool,...worldTools,stageTool,sceneTool,...mapTools
  tool('draft_plugin','创建独立的游戏 JS 插件，传不带后缀的英文文件名和完整源码。只编译查语法，不执行，不自动启用。',{name:str,source:str},['name','source']),
  tool('draft_document','创建随工程交付的 Markdown 设计稿。适合剧本、人物小传、UI 规格、美术需求、已有音乐引用表和测试清单。',{title:str,content:str},['title','content'])
 ]
-export const editNames=new Set(['revise_costume','revise_picture','stage_portrait','revise_page','revise_tile','revise_dialogue','draft_event','draft_hud','revise_event',...studioTools.filter(t=>t.name.startsWith('draft_')).map(t=>t.name)])
+export const editNames=new Set(['rgss_floor','revise_costume','revise_picture','stage_portrait','revise_page','revise_tile','revise_dialogue','draft_event','draft_hud','revise_event',...studioTools.filter(t=>t.name.startsWith('draft_')).map(t=>t.name)])
 export const studioNames=new Set(studioTools.map(s=>s.name))
 const param=(n,a,b)=>Number.isInteger(n)&&n>=a&&n<=b
 const clean=(s,len=64)=>typeof s==='string'&&s.trim()&&s.length<=len&&!/[\r\n\0]/.test(s)

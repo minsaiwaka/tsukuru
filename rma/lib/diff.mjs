@@ -26,7 +26,7 @@ export function archivePreview(p,index){
   return {title:file+' · #'+row.recordId,changes}
  }
  if(file==='js/plugins/TsukuruHUD.js')return {title:file,changes:[{line:'新增文件',after:testPlugin}]}
- const m=file.match(/^data\/Map(\d+)\.json$/)
+ const m=file.match(/^data\/Map(\d+)\.(?:json|rxdata|rvdata2)$/i)
  check(m,'不支持该文件。')
  const id=+m[1],from=p.base.get(id)?.events?.[eventId],to=p.get(id).events[eventId]
  check(to,'事件不存在。')

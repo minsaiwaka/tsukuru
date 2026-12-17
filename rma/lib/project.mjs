@@ -6,6 +6,7 @@ import {splitLines} from './dialogue.mjs'
 import {owner,accountBase} from './accounts.mjs'
 import {restoreAsset} from './media-files.mjs'
 import {studio,studioNames,sceneCommands} from './studio.mjs'
+import {loadLegacy,legacyMap,legacyOutputs,floor} from './rgss-data.mjs'
 import {identify} from './engines.mjs'
 import fs from 'node:fs'
 import path from 'node:path'
@@ -104,6 +105,8 @@ export class Project{
    check(!this.root.toLowerCase().startsWith(privateBase+path.sep)&&this.root.toLowerCase()!==privateBase,'请选择独立的游戏工程。')
    const markers=dirs(this.root,'')
    this.version=identify(markers)
+   if(['XP','VXAce'].includes(this.version))loadLegacy(this)
+   else{
    const inputs=dirs(this.root,'data')
    check(inputs.includes('System.json')&&inputs.includes('MapInfos.json'),'缺少 data/System.json 或 MapInfos.json。')
    const json=rel=>{
@@ -125,16 +128,18 @@ export class Project{
     this.maps.set(id,m)
    }
    check(this.maps.size,'未找到 MapXXX.json。')
+   }
   }
   this.originalDb={...this.db}
   this.base=new Map(this.maps)
   this.focus=this.maps.has(this.system.startMapId)?this.system.startMapId:this.maps.keys().next().value
   this.edits=[];this.rev=randomUUID()
  }
+ mapFile(id){return this.legacy?legacyMap(this,id):name(id)}
  get(id){const m=this.maps.get(id);check(m,'没有地图 #'+id);return m}
  label(id){return this.infos[id]?.name||this.maps.get(id)?.displayName||name(id).slice(5,-5)}
  flags(m){return this.tiles[m.tilesetId]?.flags}
- overview(){return {title:this.title,version:this.version,demo:this.demo,blank:this.get(this.focus).note==='<TsukuruBlank>',start:[this.system.startMapId,this.system.startX,this.system.startY],
+ overview(){return {...(this.legacy?{spawn:{mapId:this.system.startMapId,x:this.system.startX,y:this.system.startY}}:{}),title:this.title,version:this.version,demo:this.demo,blank:this.get(this.focus).note==='<TsukuruBlank>',start:[this.system.startMapId,this.system.startX,this.system.startY],
   maps:[...this.maps].map(([id,m])=>({id,name:this.label(id),width:m.width,height:m.height,events:rows(m).length})),pending:this.edits}}
  view(id){
   const m=this.get(id),grid=[],g=buildMap(this,id,snapshot(this))
@@ -198,11 +203,11 @@ export class Project{
   const sheets=this.sheets.map(file=>{
    const buf=this.extra.get('img/characters/'+file)||Buffer.alloc(24)
    if(!this.extra.has('img/characters/'+file)){
-    const fd=fs.openSync(path.join(this.root,'img/characters',file),'r')
+    const fd=fs.openSync(this.legacy?this.sheetPaths.get(file):path.join(this.root,'img/characters',file),'r')
     try{fs.readSync(fd,buf,0,24,0)}finally{fs.closeSync(fd)}
    }
    if(buf.toString('hex',0,8)!=='89504e470d0a1a0a'||buf.toString('ascii',12,16)!=='IHDR')return {file,error:'PNG 头异常'}
-   const single=/^[!$]*\$/.test(file),w=buf.readUInt32BE(16),h=buf.readUInt32BE(20),x=w/(single?3:12),y=h/(single?4:8)
+   const xp=this.version==='XP',single=xp||/^[!$]*\$/.test(file),w=buf.readUInt32BE(16),h=buf.readUInt32BE(20),x=w/(xp?4:single?3:12),y=h/(single?4:8)
    return {file,single,size:[w,h],frame:[x,y],error:!x||!y||!Number.isInteger(x)||!Number.isInteger(y)?'无法整除，请核对 $ 前缀及帧尺寸':null}
   })
   const issues=sheets.filter(s=>s.error)
@@ -228,6 +233,10 @@ export class Project{
   check(typeof a.name==='string'&&a.name.trim().length>0&&a.name.length<=80,'请指定简短事件名。')
   let summary
   if(npc){
+   if(this.legacy){
+    check(!scene&&(!a.choices||a.choices.length<=4),'RGSS supports up to four choices.')
+    if(this.version==='XP')check(!a.characterIndex,'XP uses one character per sheet.')
+   }
    const list=scene?sceneCommands(this,a):talk(a.text,this.version==='MZ',a.name)
    if(a.choices?.length){
     check(Array.isArray(a.choices)&&a.choices.length>=2&&a.choices.length<=6,'需要 2–6 个选项。')
@@ -261,13 +270,14 @@ export class Project{
    pages.push(page([cmd(201,0,0,a.toMap,a.toX,a.toY,0,0)],{priorityType:0,trigger:1}))
    summary='玩家接触 → #'+a.toMap+' ('+a.toX+', '+a.toY+')'
   }
+  if(this.version==='XP'&&!a.character)for(const pg of pages)pg.priorityType=0
   for(const p of pages)check(validateCommandList(p.list).length===0,'指令未闭合。')
   const eventId=Math.max(1,m.events.length)
   check(eventId<=999&&m.events.every((e,i)=>!e||e.id===i),'事件 ID 不符合安全追加条件。')
   const next={...m,events:m.events.slice()}
   next.events[eventId]={id:eventId,x:a.x,y:a.y,name:a.name.trim(),note:'',pages}
   this.maps.set(id,next);this.focus=id;this.rev=randomUUID();this.route=null
-  const item={file:name(id),eventId,x:a.x,y:a.y,name:a.name,summary}
+  const item={file:this.mapFile(id),eventId,x:a.x,y:a.y,name:a.name,summary}
   this.edits.push(item);return item
  }
  revise(a){
@@ -295,26 +305,27 @@ export class Project{
   check(!validateCommandList(list).length,'原页有结构错误，需先修复。')
   const next={...m,events:m.events.slice()};next.events[e.id]=e
   this.maps.set(a.mapId,next);this.focus=a.mapId;this.rev=randomUUID()
-  const edit={file:name(a.mapId),eventId:e.id,name:e.name,x:e.x,y:e.y,modified:true,summary:'P'+pageNo+' L'+(i+1)+' · '+summary}
+  const edit={file:this.mapFile(a.mapId),eventId:e.id,name:e.name,x:e.x,y:e.y,modified:true,summary:'P'+pageNo+' L'+(i+1)+' · '+summary}
   this.edits.push(edit);return edit
  }
  changed(){return [...this.maps].filter(([id,m])=>m!==this.base.get(id))}
  verify(){
   const maps=this.changed().map(([id,m])=>{
    const diff=diffMaps(this.base.get(id),m)
-   const ok=diff.events.edited.every(e=>this.edits.some(r=>r.modified&&r.eventId===e&&r.file===name(id)))
+   const ok=diff.events.edited.every(e=>this.edits.some(r=>r.modified&&r.eventId===e&&r.file===this.mapFile(id)))
    const expected=new Map(this.painted?.get(id))
-   for(const r of this.edits)if(r.file===name(id)&&Number.isInteger(r.cell)&&!this.painted?.has(id))expected.set(r.cell,r.after)
+   for(const r of this.edits)if(r.file===this.mapFile(id)&&Number.isInteger(r.cell)&&!this.painted?.has(id))expected.set(r.cell,r.after)
    const original=this.base.get(id).data
    check(m.data.length===original.length&&m.data.every((v,i)=>v===(expected.has(i)?expected.get(i):original[i])),'存在未声明的地图图层修改。')
    check(!diff.sizeChanged&&!diff.events.removed.length&&!diff.events.moved.length&&ok,'存在预期以外的变化。')
-   return {file:name(id),added:diff.events.added,edited:diff.events.edited,cells:diff.changedCells.length}
+   return {file:this.mapFile(id),added:diff.events.added,edited:diff.events.edited,cells:diff.changedCells.length}
   })
   const playability=this.edits.filter(r=>r.quest).map(r=>proveQuest(this,r.quest))
   return {maps,playability,tables:this.changedTables(),extra:[...this.extra.keys()],plugin:this.hud,scan:this.scan(),status:'静态检查，未运行游戏。'}
  }
  changedTables(){return Object.keys(this.db).filter(t=>this.db[t]!==this.originalDb[t])}
  outputs(){
+  if(this.legacy)return legacyOutputs(this)
   const files=new Map(this.extra)
   for(const [id,m] of this.changed())files.set(name(id),JSON.stringify(m))
   for(const table of this.changedTables())files.set('data/'+table+'.json',JSON.stringify(this.db[table]))
@@ -322,6 +333,10 @@ export class Project{
   return files
  }
  run(tool,a={}){
+  if(this.legacy){
+   if(tool==='rgss_floor')return floor(this,a)
+   check(['project','inspect_cell','inspect_map','audit','sprites','pathfind','draft_event','revise_event','verify','trace_quest','event_contact','revise_page','revise_tile','map_grid','review_story'].includes(tool),'This tool does not support RGSS projects.')
+  }
   if(tool==='_materialize')return restoreAsset(this,a)
   if(studioNames.has(tool))return studio(this,tool,a)
   switch(tool){

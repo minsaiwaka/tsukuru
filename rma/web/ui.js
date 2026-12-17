@@ -195,6 +195,20 @@ function openProject(){
   const b=document.createElement('button');b.className='link';b.textContent='↳ '+f.split(/[\\/]/).slice(-2).join(' / ');b.onclick=()=>go(f)
   $('dialogBody').append(b)
  }
+ if(S.native.legacy?.length){
+  for(const version of S.native.legacy){
+   const button=document.createElement('button')
+   button.textContent=tr4('新建 ','New ','新規 ','새 ')+(version==='VXAce'?'VX Ace':'XP')
+   button.onclick=async()=>{
+    const root=$('rootIn').value.trim().replace(/^"|"$/g,'')
+    if(!root||root===S.root){$('rootIn').focus();$('rootIn').select();$('openError').textContent=tr4('输入新文件夹的完整路径','Enter a new folder path','新規フォルダのフルパスを入力','새 폴더 경로를 입력하세요');return}
+    button.disabled=true
+    try{S=await post('newRGSS',{root,version});modal.close();render();prompt.value=''}
+    catch(e){if($('openError'))$('openError').textContent=e.message}finally{button.disabled=false}
+   }
+   $('demo').after(button)
+  }
+ }
  if(S.native.editor){
   $('demo').insertAdjacentHTML('afterend','<button id="newMV">'+tr4('新建 MV','New MV','MV 新規','새 MV')+'</button>')
   action('newMV',async()=>{
@@ -206,7 +220,7 @@ function openProject(){
   })
  }
  action('demo',()=>go(''))
- action('load',()=>{const value=$('rootIn').value.trim().replace(/^"|"$/g,'').replace(/[\\/][^\\/]+\.rpgproject$|[\\/][^\\/]+\.rmmzproject$/i,'');if(value)go(value);else $('openError').textContent=uiText('请先选取一个工程。')})
+ action('load',()=>{const value=$('rootIn').value.trim().replace(/^"|"$/g,'').replace(/[\\/][^\\/]+\.(?:rpgproject|rmmzproject|rxproj|rvproj2)$/i,'');if(value)go(value);else $('openError').textContent=uiText('请先选取一个工程。')})
  action('pick',async()=>{try{const v=await post('pick');if(v.root)go(v.root)}catch(e){$('openError').textContent=e.message}})
 }
 function settings(){modelSettings('chat')}
@@ -474,6 +488,14 @@ action('apply',()=>{
  action('yesApply',()=>{modal.close();update('apply',{rev,intent:'save-reviewed-draft'})})
 })
 action('connect',async()=>{
+ if(['XP','VXAce'].includes(S.info.version)){
+  const enabled=S.native.legacy?.includes(S.info.version)
+  popup('<h2>'+esc(S.engine.label)+'</h2><p>'+esc(S.info.title)+'</p>'+(enabled?'<div class="buttons"><button id="nativeEditor">'+tr4('打开编辑器','Open editor','エディターを開く','편집기 열기')+'</button><button id="editorPlay" class="primary">F12 · '+tr4('试玩副本','Test copy','テストプレイ','테스트 플레이')+'</button></div>':'<p>'+tr4('未找到编辑器','Editor not found','未検出','편집기 없음')+'</p>'))
+  if(!enabled)return
+  action('nativeEditor',async()=>{modal.close();try{const r=await post('editor');toast(r.title)}catch(e){toast(e.message)}})
+  action('editorPlay',async()=>{const b=$('editorPlay');b.disabled=true;try{const r=await post('editorPlay');modal.close();toast(r.summary)}catch(e){toast(e.message)}finally{b.disabled=false}})
+  return
+ }
  const ready=S.engine.actions.includes('play')
  let recent=''
  try{recent=(await post('detect')).recent}catch{}

@@ -7,10 +7,10 @@
 </p>
 <h1 align="center">Tsukuru</h1>
 <p align="center"><strong>面向 RPG Maker 的游戏制作 Agent</strong><br>
-目前已在 Windows 上使用 RPG Maker MV 进行实机验证。</p>
+已在 Windows 上使用 RPG Maker MV、VX Ace 和 XP 实测。</p>
 <p align="center">
   <a href="#快速开始">快速开始</a> ·
-  <a href="#在-mv-里试玩">在 MV 里试玩</a> ·
+  <a href="#实机验证范围">实机验证范围</a> ·
   <a href="#模型设置">模型设置</a> ·
   <a href="docs/windows.md">构建桌面端</a> ·
   <a href="CHANGELOG.zh-CN.md">更新日志</a>
@@ -22,7 +22,7 @@ Tsukuru 会读工程里的地图、图块通行标记和事件页。你可以让
 
 ![Tsukuru 内置演示工程，右侧显示地图和事件坐标](docs/workspace.png)
 
-**0.7.0 预览版**　支持从本机模板新建 MV 工程、逐格查看图层，还能在编辑器里按步骤试玩任务。[本版更新与已知问题](CHANGELOG.zh-CN.md#070)
+**0.8.0 预览版** 支持从 XP 和 VX Ace 编辑器新建工程、修改地图和事件，在试玩中核对 NPC 对话。 [本版更新与已知问题](CHANGELOG.zh-CN.md#080)
 
 ## 快速开始
 
@@ -42,7 +42,7 @@ node .\rma\server.mjs --demo
 
 查看演示工程无需安装 RPG Maker，也无需接入模型。按 **Ctrl+C** 关闭本地服务。
 
-要处理自己的游戏，点「打开工程」，选择 `.rpgproject` 或 `.rmmzproject` 文件。标准权限下先看草稿，再决定是否写回。完全权限允许自动修改当前工程。
+要处理自己的游戏，点「打开工程」，选择 `.rxproj`, `.rvproj2`, `.rpgproject` 或 `.rmmzproject` 文件。标准权限下先看草稿，再决定是否写回。完全权限允许自动修改当前工程。
 
 ## 可以这样问
 
@@ -65,12 +65,20 @@ node .\rma\server.mjs --demo
 
 项目知识库支持文件夹、双向链接和 Markdown 导出。任务归档里可以查工具结果和模型接口返回的用量。
 
-## 在 MV 里试玩
+## 实机验证范围
 
 | 版本 | 验证范围 |
 | --- | --- |
 | RPG Maker MV 1.6.1 | 在 Windows 上用编辑器打开工程，实际试玩并核对了移动、碰撞和事件触发。 |
 | RPG Maker MZ | 仅测试了工程文件读写，尚未验证 MZ 编辑器和运行时。 |
+| RPG Maker XP | Tsukuru 在出生点旁触发了守卫的对话。打包版复测时，角色走了 8 格，找到另一名守卫并读回台词。 |
+| RPG Maker VX Ace | Tsukuru 发现出生点四面都是水，改铺草地后确认可以通行，并触发了 Mira 的对话。 |
+
+### XP / VX Ace
+
+这次测试中，Tsukuru 自主调用两款 Windows 编辑器，新建、保存并重新打开工程，再按 **F12** 试玩临时副本。副本中的 Ruby 脚本从「新游戏」进入地图，记录实际触发的事件和台词。[查看实测过程与范围](docs/rgss.md#verified-in-080)
+
+### 在 MV 里试玩
 
 先保存 RPG Maker 里正在编辑的内容。Steam 版需要先启动 Steam。找不到 MV 时，在启动服务前将 `RMA_MV_HOME` 设为包含 `RPGMV.exe` 的目录。
 

@@ -59,7 +59,7 @@ export async function executeTurn({project,tools,dispatch,text,history,system,se
   const def=defs.get(name)
   const rule=lookup(s,name,args,project)
   const {edit,external,fp,cached}=rule
-  if(!preError&&name==='verify'&&s.verified?.count===project.edits.length)return s.verified.value
+  if(!preError&&name==='verify'&&s.verified?.count===project.edits.length&&(!project.legacy||s.verified.revision===project.rev))return s.verified.value
   s.calls++
   phase(name==='verify'?'verify':rule.kind==='control'?'plan':rule.kind==='read'?'observe':'execute')
   const command=name+'('+clip(JSON.stringify(args),360)+')'
@@ -75,7 +75,7 @@ export async function executeTurn({project,tools,dispatch,text,history,system,se
   let result
   if(edit&&!s.originalIssues&&!preError)s.originalIssues=project.scan(Infinity).issues
   const previous=s.externalLog[fp]
-  const reuse=external&&previous&&!['live_walk','live_quest','live_start','live_input'].includes(name)
+  const reuse=external&&previous&&!['live_walk','live_quest','live_start','live_input','rgss_playtest','rgss_save'].includes(name)
   if(def&&external&&!preError&&!reuse&&!cached){s.effect=name;persist()}
   try{
    check(!preError,preError)
@@ -104,7 +104,7 @@ export async function executeTurn({project,tools,dispatch,text,history,system,se
   }catch(e){result={error:String(e.message||e)}}
   signal?.throwIfAborted()
   s.effect=null
-  if(external&&def&&!preError&&!cached&&!reuse&&!['live_walk','live_quest','live_start','live_input'].includes(name))s.externalLog[fp]=result
+  if(external&&def&&!preError&&!cached&&!reuse&&!['live_walk','live_quest','live_start','live_input','rgss_playtest','rgss_save'].includes(name))s.externalLog[fp]=result
   if(name==='live_quest'&&!preError){retainChecks(s,args,result);trackPlay(s,project,args,result)}
   if(!preError)settle(s,rule,result,project)
   if(name==='update_plan')s.planError=!!result?.error
@@ -119,7 +119,7 @@ export async function executeTurn({project,tools,dispatch,text,history,system,se
     })
     Object.assign(result.scan,{introduced:added.length,existing:current.length-added.length,newIssues:added.slice(0,8)})
    }
-   s.verified={count:project.edits.length,value:result}
+   s.verified={count:project.edits.length,value:result,...(project.legacy?{revision:project.rev}:{})}
   }
   recordEvidence(s,name,result,rule,id,project)
   const brief=preError||summary(name,result)

@@ -46,7 +46,7 @@ export function openBrowser(url){
  child.unref()
 }
 export async function pickFolder(){
- const script='Add-Type -AssemblyName System.Windows.Forms; $d=New-Object System.Windows.Forms.OpenFileDialog; $d.Title="RPG Maker MV / MZ"; $d.Filter="RPG Maker|*.rpgproject;*.rmmzproject"; if($d.ShowDialog() -eq "OK"){[Console]::OutputEncoding=[Text.Encoding]::UTF8;[Console]::Write([IO.Path]::GetDirectoryName($d.FileName))}'
+ const script='Add-Type -AssemblyName System.Windows.Forms; $d=New-Object System.Windows.Forms.OpenFileDialog; $d.Title="RPG Maker"; $d.Filter="RPG Maker|*.rpgproject;*.rmmzproject;*.rvproj2;*.rxproj"; if($d.ShowDialog() -eq "OK"){[Console]::OutputEncoding=[Text.Encoding]::UTF8;[Console]::Write([IO.Path]::GetDirectoryName($d.FileName))}'
  try{
   const {stdout}=await exec('powershell.exe',['-NoProfile','-STA','-Command',script],{windowsHide:true,timeout:120000})
   return stdout.trim()

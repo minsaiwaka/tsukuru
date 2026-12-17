@@ -7,10 +7,10 @@
 </p>
 <h1 align="center">Tsukuru</h1>
 <p align="center"><strong>An AI agent for RPG Maker.</strong><br>
-Tested with RPG Maker MV on Windows.</p>
+Tested on Windows with RPG Maker MV, VX Ace and XP.</p>
 <p align="center">
   <a href="#quick-start">Quick start</a> ·
-  <a href="#playtesting-in-mv">MV playtesting</a> ·
+  <a href="#playtest-coverage">Playtest coverage</a> ·
   <a href="#models">Models</a> ·
   <a href="docs/windows.md">Windows build</a> ·
   <a href="CHANGELOG.md">Changelog</a>
@@ -22,7 +22,7 @@ Tsukuru reads the map, tileset flags and event pages in your project. Ask it to 
 
 ![Tsukuru with the built-in demo map open and a question about reaching the newsstand](docs/workspace.png)
 
-**0.7.0 preview** &nbsp; Create a blank MV project, inspect a tile stack and run a quest through the MV editor. [Changes and known issues](CHANGELOG.md#070)
+**0.8.0 preview** Create an XP or VX Ace project in the Windows editor and check a conversation in a live playtest. [Changes and known issues](CHANGELOG.md#080)
 
 ## Quick start
 
@@ -42,7 +42,7 @@ node .\rma\server.mjs --demo
 
 The demo works without an RPG Maker installation. You can inspect it before connecting a model. Press **Ctrl+C** in the terminal to stop the server.
 
-For your own game, choose **Open project** and select the `.rpgproject` or `.rmmzproject` file. Standard mode keeps edits in a draft until you apply them. Full access allows automatic changes to the current project.
+For your own game, choose **Open project** and select the `.rxproj`, `.rvproj2`, `.rpgproject` or `.rmmzproject` file. Standard mode keeps edits in a draft until you apply them. Full access allows automatic changes to the current project.
 
 ## What you can ask
 
@@ -65,12 +65,20 @@ Play the route in the MV editor | live_quest
 
 Project notes support folders, links, backlinks and Markdown export. Task history keeps the tool results and the token counts reported by the provider.
 
-## Playtesting in MV
+## Playtest coverage
 
 | Version | What we tested |
 | --- | --- |
 | RPG Maker MV 1.6.1 | We opened projects in the editor and checked movement, collisions and event triggers during playtests on Windows. |
 | RPG Maker MZ | Tests covered reading and writing project files only. The MZ editor and runtime remain untested. |
+| RPG Maker XP | The agent triggered the guard’s dialogue at the starting point. On a second run, the Windows build walked eight tiles to another guard and read back his line. |
+| RPG Maker VX Ace | Tsukuru found the player stranded on water, replaced it with grass and verified that talking to Mira opened her dialogue. |
+
+### XP / VX Ace
+
+Tsukuru created and saved both projects in the Windows editors, reopened them and pressed **F12** to playtest temporary copies. A Ruby script started a new game and recorded the dialogue. [Test results and limits](docs/rgss.md#verified-in-080)
+
+### Playtesting in MV
 
 Save any open edits in RPG Maker first. For the Steam edition, start Steam. If Tsukuru can't locate MV, point `RMA_MV_HOME` at the folder containing `RPGMV.exe` before starting the server.
 

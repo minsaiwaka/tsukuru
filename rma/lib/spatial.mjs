@@ -29,6 +29,7 @@ export function adjacent(m,x,y,d){
 }
 function tileList(m,x,y){
  const i=y*m.width+x,n=m.width*m.height
+ if(m.rgss)return [m.data[i+2*n],m.data[i+n],m.data[i]]
  return [m.data[i+3*n],m.data[i+2*n],m.data[i+n],m.data[i]]
 }
 function tileFlag(flags,id){
@@ -36,8 +37,18 @@ function tileFlag(flags,id){
  if(!flags||!Number.isInteger(id)||!Number.isInteger(flags[id]))return null
  return flags[id]
 }
+function xpMask(stack){
+ let mask=0
+ for(const f of stack){
+  if(f===null)return null
+  mask|=f&15
+  if(!(f&16)||mask===15)break
+ }
+ return mask
+}
 export function passage(m,flags,x,y,d){
  if(!inside(m,x,y)||!dirs.includes(d)||!flags)return null
+ if(m.rgss==='XP')return can(xpMask(tileList(m,x,y).map(t=>tileFlag(flags,t))),d)
  for(const id of tileList(m,x,y)){
   const f=tileFlag(flags,id)
   if(f===null)return null
@@ -72,15 +83,16 @@ export function buildMap(p,id,state){
   const tiles=tileList(m,x,y),stack=[]
   const row=(tileId,source)=>({tileId,...source,flag:tileFlag(flags,tileId)})
   for(const q of events(x,y))if(!q.through&&q.priority===0&&q.tile>0)stack.push(row(q.tile,{eventId:q.id}))
-  const layers=tiles.map((t,i)=>row(t,{layer:3-i}))
+  const layers=tiles.map((t,i)=>row(t,{layer:tiles.length-1-i}))
   stack.push(...layers)
   const first=stack.find(t=>t.flag===null||!(t.flag&16))
-  const mask=!first?15:first.flag===null?null:first.flag&15
+  const mask=m.rgss==='XP'?xpMask(stack.map(t=>t.flag)):!first?15:first.flag===null?null:first.flag&15
   const props=layers.reduce((a,t)=>a|(t.flag||0),0)
   return {mask,first,stack,layers,props}
  }
  const mask=(x,y)=>{
   if(!inside(m,x,y)||!flags)return null
+  if(m.rgss==='XP')return cell(x,y).mask
   for(const q of events(x,y))if(!q.through&&q.priority===0&&q.tile>0){
    const f=tileFlag(flags,q.tile)
    if(f===null)return null

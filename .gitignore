@@ -27,6 +27,10 @@ node_modules/
 **/.state/
 *.rpgproject
 *.rmmzproject
+*.rvproj2
+*.rxproj
+*.rxdata
+*.rvdata2
 *.rpgsave
 *.rmmzsave
 *.sqlite*

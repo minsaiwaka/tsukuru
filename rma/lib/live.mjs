@@ -36,12 +36,12 @@ export async function openEditor(p){
 export function fileStamp(p,excludeMaps=false){
  if(!p.root)return ''
  const parts=[]
- for(const d of ['data','js','js/plugins','img/characters','img/pictures','img/faces','img/system','img/tilesets','img/parallaxes','img/animations','movies','img/battlebacks1','img/battlebacks2','img/titles1','img/titles2','img/enemies','img/sv_enemies','img/sv_actors','audio/bgm','audio/bgs','audio/me','audio/se']){
+ for(const d of p.legacy?['Data','Graphics/Characters','.']:['data','js','js/plugins','img/characters','img/pictures','img/faces','img/system','img/tilesets','img/parallaxes','img/animations','movies','img/battlebacks1','img/battlebacks2','img/titles1','img/titles2','img/enemies','img/sv_enemies','img/sv_actors','audio/bgm','audio/bgs','audio/me','audio/se']){
   const base=path.join(p.root,d)
   if(!fs.existsSync(base))continue
   for(const f of fs.readdirSync(base,{withFileTypes:true})){
-   if(excludeMaps&&d==='data'&&/^Map\d+\.json$/i.test(f.name))continue
-   if(!f.isFile()||!/\.(json|png|js|ogg|m4a)$/i.test(f.name))continue
+   if(excludeMaps&&d.toLowerCase()==='data'&&/^Map\d+\.(?:json|rvdata2|rxdata)$/i.test(f.name))continue
+   if(!f.isFile()||!/\.(json|png|js|ogg|m4a|rvdata2|rxdata|ini|rxproj|rvproj2)$/i.test(f.name))continue
    const stat=fs.statSync(path.join(base,f.name))
    parts.push(d,f.name,stat.size,stat.mtimeMs)
   }
