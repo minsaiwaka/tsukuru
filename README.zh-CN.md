@@ -6,7 +6,8 @@
   <img src="rma/web/Tsukuru.svg" width="64" height="64" alt="">
 </p>
 <h1 align="center">Tsukuru</h1>
-<p align="center"><strong>面向 RPG Maker MV 和 MZ 的游戏制作 Agent</strong></p>
+<p align="center"><strong>面向 RPG Maker 的游戏制作 Agent</strong><br>
+目前已在 Windows 上使用 RPG Maker MV 进行实机验证。</p>
 <p align="center">
   <a href="#快速开始">快速开始</a> ·
   <a href="#在-mv-里试玩">在 MV 里试玩</a> ·
@@ -66,12 +67,10 @@ node .\rma\server.mjs --demo
 
 ## 在 MV 里试玩
 
-| 功能 | MV | MZ |
-| --- | :---: | :---: |
-| 读取地图和数据库 | 支持 | 支持 |
-| 起草事件、检查引用 | 支持 | 支持 |
-| 从本机模板新建工程 | 支持 | — |
-| 打开编辑器并操作试玩 | 预览 | — |
+| 版本 | 验证范围 |
+| --- | --- |
+| RPG Maker MV 1.6.1 | 在 Windows 上用编辑器打开工程，实际试玩并核对了移动、碰撞和事件触发。 |
+| RPG Maker MZ | 仅测试了工程文件读写，尚未验证 MZ 编辑器和运行时。 |
 
 先保存 RPG Maker 里正在编辑的内容。Steam 版需要先启动 Steam。找不到 MV 时，在启动服务前将 `RMA_MV_HOME` 设为包含 `RPGMV.exe` 的目录。
 

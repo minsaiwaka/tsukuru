@@ -6,7 +6,8 @@
   <img src="rma/web/Tsukuru.svg" width="64" height="64" alt="">
 </p>
 <h1 align="center">Tsukuru</h1>
-<p align="center"><strong>RPGツクールMV・MZ向けのAIエージェント</strong></p>
+<p align="center"><strong>RPGツクール向けのAIエージェント</strong><br>
+現在、Windows 版 RPGツクールMV で動作を確認しています。</p>
 <p align="center">
   <a href="#クイックスタート">クイックスタート</a> ·
   <a href="#mvでのテストプレイ">MVでのテストプレイ</a> ·
@@ -66,12 +67,10 @@ MV エディターからテストプレイする | live_quest
 
 ## MVでのテストプレイ
 
-| 機能 | MV | MZ |
-| --- | :---: | :---: |
-| マップ・データベースの読み込み | 対応 | 対応 |
-| イベントの下書きと参照の確認 | 対応 | 対応 |
-| インストール済みのテンプレートから新規作成 | 対応 | — |
-| エディターの起動とテストプレイ操作 | プレビュー | — |
+| バージョン | 検証範囲 |
+| --- | --- |
+| RPG Maker MV 1.6.1 | Windows 版のエディターでプロジェクトを開き、テストプレイで移動、衝突判定、イベントの起動を確認しました。 |
+| RPG Maker MZ | プロジェクトファイルの読み書きのみ確認しました。MZ のエディターとランタイムは未検証です。 |
 
 ツクールで編集中の内容を保存してください。Steam 版では先に Steam を起動します。MV が見つからない場合は `RMA_MV_HOME` に `RPGMV.exe` があるフォルダーを指定してから起動します。
 

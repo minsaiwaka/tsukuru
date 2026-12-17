@@ -6,7 +6,8 @@
   <img src="rma/web/Tsukuru.svg" width="64" height="64" alt="">
 </p>
 <h1 align="center">Tsukuru</h1>
-<p align="center"><strong>RPG Maker MV와 MZ를 위한 AI 에이전트</strong></p>
+<p align="center"><strong>RPG Maker를 위한 AI 에이전트</strong><br>
+현재 Windows용 RPG Maker MV에서 동작을 확인했습니다.</p>
 <p align="center">
   <a href="#빠른-시작">빠른 시작</a> ·
   <a href="#mv-플레이-테스트">MV 플레이 테스트</a> ·
@@ -66,12 +67,10 @@ MV 에디터에서 경로 테스트하기 | live_quest
 
 ## MV 플레이 테스트
 
-| 기능 | MV | MZ |
-| --- | :---: | :---: |
-| 맵과 데이터베이스 읽기 | 지원 | 지원 |
-| 이벤트 초안과 참조 확인 | 지원 | 지원 |
-| 설치된 템플릿으로 프로젝트 만들기 | 지원 | — |
-| 에디터 실행과 플레이 테스트 조작 | 미리 보기 | — |
+| 버전 | 검증 범위 |
+| --- | --- |
+| RPG Maker MV 1.6.1 | Windows에서 에디터로 프로젝트를 열고 플레이 테스트를 통해 이동, 충돌 판정, 이벤트 실행을 확인했습니다. |
+| RPG Maker MZ | 프로젝트 파일 읽기와 쓰기만 테스트했습니다. MZ 에디터와 런타임은 아직 검증하지 않았습니다. |
 
 RPG Maker에서 편집 내용을 먼저 저장하세요. Steam 버전은 Steam을 먼저 실행하세요. MV를 찾지 못하면 `RMA_MV_HOME`에 `RPGMV.exe`가 있는 폴더를 지정한 뒤 서버를 실행하세요.
 

@@ -6,7 +6,8 @@
   <img src="rma/web/Tsukuru.svg" width="64" height="64" alt="">
 </p>
 <h1 align="center">Tsukuru</h1>
-<p align="center"><strong>An AI agent for RPG Maker MV and MZ.</strong></p>
+<p align="center"><strong>An AI agent for RPG Maker.</strong><br>
+Tested with RPG Maker MV on Windows.</p>
 <p align="center">
   <a href="#quick-start">Quick start</a> ·
   <a href="#playtesting-in-mv">MV playtesting</a> ·
@@ -66,12 +67,10 @@ Project notes support folders, links, backlinks and Markdown export. Task histor
 
 ## Playtesting in MV
 
-| Feature | MV | MZ |
-| --- | :---: | :---: |
-| Read maps and database entries | Yes | Yes |
-| Draft events and check references | Yes | Yes |
-| Create a blank project from the installed template | Yes | — |
-| Start the editor and control a playtest | Preview | — |
+| Version | What we tested |
+| --- | --- |
+| RPG Maker MV 1.6.1 | We opened projects in the editor and checked movement, collisions and event triggers during playtests on Windows. |
+| RPG Maker MZ | Tests covered reading and writing project files only. The MZ editor and runtime remain untested. |
 
 Save any open edits in RPG Maker first. For the Steam edition, start Steam. If Tsukuru can't locate MV, point `RMA_MV_HOME` at the folder containing `RPGMV.exe` before starting the server.
 

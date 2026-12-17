@@ -32,7 +32,9 @@
 
 ### Known issues
 
-The latest full quest run on the furnished map stopped during interaction checks. The earlier route passed on a simpler layout. The updated facing check still needs a complete MV run. Custom battle menus and some scripted movement may require manual play. MZ support covers project files and static checks.
+The latest full quest run on the furnished map stopped during interaction checks. The earlier route passed on a simpler layout. The updated facing check still needs a complete MV run. Custom battle menus and some scripted movement may require manual play.
+
+We tested the editor and runtime with RPG Maker MV 1.6.1 on Windows. MZ tests covered project files only.
 
 ## 0.6.0
 
