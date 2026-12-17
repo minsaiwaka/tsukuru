@@ -6,8 +6,7 @@
   <img src="rma/web/Tsukuru.svg" width="64" height="64" alt="">
 </p>
 <h1 align="center">Tsukuru</h1>
-<p align="center"><strong>RPGツクール向けのAIエージェント</strong><br>
-Windows 版の RPGツクールMV、VX Ace、XP で動作を確認しました。</p>
+<p align="center"><strong>RPGツクール向けのAIエージェント</strong></p>
 <p align="center">
   <a href="#クイックスタート">クイックスタート</a> ·
   <a href="#動作確認の範囲">動作確認の範囲</a> ·

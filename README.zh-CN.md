@@ -6,8 +6,7 @@
   <img src="rma/web/Tsukuru.svg" width="64" height="64" alt="">
 </p>
 <h1 align="center">Tsukuru</h1>
-<p align="center"><strong>面向 RPG Maker 的游戏制作 Agent</strong><br>
-已在 Windows 上使用 RPG Maker MV、VX Ace 和 XP 实测。</p>
+<p align="center"><strong>面向 RPG Maker 的游戏制作 Agent</strong></p>
 <p align="center">
   <a href="#快速开始">快速开始</a> ·
   <a href="#实机验证范围">实机验证范围</a> ·

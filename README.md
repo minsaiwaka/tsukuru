@@ -6,8 +6,7 @@
   <img src="rma/web/Tsukuru.svg" width="64" height="64" alt="">
 </p>
 <h1 align="center">Tsukuru</h1>
-<p align="center"><strong>An AI agent for RPG Maker.</strong><br>
-Tested on Windows with RPG Maker MV, VX Ace and XP.</p>
+<p align="center"><strong>An AI agent for RPG Maker.</strong></p>
 <p align="center">
   <a href="#quick-start">Quick start</a> ·
   <a href="#playtest-coverage">Playtest coverage</a> ·

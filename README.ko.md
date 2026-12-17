@@ -6,8 +6,7 @@
   <img src="rma/web/Tsukuru.svg" width="64" height="64" alt="">
 </p>
 <h1 align="center">Tsukuru</h1>
-<p align="center"><strong>RPG Maker를 위한 AI 에이전트</strong><br>
-Windows용 RPG Maker MV, VX Ace, XP에서 동작을 확인했습니다.</p>
+<p align="center"><strong>RPG Maker를 위한 AI 에이전트</strong></p>
 <p align="center">
   <a href="#빠른-시작">빠른 시작</a> ·
   <a href="#테스트-범위">테스트 범위</a> ·
