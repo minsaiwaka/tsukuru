@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-labelledby="name" shape-rendering="geometricPrecision">
+  <title id="name">Tsukuru</title>
+  <g fill="none" stroke="#101010" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+    <polygon points="4,14 24,3 44,14 24,25"/>
+    <polyline points="4,14 4,22 17,29.2 17,41 24,45 31,41 31,29.2 44,22 44,14"/>
+    <polyline points="24,25 24,45"/>
+    <polyline points="14,19.5 34,8.5"/>
+  </g>
+</svg>

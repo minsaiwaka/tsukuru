@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="/Tsukuru.svg" type="image/svg+xml"><title>Tsukuru · RPG Maker Agent</title><link rel="stylesheet" href="/style.css"><script src="/i18n.js" defer></script><script src="/workspace.js" defer></script><script src="/media.js" defer></script><script src="/account.js" defer></script><script src="/ui.js" defer></script><script src="/production.js" defer></script></head>
+<body class="hideRight locked"><section id="loginPage"></section>
+<aside id="left">
+<div class="brand"><img src="/Tsukuru.svg" width="24" height="24" alt=""><div>Tsukuru</div><button id="collapse" aria-label="收起导航" title="收起导航"><i data-i="panel"></i></button></div>
+<button id="new" class="new"><i data-i="edit"></i>新任务<kbd>Ctrl N</kbd></button>
+<button id="commands" aria-keyshortcuts="Control+k"><i data-i="search"></i>搜索<kbd>Ctrl K</kbd></button>
+<button id="production"><i data-i="route"></i><span id="planLabel"></span><small id="planCount"></small></button>
+<button id="archive"><i data-i="archive"></i>任务归档 <span id="taskCount"></span></button>
+<button id="open"><i data-i="folder"></i>打开工程</button>
+<hr><button id="ext"><i data-i="box"></i>技能与插件<span id="count"></span></button>
+<button id="vault"><i data-i="nodes"></i>项目知识库</button>
+<button id="lib"><i data-i="book"></i>引擎资料库</button>
+<div class="caption" id="recentTitle">最近会话</div><div id="recent"></div>
+<div class="sidefoot"><select id="language" aria-label="Language"><option value="zh-CN">简体中文</option><option value="en">English</option><option value="ja">日本語</option><option value="ko">한국어</option></select><button id="model"><i data-i="settings"></i>模型设置</button><button id="myProfile"><img id="myAvatar" width="24" height="24" alt="" src="/Tsukuru.svg"><span id="myName"></span></button>
+</div></aside>
+<main><header><button id="menu" aria-label="工程和会话"><i data-i="menu"></i></button><button id="crumb"></button><em> / </em><span id="topic"></span><button id="meter" title="查看会话用量"><i data-i="meter"></i><span id="meterText"></span></button><button id="startplay" title="在独立副本中试玩" hidden><i data-i="play"></i>试玩</button><button id="panel" title="工程检视"><i data-i="panel"></i>工程<span id="pending" hidden></span></button></header>
+<section id="logbook" hidden></section><div id="stream"><div id="messages"></div></div>
+<div id="bottom"><section id="recover" hidden></section><div id="composer">
+<input type="file" hidden id="attachments" multiple accept=".txt,.md,.markdown,.json,.js,.mjs,.ts,.csv,.tsv,.yaml,.yml,.xml,.ini,.log,.rb,.css,.html,image/png,image/jpeg,image/webp,audio/*"><div id="tray"></div>
+<textarea id="prompt" rows="2" placeholder="描述任务…" aria-label="给Tsukuru发送消息"></textarea>
+<div class="bar"><button id="attach" title="添加文件" aria-label="添加文件"><i data-i="plus"></i></button><button id="choose" title="模型设置"><i data-i="chip"></i><span id="providerText">接入模型</span><i data-i="down"></i></button><button id="skillBtn" title="选择技能" aria-label="选择技能"><i data-i="bolt"></i><span>技能</span></button><button id="mediaBtn" aria-label="制作"><i data-i="media"></i><span id="mediaLabel"></span></button><button id="online" title="联网查证" aria-label="联网查证" aria-pressed="false"><i data-i="globe"></i><span id="onlineText">联网</span></button><button id="access"><i data-i="shield"></i><span id="accessText"></span></button><span id="xy"></span><button id="send" aria-label="发送"><i data-i="arrow"></i></button></div>
+</div></div>
+</main>
+<aside id="right"><div id="resizeRail" role="separator" aria-orientation="vertical" tabindex="0" aria-label="工程检视"></div>
+<div class="railhead"><b id="inspector">工程</b><span id="edition"></span><button id="connect" title="当前工程可用的连接" hidden><i data-i="live"></i>连接</button><button id="hide" title="收起">×</button></div>
+<div class="rightbody"><button id="memory"><i data-i="book"></i>工程约定</button>
+<div id="playbox" hidden><div id="watch"></div><div id="actual"></div><details id="traces" hidden><summary>调用记录</summary><div id="traceBody"></div></details></div>
+<div class="maphead"><select id="maps" aria-label="当前地图"></select><code id="size"></code></div>
+<div class="crt"><div><span>MAP</span><button type="button" id="cellMode" aria-pressed="false"></button><span id="mapid"></span></div><canvas id="grid" aria-label="静态通行示意图，点选格子插入坐标"></canvas><div><span id="cursor">X --　Y --</span><span id="scope">STATIC</span></div></div>
+<div class="eventCaption">事件 <code id="eventCount"></code></div><div id="eventList"></div><div id="drafts"><div class="line"></div>
+<div class="drafthead"><b>改动草稿</b><kbd id="total">0</kbd><button id="undo" title="撤销上一批草稿">↶ 撤销</button></div>
+<div id="diff"></div><div class="buttons" id="changes"><button id="discard">放弃</button><button id="export">导出副本</button><button id="apply" class="primary">写入工程</button></div>
+</div></div></aside>
+<dialog id="modal"><div id="dialogBody"></div><button class="close" aria-label="关闭">×</button></dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>

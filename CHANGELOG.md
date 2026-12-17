@@ -1,0 +1,59 @@
+<p align="center">
+  <strong>English</strong> &nbsp;·&nbsp; <a href="CHANGELOG.zh-CN.md">简体中文</a> &nbsp;·&nbsp; <a href="CHANGELOG.ja.md">日本語</a> &nbsp;·&nbsp; <a href="CHANGELOG.ko.md">한국어</a>
+</p>
+
+# Changelog
+
+[← Tsukuru](README.md)
+
+0.7.0 is the first public source snapshot. Earlier entries summarize local Windows builds. The repository starts here, so there are no retroactive tags for those builds.
+
+## 0.7.0
+
+**Preview · 2026-12-17**
+
+### Projects and maps
+
+- Create a blank MV project from the local `NewData` template. Set the party, starting tile and maps before adding events.
+- Inspect tiles by layer. See which flag controls passage, whether the next tile accepts entry and which event a button press would start across a counter.
+- Lay out rooms on unpainted MV maps. The room tool groups matching tiles into objects, reserves transfer destinations and reports objects it skipped.
+- Replace a character sheet on matching event pages without filling in pages where the character disappears.
+
+### Playtesting
+
+- Launch a temporary copy from the MV editor. Follow a quest across maps, choose dialogue options and compare the active event page, variables and gold after each interaction.
+- Check the order of fades, portraits, ambient sounds and the return of player control. The playtest report keeps the checks that ran.
+- Write `plugins.js` in the format expected by the MV editor. The playtest bridge now reads facing direction after a movement attempt, including when a blocked step turns the player in place.
+
+### Interface
+
+- Start in English on a new account. The built-in project title, both maps and the original event names follow the language selector. Names in your own games stay as written.
+- Switch between English, Simplified Chinese, Japanese and Korean in the README and changelog.
+
+### Known issues
+
+The latest full quest run on the furnished map stopped during interaction checks. The earlier route passed on a simpler layout. The updated facing check still needs a complete MV run. Custom battle menus and some scripted movement may require manual play. MZ support covers project files and static checks.
+
+## 0.6.0
+
+Project plans now span sessions. Each stage can require specific tool results. Resuming a task checks whether its target event, database row or file changed in the editor. Added cross-map route checks, battle quests, dialogue revisions and checks for missing assets.
+
+## 0.5.1
+
+Added the Windows desktop build, optional launch at sign-in, DPI-aware icons, file attachments and web research. Introduced four-direction character sheets and project-level permission controls.
+
+## 0.5.0
+
+Added local accounts with separate encrypted `work` and `output` folders, avatars and recovery codes. Optional sign-in tickets expire after seven days. Model settings gained sampling controls, output limits and extra JSON fields.
+
+## 0.4.0
+
+Added separate adapters for vision, images, transcription, speech and embeddings. Project notes gained semantic search. Scene drafts can combine pictures, spoken dialogue and text.
+
+## 0.3.0
+
+Added project notes with folders and backlinks, more model providers, localized UI and MV runtime traces. Separated the model loop, job state and context handling.
+
+## 0.2.0
+
+The local browser app could open MV and MZ projects, inspect events, stage changes, track model usage and connect to a local MV playtest.

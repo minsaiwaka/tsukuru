@@ -1,0 +1,103 @@
+ var cues=[],cueId=0,lastMap=0,sourceEvent=0,sourcePage=0,face='',watching={},priorAudio={},idle=false,needsControl=true,black=false,paused=false,movie=false;
+ function cue(type,data){
+  var c={seq:++cueId,type:type,frame:Graphics.frameCount,mapId:window.$gameMap?$gameMap.mapId():0,eventId:sourceEvent,page:sourcePage};
+  for(var k in data)c[k]=data[k];
+  cues.push(c);
+  if(cues.length>120)cues.shift()
+ }
+ var setupInterpreter=Game_Interpreter.prototype.setup;
+ Game_Interpreter.prototype.setup=function(list,id){
+  setupInterpreter.apply(this,arguments);
+  if(window.$gameMap&&this===$gameMap._interpreter){
+   sourceEvent=id||0;var ev=$gameMap.event(id);
+   sourcePage=ev?ev._pageIndex+1:0;
+   idle=false;needsControl=true;cue('event',{trigger:ev?ev._trigger:null})
+  }
+ };
+ var loadFace=Window_Message.prototype.drawMessageFace;
+ Window_Message.prototype.drawMessageFace=function(){
+  loadFace.apply(this,arguments);
+  face=$gameMessage.faceName();if(face)cue('face',{name:face,index:$gameMessage.faceIndex()})
+ };
+ var endMsg=Window_Message.prototype.terminateMessage;
+ Window_Message.prototype.terminateMessage=function(){face='';paused=false;return endMsg.apply(this,arguments)};
+ var ani=Sprite_Base.prototype.startAnimation;
+ Sprite_Base.prototype.startAnimation=function(data){
+  ani.apply(this,arguments);
+  if(data)cue('animation',{id:data.id,name:data.name})
+ };
+ function pictures(scene,w){
+  var container=scene._spriteset&&scene._spriteset._pictureContainer;
+  var list=[];
+  if(!container)return list;
+  container.children.forEach(function(sprite){
+   var pic=sprite.picture&&sprite.picture();
+   if(!pic||list.length>=16)return;
+   var b=sprite.bitmap,ready=!!(b&&b.isReady()&&b.width&&b.height);
+   var ww=ready?Math.round(b.width*sprite.scale.x):0,hh=ready?Math.round(b.height*sprite.scale.y):0;
+   var x=Math.round(sprite.x-sprite.anchor.x*ww),y=Math.round(sprite.y-sprite.anchor.y*hh);
+   var l=Math.min(x,x+ww),r=Math.max(x,x+ww),t=Math.min(y,y+hh),bottom=Math.max(y,y+hh);
+   var ok=!!(ready&&sprite.visible&&sprite.opacity>0&&r>0&&l<Graphics.width&&bottom>0&&t<Graphics.height&&ww&&hh);
+   var exposed=0,masked=0;
+   if(ok&&w){
+    var raw=b._context&&b._context.getImageData(0,0,b.width,b.height).data;
+    for(var i=0;i<24;i++)for(var j=0;j<32;j++){
+     var u=(i+.5)/24,v=(j+.5)/32,px=x+ww*u,py=y+hh*v;
+     if(px<0||px>=Graphics.width||py<0||py>=Graphics.height)continue;
+     if(raw&&raw[(Math.floor(v*b.height)*b.width+Math.floor(u*b.width))*4+3]<24)continue;
+     if(px>=w.x&&px<w.x+w.width&&py>=w.y&&py<w.y+w.height)masked++;
+     else exposed++
+    }
+   }
+   list.push({id:sprite._pictureId,name:pic.name(),x:x,y:y,width:ww,height:hh,opacity:sprite.opacity,visible:ok,exposed:exposed,masked:masked})
+  });
+  return list
+ }
+ function samplePerformance(){
+  var scene=SceneManager._scene;
+  if(!scene||!window.$gameMap||!window.$gameScreen)return;
+  ['bgm','bgs','me'].forEach(function(kind){
+   var am=AudioManager,buffer=am['_'+kind+'Buffer'];
+   var meta=am['_current'+kind[0].toUpperCase()+kind.slice(1)];
+   var playing=!!(buffer&&buffer.isPlaying&&buffer.isPlaying());
+   var name=meta?meta.name:'',state=playing?name+'|on':'off';
+   if(priorAudio[kind]!==state){
+    if(playing||priorAudio[kind])cue(playing?'audio':'audio_stop',{channel:kind,name:name,playing:playing,volume:buffer?buffer.volume:0});
+    priorAudio[kind]=state
+   }
+  });
+  var video=!!(Graphics.isVideoPlaying&&Graphics.isVideoPlaying());
+  if(video!==movie){movie=video;cue(movie?'movie':'movie_end',{})}
+  if(!(scene instanceof Scene_Map)||!SceneManager._sceneStarted){idle=false;return}
+  var map=$gameMap.mapId(),w=scene._messageWindow;
+  if(lastMap!==map){lastMap=map;idle=false;needsControl=true;cue('map',{x:$gamePlayer.x,y:$gamePlayer.y})}
+  var light=$gameScreen.brightness();
+  if(!black&&light===0){black=true;cue('black',{})}
+  if(black&&light===255){black=false;cue('lit',{})}
+  var imgs=$gameScreen._pictures||[];
+  for(var i=1;i<=Math.min(100,Math.max(imgs.length,1));i++){
+   var img=imgs[i],old=watching[i];
+   if(!img){if(old){cue('erase',{id:i,name:old.name});delete watching[i]}continue}
+   if(!old||old.name!==img.name()){
+    watching[i]=old={name:img.name(),moving:false};
+    cue('show',{id:i,name:img.name(),x:img.x(),y:img.y()})
+   }
+   if(old.moving!==(img._duration>0)){
+    old.moving=img._duration>0;
+    cue(old.moving?'motion':'motion_end',{id:i,name:img.name(),x:img.x(),y:img.y(),opacity:img.opacity()})
+   }
+  }
+  var pause=!!(w&&w.isOpen()&&(w.pause||w.isAnySubWindowActive()));
+  if(pause&&!paused){
+   cue('dialogue',{face:face,brightness:light,rect:[w.x,w.y,w.width,w.height],pictures:pictures(scene,w)})
+  }
+  paused=pause;
+  var free=!!(!scene.isBusy()&&!$gameMap.isEventRunning()&&!$gamePlayer.isMoving()&&!$gamePlayer.isTransferring()&&$gamePlayer.canMove()&&!$gameMessage.isBusy());
+  if(free&&!idle&&needsControl){needsControl=false;cue('control',{brightness:light,transparent:$gamePlayer.isTransparent(),pictures:pictures(scene,null)})}
+  idle=free
+ }
+ var updateScene=SceneManager.updateScene;
+ SceneManager.updateScene=function(){
+  updateScene.apply(this,arguments);
+  try{samplePerformance()}catch(e){error='presentation: '+String(e).slice(0,130)}
+ };

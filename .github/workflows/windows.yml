@@ -1,0 +1,15 @@
+name: Windows
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  scenarios:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.14.1'
+      - run: node.exe --test rma/test/production.test.mjs rma/test/systems.test.mjs
+      - run: node.exe continuity-sim.mjs
