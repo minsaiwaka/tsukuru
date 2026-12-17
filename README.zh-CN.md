@@ -67,16 +67,14 @@ node .\rma\server.mjs --demo
 
 ## 实机验证范围
 
-| 版本 | 验证范围 |
+| RPG Maker | 验证状态 |
 | --- | --- |
-| RPG Maker MV 1.6.1 | 在 Windows 上用编辑器打开工程，实际试玩并核对了移动、碰撞和事件触发。 |
-| RPG Maker MZ | 仅测试了工程文件读写，尚未验证 MZ 编辑器和运行时。 |
-| RPG Maker XP | Tsukuru 在出生点旁触发了守卫的对话。打包版复测时，角色走了 8 格，找到另一名守卫并读回台词。 |
-| RPG Maker VX Ace | Tsukuru 发现出生点四面都是水，改铺草地后确认可以通行，并触发了 Mira 的对话。 |
+| MV 1.6.1 | 已实机试玩 |
+| VX Ace | 已实机试玩 |
+| XP | 已实机试玩 |
+| MZ | 仅验证工程读写 |
 
-### XP / VX Ace
-
-这次测试中，Tsukuru 自主调用两款 Windows 编辑器，新建、保存并重新打开工程，再按 **F12** 试玩临时副本。副本中的 Ruby 脚本从「新游戏」进入地图，记录实际触发的事件和台词。[查看实测过程与范围](docs/rgss.md#verified-in-080)
+[XP 与 VX Ace 使用说明](docs/rgss.md)
 
 ### 在 MV 里试玩
 

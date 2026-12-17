@@ -67,16 +67,14 @@ Project notes support folders, links, backlinks and Markdown export. Task histor
 
 ## Playtest coverage
 
-| Version | What we tested |
+| RPG Maker | Status |
 | --- | --- |
-| RPG Maker MV 1.6.1 | We opened projects in the editor and checked movement, collisions and event triggers during playtests on Windows. |
-| RPG Maker MZ | Tests covered reading and writing project files only. The MZ editor and runtime remain untested. |
-| RPG Maker XP | The agent triggered the guard’s dialogue at the starting point. On a second run, the Windows build walked eight tiles to another guard and read back his line. |
-| RPG Maker VX Ace | Tsukuru found the player stranded on water, replaced it with grass and verified that talking to Mira opened her dialogue. |
+| MV 1.6.1 | Playtested |
+| VX Ace | Playtested |
+| XP | Playtested |
+| MZ | Project file read/write only |
 
-### XP / VX Ace
-
-Tsukuru created and saved both projects in the Windows editors, reopened them and pressed **F12** to playtest temporary copies. A Ruby script started a new game and recorded the dialogue. [Test results and limits](docs/rgss.md#verified-in-080)
+[XP and VX Ace setup](docs/rgss.md)
 
 ### Playtesting in MV
 
