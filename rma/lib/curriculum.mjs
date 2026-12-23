@@ -92,15 +92,79 @@ const topics=[
 ]
 export const guideTool={name:'rm_guide',description:'查询指定制作环节的操作顺序、验收重点及当前版本官方资料，省略 topic 列目录。',
  parameters:{type:'object',properties:{topic:{type:'string',enum:topics.map(t=>t[0])}},additionalProperties:false}}
+// The help trees differ across engines. Keep the manual and worked examples distinct.
+const base='https://rpgmakerofficial.com/product/'
+const lessons={
+ events:['逐页列出所有成立条件，再从最大页号向前找第一张成立页。用 review_events 查永远被后页覆盖的分支。以一次性宝箱为例，开箱后切独立开关 A，离图再回并二次交互，比较道具差额。'],
+ triggers:['柜台交互要区分人物前方格和再前一格。用 inspect_cell 核对柜台标志、优先级和朝向，用 trace_quest 复现按键。'],
+ layers:['先用 review_layers 查图层占用与初始可达格。星标控制前景显示，下方图块仍可能挡路。逐格比较入口、出口与人物同层的阻挡事件。'],
+ staging:['由同一控制事件安排角色进场、移动等待、对白和退场。不要让多个并行事件争用相同的角色或图片编号。检查中途跳过、读档和再次入场。'],
+ automation:['自动执行期间玩家可能无法行动。列出正常、取消、失败各出口，检查是否都能关掉启用条件。并行处理重复执行时另查等待和重复发奖。'],
+ actors:['用 growth_scenario 比较关键等级与前后一级，记录共用职业的角色和曲线回落点。先在副本调整，再用相同装备和敌群对照。'],
+ skills:['伤害公式可能读取变量。检查变量初始值、第一次使用、重复使用、切换角色与读档。不执行未知公式。'],
+ battle:['分别使用新手、预期和高等级队伍。用 growth_scenario 估算基础攻防和攒钱次数。在敌群的战斗测试中固定装备与技能，记录实战回合、消耗、奖励和失败分支。'],
+ release:['分别列出编辑器能识别的引用和插件运行时拼接的文件名。对比完整包与排除未使用文件的副本，在干净目录回归开场、转场、战斗和结局。'],
+ project:['可先用 game_plan 得到适用于本工程的阶段清单，再按实际范围取舍，用 plan_production 提议可验收的计划。'],
+}
+const blog='https://www.rpgmakerweb.com/blog/'
+const extra={
+ opening:['Basic Anatomy of a Cutscene',blog+'basic-anatomy-of-a-cutscene'],
+ staging:['Cutscene Basics',blog+'cutscene-basics'],
+ skills:['Variable Affected Skills',blog+'variable-affected-skills'],
+ automation:['Watch the Clock',blog+'watch-the-clock-time-based-events']
+}
+const classic={
+ XP:base+'products/rpgxp/tokucho/index.html',
+ VXAce:base+'products/rpgvxace/lecture/006_002/index.html'
+}
+function legacyGuide(version,key,title,steps){
+ const xp=version==='XP'
+ const source=xp?['RPG Maker XP · Map layers','https://store.rpgmakerofficial.com/ja/products/rpg-maker-xp']:
+  ['VX Ace · 変数について',base+'products/rpgvxace/lecture/006_005a/']
+ const specific={
+  layers:[xp?'XP 使用三个地图图层。逐层检查优先级和方向限制，不能把图块优先级当作 MV 星标。':'VX Ace 有三个图块层，另有阴影与区域。核对区域遇敌、地形和双向通行。','用 review_layers 查初始可达区，再到问题格用 inspect_cell 比较四个方向。'],
+  spritesheet:[xp?'XP 每张角色图四列四行。检查行走序列、朝向和脚底对齐。':'VX Ace 检查单人图与八人图的列数、方向、文件名前缀和脚底位置。','用 sprites 检查图像尺寸，再在编辑器逐帧预览。'],
+  test:['在当前工程另存副本。对照初始位置与事件页，按 F12 进入试玩。','需要实测时用 rgss_playtest 检查开局或出生地图的指定 NPC，逐字对照回执。'],
+  events:['先按开关、变量及独立开关确认哪一页生效，再核对图像、触发与穿透。','用 review_events 找到条件遮蔽和缺失的传送目标。离开地图再返回，验证奖励不会重复。'],
+  automation:['检查自动执行页每条分支的结束条件。并行页检查等待、开关重置和重复发奖。'],
+  assets:['用 sprites 核对行走图。分别清点工程文件与 RTP 依赖，在独立环境复测。'],
+  maps:['确认起点、目标与回程。用 inspect_cell 检查双向通行和碰撞，用 journey 验证静态往返。'],
+  plugin:['先记录 RGSS 脚本顺序、版本和存档依赖。在独立副本逐项复现。'],
+  release:['执行 audit、sprites 和 verify。检查 RTP 依赖与素材授权，在干净环境从新档和旧档分别试玩。'],
+  actors:['记录角色和职业的对应关系。在编辑器对比初期、中期、终期的能力与技能习得。'],
+  battle:['在编辑器核对敌群、行动条件、遇敌范围和权重。比较正常战斗、逃跑、失败、重试后的状态与奖励。'],
+  skills:['在编辑器核对技能习得、消耗、使用场合和效果，在不同等级、装备与状态下分别测试。']
+ }
+ const usable=steps.filter(x=>!/[a-z]+_[a-z]+|MV|MZ|插件|引擎方法|图块事件/.test(x))
+ const instructions=specific[key]||usable
+ const sources=[[xp?'RPG Maker XP':'VX Ace · イベントとは？',classic[version]],source]
+ if(!xp)sources.push(['Learn to RPG Maker II','https://steamcommunity.com/sharedfiles/filedetails/?id=311501514'])
+ return {key,summary:title,steps:instructions.length?instructions:['在编辑器中检查相关设置，并在独立副本中验证。'],version,manual:classic[version],sources}
+}
 export function guide(p,topic){
  if(!topic)return {topics:topics.map(([key,title])=>({key,title})),summary:topics.length+' 个制作环节'}
  const row=topics.find(t=>t[0]===topic)
  check(row,'找不到该制作环节。')
- const [key,title,unit,ref,,...steps]=row
- const base='https://rpgmakerofficial.com/product/'
- return {key,summary:title,steps,version:p.version,manual:base+(p.version==='MZ'?'MZ_help-en/':'MV_Help/page/')+ref+'.html',course:base+'mv/guide/'+unit+'.html'}
+ const [key,title,,ref,,...steps]=row
+ const version=p.version
+ if(classic[version])return legacyGuide(version,key,title,steps)
+ const mz=version==='MZ'
+ const doc=id=>base+(mz?'MZ_help-en/':'MV_Help/page/')+id+'.html'
+ const chapter=key==='release'?(mz?'01_11_03':'01_11_04'):key==='layers'?'01_08_10':ref
+ const manual=doc(chapter)
+ const sources=[['RPG Maker '+version+' · '+title,manual]]
+ if(['layers','maps','composition'].includes(key))sources.push(['Editing Map Designs',doc('01_07_01')])
+ if(['events','triggers'].includes(key))sources.push(['Map Event System',doc('01_09_01')])
+ if(extra[key])sources.push(extra[key])
+ if(key==='layers'&&mz)steps.unshift('编辑器第 1–4 层对应工程数据的 L0–L3。局部修订先选定目标层，避免自动模式改变其他层。')
+ if(key==='test'&&mz)steps[2]='在 MZ 编辑器中手动试玩。用 F9 调出调试窗口核对开关和变量，保存复现路线与状态。'
+ return {key,summary:title,steps,examples:lessons[key]||[],version,manual,sources}
 }
-export function workshopHint(text){
+export function workshopHint(text,version='MV'){
  const selected=[...topics.slice(14),...topics.slice(0,14)].filter(t=>t[4].test(text)).slice(0,3)
- return selected.length?'\n本轮制作要点。按与任务的关联程度使用，完整流程见 rm_guide。\n'+selected.map(([k,t,,,re,a,b,c])=>k+' '+t+' · '+a+' '+b+' '+c).join('\n'):''
+ if(!selected.length)return ''
+ return '\n本轮制作要点。按与任务的关联程度使用，完整流程与资料链接见 rm_guide。\n'+selected.map(([key])=>{
+  const item=guide({version},key)
+  return key+' '+item.summary+' · '+item.steps.concat(item.examples||[]).join(' ')
+ }).join('\n')
 }

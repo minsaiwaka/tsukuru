@@ -7,7 +7,7 @@ import {editNames,studioNames} from './studio.mjs'
 import {planUpdate} from './context.mjs'
 
 const control=new Set(['plan_production','read_skill','select_tools','update_plan','set_goals','read_result','recall_project'])
-const observe=new Set(['live_cues','rm_guide','impact','web_read','read_attachment','project','inspect_map','live_state','knowledge','database','engine','audit','sprites','plugins',
+const observe=new Set(['review_layers','review_events','growth_scenario','game_plan','search_project','live_cues','rm_guide','impact','web_read','read_attachment','project','inspect_map','live_state','knowledge','database','engine','audit','sprites','plugins',
  'verify','journey','pathfind','vault_search','vault_read','engine_compare','references',...studioNames])
 const remote=new Set(['web_search','generate_picture','voice_line','inspect_picture','semantic_notes'])
 const material=new Set(['generate_picture','voice_line'])
@@ -75,6 +75,7 @@ export function recordEvidence(state,name,result,rule,commandId,project){
  if(rule.kind==='control'||result?.error||result?.duplicate||!commandId)return
  if(['live_cues','live_quest'].includes(name)&&!result?.complete)return
  if(name==='review_scene'&&(result?.errors||result?.unknown))return
+ if(name==='rgss_playtest'&&!result?.verified)return
  if(name==='trace_quest'&&(!result?.complete||result?.risks?.length))return
  if(name==='live_start'&&(!result?.controls||result.stale))return
  if(name==='live_input'&&(result?.status!=='finished'||!result.controls||result.stale))return

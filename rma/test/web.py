@@ -51,7 +51,7 @@ with tempfile.TemporaryDirectory(dir=out) as folder:
  env['LOCALAPPDATA']=str(root/'local')
  env['TEMP']=env['TMP']=str(root/'temp')
  (root/'temp').mkdir()
- proc=subprocess.Popen(['node','server.mjs','--no-open','--demo'],env=env,cwd=root,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,encoding='utf8')
+ proc=subprocess.Popen([sys.executable,'server.py','--no-open','--demo'],env=env,cwd=root,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True,encoding='utf8')
  try:
   for _ in range(8):
    line=proc.stdout.readline().strip()
@@ -73,7 +73,10 @@ with tempfile.TemporaryDirectory(dir=out) as folder:
    assert tab.inner_text('#projectTitle')=='Fogtown Journal'
    assert 'Clocktower Street' in tab.text_content('#maps')
    assert 'Newsstand' in tab.text_content('#eventList') and 'Old Signpost' in tab.text_content('#eventList')
+   if not tab.is_visible('#right'):tab.click('#panel')
+   tab.wait_for_selector('#grid')
    tab.screenshot(path=str(out/'screen.png'))
+   tab.click('#hide')
    tab.select_option('#language','zh-CN')
    tab.wait_for_selector('html[lang="zh-CN"]')
    tab.click('#vault')
@@ -108,6 +111,40 @@ with tempfile.TemporaryDirectory(dir=out) as folder:
     if code=='ko':
      tab.reload();tab.wait_for_selector('html[lang="ko"] .welcome')
     print('Locale & unchanged note paths',code)
+   # No model configured. Check project tools and editable workflow first.
+   tab.click('#lib')
+   tab.click('[data-guide="layers"]')
+   tab.wait_for_selector('.lesson a[href*="MV_Help/page/01_08_10"]')
+   tab.click('#guideBack')
+   tab.click('[data-guide="staging"]')
+   tab.wait_for_selector('.lesson a[href*="cutscene-basics"]')
+   tab.click('.close')
+   tab.click('[data-quick="audit"]')
+   tab.wait_for_selector('#qcReport:has-text("旧路标")')
+   tab.click('[data-check="review_events"]')
+   tab.wait_for_selector('#qcReport:has-text("传送目标无效")')
+   tab.click('[data-check="review_layers"]')
+   tab.wait_for_selector('#qcReport:has-text("图块种类")')
+   tab.click('[data-check="search"]')
+   tab.fill('#qcQuery','晚报')
+   tab.press('#qcQuery','Enter')
+   tab.wait_for_selector('[data-to="1"][data-event="1"]')
+   tab.click('[data-to="1"][data-event="1"]')
+   tab.wait_for_selector('#qcReport:has-text("触发站位")')
+   assert '↓' not in tab.inner_text('#qcReport') and '←' in tab.inner_text('#qcReport')
+   tab.screenshot(path=str(out/'route.png'))
+   tab.click('[data-check="growth_scenario"]')
+   tab.wait_for_selector('#qcReport:has-text("学徒")')
+   tab.screenshot(path=str(out/'balance.png'))
+   tab.click('.close')
+   tab.click('#production')
+   tab.click('#prod-template')
+   from playwright.sync_api import expect
+   import re
+   expect(tab.locator('#stages')).to_have_value(re.compile('growth_scenario'))
+   assert len(tab.input_value('#stages').splitlines())==12
+   tab.click('.close')
+   print('Checked local reports, growth curve and planning without API key.')
    tab.locator('.suggestions button').nth(1).click()
    tab.wait_for_selector('#mode')
    assert 'NPC' in tab.input_value('#prompt')
@@ -219,4 +256,3 @@ with tempfile.TemporaryDirectory(dir=out) as folder:
    browser.close()
  finally:
   proc.terminate();proc.wait()
-

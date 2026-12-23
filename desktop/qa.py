@@ -139,18 +139,19 @@ def run(ctl,t,mode,scenario=None,live=False,fixture=''):
   assert '#' not in page.url
   if mode=='upgrade':assert page.input_value('#language')=='en'
   if mode in ('warm','repair'):print(mode,'auto login ready ms',int(1000*(time.monotonic()-started)))
-  app=next((root/'app').glob('0.8.0-*'))
-  node=next(p for p in psutil.Process(proc.pid).children() if p.name()=='node.exe')
+  app=next((root/'app').glob('0.9.0-*'))
+  node=next(p for p in psutil.Process(proc.pid).children(recursive=True) if p.name()=='node.exe')
   assert Path(node.exe()).samefile(app/'runtime/node.exe')
-  print(mode,'bundled Node + encrypted account OK')
+  assert Path(node.parent().exe()).samefile(app/'host/TsukuruHost.exe')
+  print(mode,'bundled Python, engine and encrypted account OK')
   if scenario:scenario(page,t)
   if mode=='cold':
-   assert sp.check_output([app/'runtime/ffmpeg.exe','-version'],env=env,creationflags=sp.CREATE_NO_WINDOW).startswith(b'ffmpeg version')
+   if (app/'runtime/ffmpeg.exe').exists():assert sp.check_output([app/'runtime/ffmpeg.exe','-version'],env=env,creationflags=sp.CREATE_NO_WINDOW).startswith(b'ffmpeg version')
    original=node.pid
    second=sp.run([program],**args,timeout=4)
    assert second.returncode==0 and node.is_running()
-   assert [p.pid for p in psutil.Process(proc.pid).children() if p.name()=='node.exe']==[original]
-   print('Bundled FFmpeg, singleton OK')
+   assert [p.pid for p in psutil.Process(proc.pid).children(recursive=True) if p.name()=='node.exe']==[original]
+   print('Singleton OK')
    if 'probe' not in sys.argv:
     print('CSS width / DPR',page.evaluate('[innerWidth,devicePixelRatio]'))
     page.screenshot(path=shots/'home.png',scale='css')

@@ -11,5 +11,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24.14.1'
-      - run: node.exe --test rma/test/production.test.mjs rma/test/systems.test.mjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt
+      - run: python -X utf8 -m unittest discover -s rma/test -v
+      - run: node.exe --test rma/test/production.test.mjs rma/test/systems.test.mjs rma/test/spatial.test.mjs
       - run: node.exe continuity-sim.mjs

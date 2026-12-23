@@ -39,6 +39,10 @@ function productionBoard(mode='view'){
  if(mode==='pins'){
   body+='<label for="pinInput">'+pins+'</label><textarea id="pinInput" maxlength="4000" placeholder="'+tr4('角色称谓、世界观、保留变量…','Names, lore, reserved variables…','呼称、世界観、予約変数…','호칭, 세계관, 예약 변수…')+'"></textarea><div class="buttons">'+back+button('savePins',save,true)+'</div>'
  }else if(mode==='edit'||!g&&!proposal){
+  if(!g){
+   body+=button('template',tr4('载入完整制作流程','Load production workflow','制作工程を読み込む','전체 제작 단계 불러오기'))
+   if(!S.info.demo&&S.info.version!=='MZ')body+='<label class="liveChoice"><input id="includeLive" type="checkbox">'+tr4('含实机试玩','Include playtest','テストプレイを含む','실기 테스트 포함')+'</label>'
+  }
   body+='<label for="objective">'+tr4('制作目标','Objective','制作目標','목표')+'</label><input id="objective" maxlength="240">'+
    '<label for="stages">'+tr4('阶段 · 每行一项','One milestone per line','工程ごとに改行','단계별로 한 줄씩')+'</label><textarea id="stages" rows="6" maxlength="9000" placeholder="'+
    tr4('绘制信使行走图 | draft_character\n建立送信支线 | draft_quest\n核对任务状态 | simulate_events','Design the courier | draft_character\nAdd delivery quest | draft_quest','配達員を描く | draft_character\n配達依頼を作る | draft_quest','배달원 그리기 | draft_character\n배달 퀘스트 만들기 | draft_quest')+'"></textarea>'+
@@ -76,6 +80,20 @@ function productionBoard(mode='view'){
   $('stages').value=(data?.stages||[]).map(s=>s.title+(s.requires.length?' | '+s.requires.join(', '):'')).join('\n')
  }
  if($('pinInput'))$('pinInput').value=v.pins
+ hook('template',async()=>{
+  try{
+   const r=await post('local',{action:'game_plan',live:!!$('includeLive')?.checked})
+   const area=$('stages')
+   if(!area)return
+   const text=r.stages.map(row=>row.title+' | '+row.requires.join(', ')).join('\n')
+   if(area.value.trim()&&area.value!==text){
+    if(!confirm(tr4('替换当前阶段列表？','Replace the current milestones?','工程一覧を置き換えますか？','현재 단계 목록을 교체할까요?')))return
+   }
+   area.value=text;area.rows=9
+   if(!$('objective').value)$('objective').value=S.info.title
+   $('objective').focus()
+  }catch(e){toast(e.message)}
+ })
  hook('edit',()=>productionBoard('edit'))
  hook('pins',()=>productionBoard('pins'))
  hook('back',()=>productionBoard())

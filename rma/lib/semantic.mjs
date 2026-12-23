@@ -59,12 +59,14 @@ export async function semanticSearch(home,project,spec,query,signal,emit,folder=
  }
  emit({type:'status',label:'Embedding · '+missing.length+' / '+missing.length})
  const q=unit((await requestService(spec,{inputs:[query]},signal,emit))[0])
- const rows=chunks.map(c=>{
+ const matches=chunks.map(c=>{
   const x=items.get(c.id).vector
   check(x.length===q.length,'同一模型的向量维度发生变化。请清除该模型的向量缓存。')
   const score=x.reduce((s,k,j)=>s+k*q[j],0)
-  return {name:c.name,line:c.line,score:+score.toFixed(4),excerpt:c.text.slice(0,390)}
- }).sort((a,b)=>b.score-a.score).slice(0,6)
- return {rows,passages:chunks.length,indexed:missing.length,cached:items.size-missing.length,skipped:v.search().skipped}
+  return {name:c.name,line:c.line,score:+score.toFixed(4),text:c.text}
+ })
+ const ranked=project.rankNotes?await project.rankNotes({query},{chunks:matches}):
+  matches.sort((a,b)=>b.score-a.score).slice(0,6).map(({text,...row})=>({...row,excerpt:text.slice(0,390)}))
+ return {rows:ranked,passages:chunks.length,indexed:missing.length,cached:items.size-missing.length,skipped:v.search().skipped}
 }
 

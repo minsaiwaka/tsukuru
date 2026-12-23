@@ -70,7 +70,7 @@ export function finishPair(job,content,failed=false,canceled=false){
  const state=failed?(canceled?'已取消':'失败'):job.needsInput?'待补充':incomplete?'未完成':trace.some(t=>t.error)?'有异常':'已完成'
  return [{role:'user',content:[text,...(loop.steering||[])].join('\n\n'),failed},{role:'assistant',content,trace,stage,proof:failed?[]:job.proof,ms,provider,failed,readings,usage:totals(readings),taskId,owner,started,finished:Date.now(),timeline:job.timeline||[],state,title:text.slice(0,180),labels:classify(trace,text),changes,delivery:changes?'草稿':'',plan:loop.plan,skills:job.skills||[],artifacts:failed?[]:job.artifacts||[],evidence:loop.receipts||[],goals:loop.outcome,rounds:loop.round,compressed:loop.compacted||0,resumes:job.resumes,attachments:job.files?.map(({name,size})=>({name,size})),sources:loop.sources?.filter(s=>s.read)}]
 }
-export function startJob({body:b,language,previous,project,log,sid,items,memory,save,history,search,readings,production,planRevision=''}){
+export function startJob({rankNotes,onEvent,body:b,language,previous,project,log,sid,items,memory,save,history,search,readings,production,planRevision=''}){
  const direct=b.kind?serviceSpec(b.kind,b):null
  const reference=!previous&&!direct&&b.reference?serviceSpec('vision',b.reference):null
  if(reference)check(!b.plain&&typeof b.reference.upload==='string','行走图制作需要参考图片和支持工具的对话模型。')
@@ -95,6 +95,7 @@ export function startJob({body:b,language,previous,project,log,sid,items,memory,
   job.scope=scopeFor(project,log,items,memory,planRevision)
  }
  const p=Object.assign(Object.create(Project.prototype),project,{maps:new Map(project.maps),extra:new Map(project.extra),edits:[...project.edits]})
+ if(rankNotes)p.rankNotes=rankNotes
  if(previous){
   job.resumes++
   const rebased=job.signature!==identity(project,log,items,memory)
@@ -143,6 +144,7 @@ export function startJob({body:b,language,previous,project,log,sid,items,memory,
   save(checkpointName(sid),job)
  }
  function post(event){
+  if(onEvent){onEvent(event);return}
   if(event.type==='delta'&&events.at(-1)?.type==='delta')events.at(-1).text+=event.text
   else events.push({...event})
   for(const res of sinks)if(!res.destroyed)res.write(JSON.stringify(event)+'\n')
@@ -199,7 +201,7 @@ export function startJob({body:b,language,previous,project,log,sid,items,memory,
    for(const res of sinks)if(!res.destroyed)res.end(JSON.stringify(e)+'\n')
    sinks.clear()
   },
-  async run(){
+  async run(driver,extras){
    if(direct){
     job.loop.effect=direct.kind
     persist()
@@ -221,7 +223,7 @@ export function startJob({body:b,language,previous,project,log,sid,items,memory,
     job.loop.effect=null
     persist()
    }
-   const reply=await runAgent({project:p,items,bindings,text:job.text,history:history.filter(m=>!m.failed),
+   const reply=await runAgent({driver,extras,project:p,items,bindings,text:job.text,history:history.filter(m=>!m.failed),
     provider:job.provider,language:job.language,key:b.key,endpoint:b.endpoint,advanced:api.advanced,plain:api.plain,model:job.model,signal:controller.signal,emit:progress,
     state:job.loop,memory,search,checkpoint:persist,pause:()=>paused,files:job.files,online:job.online,brave:b.brave})
    job.proof=captureProof(p,project.edits.length)

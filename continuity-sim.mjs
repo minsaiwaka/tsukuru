@@ -78,8 +78,8 @@ async function boot(create=false){
  const env={...process.env,LOCALAPPDATA:base,TSUKURU_ENV_ACCOUNT:'Studio',RMA_STREAM:'0',TEMP:temp,TMP:temp}
  for(const key of ['NODE_OPTIONS','TSUKURU_DESKTOP','RMA_LOCAL_KEY','RMA_LOCAL_URL'])delete env[key]
  delete env.DEEPSEEK_API_KEY
- const args=['server.mjs','--no-open',project]
- child=spawn(process.execPath,args,{env,cwd:app,windowsHide:true,stdio:['ignore','pipe','inherit']})
+ const args=['server.py','--no-open',project]
+ child=spawn(process.env.TSUKURU_PYTHON||'python',args,{env,cwd:app,windowsHide:true,stdio:['ignore','pipe','inherit']})
  for await(const line of createInterface({input:child.stdout}))if(line.includes('http://')){
   const url=new URL(line.trim());origin=url.origin;secret=url.hash.slice(1);break
  }

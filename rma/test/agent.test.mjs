@@ -168,7 +168,7 @@ test('retry transient response without replaying a mutation',async t=>{
 })
 test('MCP stdio initializes, lists and invokes tools',()=>{
  const input=['initialize','tools/list','tools/call'].map((method,id)=>JSON.stringify({jsonrpc:'2.0',method,id,params:{name:'audit',arguments:{}}})).join('\n')+'\n'
- const result=spawnSync(process.execPath,['server.mjs','--mcp'],{cwd:here,input,encoding:'utf8',timeout:8000})
+ const result=spawnSync(process.env.TSUKURU_PYTHON||'python',['server.py','--mcp'],{cwd:here,input,encoding:'utf8',timeout:8000})
  assert.equal(result.status,0)
  const rows=result.stdout.trim().split('\n').map(s=>JSON.parse(s).result)
  assert.ok(rows[0].capabilities.tools);assert.ok(rows[1].tools.length>=16)
@@ -177,11 +177,11 @@ test('MCP stdio initializes, lists and invokes tools',()=>{
 test('HTTP state: failed batch isolated, stale tabs rejected, session persists, conflict forks',async t=>{
  const tmpdir=tmp(t),root=fixture(tmpdir),app=path.join(tmpdir,'Agent')
  fs.mkdirSync(app)
- for(const file of ['lib','web','skills','extensions','vendor','server.mjs','SYSTEM.md'])fs.cpSync(path.join(here,file),path.join(app,file),{recursive:true})
+ for(const file of ['lib','web','skills','extensions','vendor','engine.mjs','tsukuru','server.py','SYSTEM.md'])fs.cpSync(path.join(here,file),path.join(app,file),{recursive:true})
  const endpoint=await mock(t,(_,i)=>i===1?response([call('a','draft_event',npc),call('b','draft_event',{...npc,x:7,y:7})]):i===3?response([call('c','draft_event',npc)]):response())
  let child,uri,session=''
  async function start(){
-  child=spawn(process.execPath,['server.mjs','--no-open','--demo'],{cwd:app,env:{...process.env,LOCALAPPDATA:app,RMA_LOCAL_URL:endpoint},stdio:['ignore','pipe','inherit']})
+  child=spawn(process.env.TSUKURU_PYTHON||'python',['server.py','--no-open','--demo'],{cwd:app,env:{...process.env,LOCALAPPDATA:app,RMA_LOCAL_URL:endpoint},stdio:['ignore','pipe','inherit']})
   for await(const line of createInterface({input:child.stdout}))if(line.includes('http://')){uri=new URL(line.trim());break}
   const login=await post(session?'auth/login':'auth/create',{id:'tester',password:'test only password 42'})
   assert.ok(login.session,login.error)
@@ -322,7 +322,7 @@ test('no credentials forwarded between services, plain mode sends no tools',asyn
 test('process crash during next request resumes without repeating acknowledged actions', {timeout:12000},async t=>{
  const dir=tmp(t),app=path.join(dir,'app')
  fs.mkdirSync(app)
- for(const f of ['lib','web','skills','extensions','vendor','server.mjs','SYSTEM.md'])fs.cpSync(path.join(here,f),path.join(app,f),{recursive:true})
+ for(const f of ['lib','web','skills','extensions','vendor','engine.mjs','tsukuru','server.py','SYSTEM.md'])fs.cpSync(path.join(here,f),path.join(app,f),{recursive:true})
  let release,pages=0
  const blocked=new Promise(r=>{release=r})
  const endpoint=await mock(t,(b,i)=>{
@@ -333,7 +333,7 @@ test('process crash during next request resumes without repeating acknowledged a
  })
  let uri,child,state,session=''
  async function boot(){
-  child=spawn(process.execPath,['server.mjs','--no-open','--demo'],{cwd:app,env:{...process.env,LOCALAPPDATA:app,RMA_LOCAL_URL:endpoint},stdio:['ignore','pipe','inherit']})
+  child=spawn(process.env.TSUKURU_PYTHON||'python',['server.py','--no-open','--demo'],{cwd:app,env:{...process.env,LOCALAPPDATA:app,RMA_LOCAL_URL:endpoint},stdio:['ignore','pipe','inherit']})
   for await(const line of createInterface({input:child.stdout}))if(line.includes('http://')){uri=new URL(line.trim());break}
   const login=await post(session?'auth/login':'auth/create',{id:'tester',password:'test only password 42'})
   assert.ok(login.session,login.error)

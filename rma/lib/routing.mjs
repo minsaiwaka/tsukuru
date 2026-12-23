@@ -1,7 +1,7 @@
 // Keep the standard tools visible. On overflow or with many extensions, route
 // by task vocabulary, pinned plan tools and recent calls. Only enabled tools exist here.
 import {check} from './project.mjs'
-const common=['review_story','review_game','rm_guide','impact','read_attachment','web_search','web_read','project','inspect_map','references','database','verify','read_skill','audit']
+const common=['game_plan','search_project','review_layers','review_events','review_story','review_game','rm_guide','impact','read_attachment','web_search','web_read','project','inspect_map','references','database','verify','read_skill','audit']
 const families=[
  [/新建|从零|空白|独立|创作|制作|设计|关卡|地图|图块|blank|from scratch|new project|tilemap|新規|신규/iu,'tileset_catalog map_grid draft_room draft_world draft_tiles draft_effects draft_foe draft_actor draft_character draft_pixel draft_battle_quest live_quest'],
  [/美术|立绘|演出|过场|音效|音轨|音频|背景音|动画|对白|开场|剧情|对话|portrait|cutscene|sprite|picture|bgm|bgs|立ち絵|연출/iu,'stage_portrait revise_costume revise_picture review_scene review_story inspect_cell sprites asset_catalog music_audit live_cues live_quest live_start live_input live_state draft_scene'],
@@ -16,7 +16,7 @@ const families=[
  [/双向|往返|门口|传送|transfer|転送|전송/iu,'draft_link journey simulate_events pathfind'],
  [/npc|event|dialog|story|choice|talk|传送|台词|事件|对白|对话|剧情|开关|变量|会話|台詞|イベント|転送|대사|이벤트|전송/iu,'draft_event revise_event revise_dialogue draft_scene draft_document'],
  [/map|route|walk|passab|地图|实走|试玩|路径|通行|地图|マップ|経路|맵|경로/iu,'journey pathfind live_state live_walk revise_event'],
- [/actor|stat|class|hero|balance|角色|人物|属性|职业|等级|数值|成长|能力|職業|成長|캐릭터|능력/iu,'actor_stats balance_report draft_actor draft_curve'],
+ [/actor|stat|class|hero|balance|角色|人物|属性|职业|等级|数值|成长|能力|職業|成長|캐릭터|능력/iu,'growth_scenario actor_stats balance_report draft_actor draft_curve'],
  [/plugin|engine|script|window|\bui\b|界面|引擎|脚本|插件|报错|窗口|プラグイン|ウィンドウ|플러그인/iu,'engine engine_compare plugins draft_plugin draft_ui draft_hud knowledge'],
  [/asset|picture|sprite|pixel|image|素材|美术|图片|立绘|行走图|像素|画面|画像|絵|그림|이미지/iu,'asset_catalog sprites draft_character draft_pixel inspect_picture generate_picture'],
  [/audio|bgm|music|voice|声音|配音|音效|音乐|音声|음악|음성/iu,'music_audit asset_catalog voice_line'],

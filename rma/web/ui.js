@@ -22,6 +22,7 @@ paths.saveLog='M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4'
 paths.nodes='M12 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm-7 13a3 3 0 1 0 0-6 3 3 0 0 0 0 6zm14 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM10.5 8l-4 7m7-7 4 7M8 18h8'
 paths.media='M3 5h18v14H3zM3 16l5-5 5 5 3-3 5 5M15 9a1 1 0 1 1 2 0a1 1 0 1 1-2 0'
 paths.live='M2 12h4l4-8 4 16 4-8h4'
+paths.audit='M20 5l-11 12-5-5M3 20h18'
 const icon=name=>'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="'+paths[name]+'"/></svg>'
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=icon(e.dataset.i))
 const esc=s=>String(s??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]))
@@ -67,7 +68,6 @@ function insert(s){prompt.value+=s;prompt.focus();fit();remember()}
 function fit(){prompt.style.height='auto';prompt.style.height=Math.min(146,prompt.scrollHeight)+'px'}
 function scrollEnd(){$('stream').scrollTop=$('stream').scrollHeight}
 const entry=chatEntry
-paths.audit='M20 5l-11 12-5-5M3 20h18'
 action('archive',book)
 action('meter',meter)
 let uploads=[],useWeb=false
@@ -123,6 +123,7 @@ function render(scroll=true){
  $('diff').innerHTML=S.info.pending.map((i,n)=>uiText('<button class="edit" title="查看差异" data-diff="')+n+'"><small>'+(i.modified?'~ ':'+ ')+esc(i.file)+'</small><b>'+esc(i.name)+(i.eventId?' · #'+i.eventId+' ('+i.x+', '+i.y+')':'')+'</b><div>'+esc(i.summary)+'</div></button>').join('')
  $('eventList').innerHTML=S.view.events.map(e=>'<button data-ev="'+Number(e.id)+'"><code>'+(e.added?'+':'#')+String(e.id).padStart(2,'0')+'</code>'+esc(e.name)+'<span>'+Number(e.x)+', '+Number(e.y)+'</span></button>').join('')
  workspace()
+ $('checkLabel').textContent=tr4('工程检查','Project checks','プロジェクト点検','프로젝트 검사')
  productionNav()
  showRecovery()
  paint()
@@ -181,12 +182,13 @@ action('grid',async e=>{
   const dirs=table(tr4('方向|出|入|移动|确认','Dir|Out|In|Move|OK','方向|出|入|移動|決定','방향|출|입|이동|확인'),r.directions.map(d=>[direction[d.d],yes(d.exit),yes(d.enter),yes(d.pass)+' '+d.started.map(n=>'E'+n).join(' '),d.buttons.map(n=>'E'+n).join(' ')||'—']))
   const layers=table(tr4('层|图块|标志','Layer|Tile|Flags','層|タイル|フラグ','레이어|타일|플래그'),r.stack.map(t=>[t.eventId?'E'+t.eventId:'L'+t.layer,t.tileId,t.flag==null?'?':(t.flag&16?'☆ ':'')+'0x'+t.flag.toString(16)]))
   const events=r.events.length?table(tr4('事件|页|触发|高度','Event|Page|Trigger|Z','イベント|ページ|起動|高さ','이벤트|페이지|실행|높이'),r.events.map(t=>['E'+t.eventId+' '+t.name,t.page||'—',t.trigger,t.z])):''
-  popup('<h2>'+esc(coord)+'</h2><p>'+tr4('初始状态','Initial state','初期状態','초기 상태')+' · L4 '+r.shadow+' · L5 '+r.region+'</p>'+dirs+events+layers+'<div class="buttons"><button id="insertCell">'+tr4('插入坐标','Insert coordinates','座標を挿入','좌표 삽입')+'</button></div>')
+  popup('<h2>'+esc(coord)+'</h2><p>'+tr4('初始状态','Initial state','初期状態','초기 상태')+(S.info.version==='XP'?'':' · L4 '+r.shadow+' · L5 '+r.region)+'</p>'+dirs+events+layers+'<div class="buttons"><button id="insertCell">'+tr4('插入坐标','Insert coordinates','座標を挿入','좌표 삽입')+'</button></div>')
   action('insertCell',()=>{modal.close();insert(coord)})
  }catch(error){toast(error.message)}
 })
 function openProject(){
  popup(uiText('<h2>打开工程</h2><input id="rootIn" placeholder="D:\\Games\\MyProject" value="')+esc(S.root)+uiText('"><div class="buttons"><button id="demo">演示工程</button><button id="pick">浏览…</button><button class="primary" id="load">载入</button></div><p id="openError" class="fail"></p>'))
+  $('dialogBody').insertAdjacentHTML('beforeend','<div class="formats"><b>RPG Maker XP · VX Ace · MV · MZ</b><details><summary>'+tr4('兼容范围','Compatibility','対応範囲','호환 범위')+'</summary><p>'+tr4('适配计划','Planned','対応予定','지원 예정')+'　RPG Maker VX / 2003 / 2000</p><p>'+tr4('不适用','Unsupported','対象外','지원 대상 아님')+'　ACTION GAME MAKER · RPG MAKER U2U · Pixel Game Maker MV / アクションゲームツクールMV</p></details></div>')
  async function go(root){
   if(!root&&root!=='')return
   try{S=await post('open',{root});modal.close();render();prompt.value=''}catch(e){$('openError').textContent=e.message}
@@ -241,11 +243,20 @@ function library(){
  const panel=document.createElement('div')
  panel.className='guideTopics'
  panel.innerHTML=topics.map((k,i)=>'<button data-guide="'+k+'">'+esc(labels[i])+'</button>').join('')
- panel.onclick=e=>{
+ panel.onclick=async e=>{
   const topic=e.target.dataset.guide
   if(!topic)return
-  modal.close()
-  insert(tr4('用 rm_guide 查询 ','Use rm_guide for ','rm_guide で確認 ','rm_guide 확인 ')+topic+tr4('，结合当前工程给出制作步骤和验收方法，仅查看。',' and explain practical steps and checks for this project. Read only.','。現在のプロジェクトの手順と確認点を説明。読み取りのみ。',' 현재 프로젝트의 작업 순서와 확인 방법을 설명해 주세요. 읽기 전용.'))
+  try{
+   const data=await post('local',{action:'guide',topic})
+   const sources=data.sources.map(([label,url])=>'<p><a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+' ↗</a></p>').join('')
+   popup('<div class="lesson"><small>RPG Maker '+esc(S.info.version)+'</small><h2>'+esc(labels[topics.indexOf(topic)])+'</h2><ol>'+data.steps.concat(data.examples||[]).map(s=>'<li>'+esc(s)+'</li>').join('')+'</ol>'+sources+
+   '<div class="buttons"><button id="guideBack">'+tr4('目录','Index','目次','목차')+'</button><button id="guideAsk" class="primary">'+tr4('结合工程分析','Ask about this project','この作品で確認','프로젝트 분석')+'</button></div></div>')
+   action('guideBack',library)
+   action('guideAsk',()=>{
+    modal.close()
+    insert(tr4('用 rm_guide 查询 ','Use rm_guide for ','rm_guide で確認 ','rm_guide 확인 ')+topic+tr4('，结合当前工程给出制作步骤和验收方法，仅查看。',' and explain practical steps and checks for this project. Read only.','。現在のプロジェクトの手順と確認点を説明。読み取りのみ。',' 현재 프로젝트의 작업 순서와 확인 방법을 설명해 주세요. 읽기 전용.'))
+   })
+  }catch(err){toast(err.message)}
  }
  $('dialogBody').append(panel)
  action('lookup',()=>{const word=$('word').value.trim();if(word){modal.close();send(uiText('查知识 ')+word)}})
@@ -396,9 +407,10 @@ document.addEventListener('click',async ev=>{
  }
  if(d.pin)openVault(S.history.find(m=>m.taskId===d.pin)?.content||'')
  if(d.task)resumeTask(d.task)
+ if(d.quick)checks(d.quick)
  if(d.text){if(provider){prompt.value=d.text;fit();remember();prompt.focus()}else send(d.text)}
  if(d.lookup){modal.close();send(uiText('查知识 ')+d.lookup)}
- if(d.ev)send(uiText('地图')+S.view.id+uiText(' 事件')+d.ev+uiText(' 的事件页'))
+ if(d.ev)checks('route',{eventId:Number(d.ev)})
  if(d.sid&&(archiving||d.sid!==S.sid)){document.body.classList.remove('showLeft');await update('open',{id:d.sid})}
  if(d.copy)navigator.clipboard.writeText(S.history.find(m=>m.taskId===d.copy)?.content||'').then(()=>toast(uiText('已复制'))).catch(()=>toast(uiText('当前浏览器不允许复制。')))
  if(d.retry&&!busy){prompt.value=S.history.find(m=>m.taskId===d.retry)?.title||'';const i=S.history.findIndex(m=>m.taskId===d.retry);if(i>0)prompt.value=S.history[i-1].content;fit();remember();prompt.focus()}

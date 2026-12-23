@@ -16,6 +16,9 @@ accounts/
 .env.*
 /outputs/
 node_modules/
+.venv/
+.ruff_cache/
+.pytest_cache/
 .vs/
 
 **/Vaults/

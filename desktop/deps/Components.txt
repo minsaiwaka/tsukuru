@@ -1,8 +1,9 @@
-Personal offline build for Windows x64.
+Tsukuru Windows x64 desktop build.
+Python and the HTTP client dependencies are bundled with their license files.
 Node.js 24.14.1 x64, local official installation, Node-LICENSE.txt
 https://nodejs.org/dist/v24.14.1/
 Microsoft.Web.WebView2 1.0.3537.50, net462 + win-x64 loader, LICENSE.txt
 https://www.nuget.org/packages/Microsoft.Web.WebView2/1.0.3537.50
-FFmpeg 2025-03-31-git-35c091f4b7-full_build-www.gyan.dev, local installation, GPLv3.txt
+Optional local build with --with-ffmpeg. FFmpeg 2025-03-31-git-35c091f4b7-full_build-www.gyan.dev, local installation, GPLv3.txt
 https://www.gyan.dev/ffmpeg/builds/
 See THIRD_PARTY_NOTICES.md and vendor for the application reference data and licenses.

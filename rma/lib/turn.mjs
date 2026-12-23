@@ -28,7 +28,7 @@ export function newTurn(){
 export {modelSpec} from './providers.mjs'
 
 // A checkpoint is written after each acknowledged tool and before any effect we cannot replay.
-export async function executeTurn({project,tools,dispatch,text,history,system,selected,api,signal,emit,label,summary,
+export function createTurn({project,tools,dispatch,text,history,system,selected,api,signal,emit,label,summary,
  language='zh-CN',memory='',search=()=>[],state:s=newTurn(),checkpoint=()=>{},pause=()=>false}){
  initPolicy(s)
  if(project.maps.size<=12&&/场景美术|完整关卡|从零制作|从头制作|全流程制作|level design|level art/i.test(text)&&/制作|布置|重做|设计|完善|create|design/i.test(text)&&!/只读|仅分析|不要修改|read.only/i.test(text))s.productionReview=true
@@ -91,7 +91,7 @@ export async function executeTurn({project,tools,dispatch,text,history,system,se
    }else if(name==='set_goals')result=defineGoals(s,project,args.goals)
    else if(name==='select_tools')result=selectTools(s,args.names,defs)
    else if(name==='read_result')result=readResult(s.store,args)
-   else if(name==='recall_project')result={matches:search(args.query)}
+   else if(name==='recall_project')result={matches:await search(args.query)}
    else if(cached)result={duplicate:true,previous:cached}
    else if(reuse)result=previous.error?{error:previous.error,duplicate:true}:{duplicate:true,previous}
    else {
@@ -127,7 +127,9 @@ export async function executeTurn({project,tools,dispatch,text,history,system,se
   emit(item)
   return result
  }
- if(!s.started){
+
+ const begin=async()=>{
+  if(!s.started){
   s.before=project.edits.length
   emit({type:'skills',items:api.plain?[]:selected})
   if(!api.plain)for(const name of selected)s.prefill.push(await call('read_skill',{name}))
@@ -135,7 +137,10 @@ export async function executeTurn({project,tools,dispatch,text,history,system,se
   s.started=true;persist()
  }
  if(s.plan.length)emit({type:'plan',items:s.plan})
- while(s.reply===null){
+ }
+ const state=()=>({pending:!!s.pending,done:s.reply!==null,round:s.round,calls:s.calls,
+  edits:project.edits.length-s.before,steering:revision(),stalled:s.stalled})
+ const nextTool=async()=>{
   signal?.throwIfAborted()
   if(s.pending){
    const batch=s.pending
@@ -145,7 +150,8 @@ export async function executeTurn({project,tools,dispatch,text,history,system,se
    const blocked=invalid<0?'':'批次第 '+(invalid+1)+' 项 '+prepared[invalid].error+' 整批未执行，请修正后重新提交。'
    if(blocked)s.invalidBatch=blocked
    else if(calls.some(c=>!ownNames.has(c.function.name)))s.invalidBatch=null
-   for(const c of calls.slice(batch.results.length)){
+   if(batch.results.length<calls.length){
+    const c=calls[batch.results.length]
     boundary()
     const name=c.function.name,{args}=prepared[batch.results.length]
     const result=await call(name,args,c.id,blocked,batch.version??0)
@@ -154,6 +160,7 @@ export async function executeTurn({project,tools,dispatch,text,history,system,se
     batch.results.push({role:'tool',tool_call_id:c.id,content})
     batch.summaries.push({name,summary:clip(result.skipped?result.reason:summary(name,result)||content,230),...(s.store[id]?{resultId:id}:{})})
     persist()
+    if(batch.results.length<calls.length)return
    }
    if((batch.version??0)===revision())noteRound(s,batch)
    else {s.invalidBatch=null;s.stalled=false;emit({type:'redirect',number:revision()})}
@@ -161,9 +168,13 @@ export async function executeTurn({project,tools,dispatch,text,history,system,se
    s.pending=null
    persist()
   }
+ }
+ let projectionState
+ const prepare=()=>{
+  signal?.throwIfAborted()
   if(s.workshop==='room'&&project.edits.slice(s.before).some(t=>t.mapId===s.roomId&&t.world)){
    s.reply=project.edits.at(-1).summary
-   break
+   return null
   }
   boundary()
   phase('model')
@@ -176,7 +187,7 @@ export async function executeTurn({project,tools,dispatch,text,history,system,se
   const declarations=route.offered.map(t=>({type:'function',function:t}))
   const audit=api.plain?null:productionReview(project,s,intent)
   const diagnostics=(audit?'\n系统自动检查。依据本版统计补齐用户要求。solid 为完全阻挡格数，detail 为上层图块格数，events 为 [编号,名字,x,y,页数]。上一版的成功路线仅供复测。missing 中保留原有断言，顺序按实机时间线修正。\n'+JSON.stringify(audit):'')+(s.modelCallsLeft!=null?'\n本段剩余模型请求含本次 '+s.modelCallsLeft:'')+(s.repairNote&&s.unresolved.length?'\n'+s.repairNote:'')
-  const view=projectContext({system:system+route.hint+diagnostics+(api.plain?'':workshopHint(intent)),text,history,info:project.overview(),focus:project.focus,memory,
+  const view=projectContext({system:system+route.hint+diagnostics+(api.plain?'':workshopHint(intent,project.version)),text,history,info:project.overview(),focus:project.focus,memory,
    groups:s.groups,plan:s.plan,budget:s.budget,skills:s.prefill,goals,stalled:s.stalled,continuity:s.brief,resumed:s.resumed,guidance:s.guidance})
   const projection=foldObservations(view.messages,s)
   if(s.checklistCorrection&&audit?.gaps.length)projection.messages.push({role:'user',content:'【制作检查】'+s.checklistCorrection})
@@ -196,33 +207,37 @@ export async function executeTurn({project,tools,dispatch,text,history,system,se
    emit({type:'context',history:view.historyOmitted,groups:view.groupsOmitted})
   }
   emit({type:'status',label:s.round?'模型处理工具结果 · 第 '+(s.round+1)+' 轮':'等待模型响应'})
+  projectionState={stage,audit,route,version,chars}
+  return payload
+ }
+ const shrink=()=>{
+  const {chars}=projectionState
+  check(!s.recovery,'上下文仍超出模型限制，请使用更大上下文或缩小任务。')
+   s.retrySize=chars;s.recovery=true;s.budget=Math.max(1200,Math.floor(s.budget*.22))
+   emit({type:'status',label:'上下文超限，压缩旧记录后重试'})
+   persist()
+ }
+ const accept=answer=>{
+  const {stage,audit,route,version}=projectionState
   let message
-  try{
-   const answer=await request(api.url,api.token,payload,signal,emit,api.protocol,api.plain,api.advanced)
    message={role:'assistant',content:typeof answer.content==='string'?answer.content:null}
    if(typeof answer.reasoning_content==='string'&&answer.tool_calls?.length)message.reasoning_content=answer.reasoning_content
    if(answer.wire)message.wire=answer.wire
    if(answer.tool_calls?.length)message.tool_calls=answer.tool_calls.map(c=>({id:c.id,type:'function',function:{name:c.function.name,arguments:c.function.arguments}}))
-  }catch(e){
-   if(e.code!=='CONTEXT_LIMIT'||s.recovery)throw e
-   s.retrySize=chars;s.recovery=true;s.budget=Math.max(1200,Math.floor(s.budget*.22))
-   emit({type:'status',label:'上下文超限，压缩旧记录后重试'})
-   persist();continue
-  }
   s.round++
   if(revision()!==version){
    emit({type:'redirect',number:revision()})
    s.stalled=false
-   persist();continue
+   persist();return
   }
   if(!message.tool_calls){
-   if(stage==='room'&&(s.roomAttempts||0)<2){s.roomAttempts=(s.roomAttempts||0)+1;persist();continue}
+   if(stage==='room'&&(s.roomAttempts||0)<2){s.roomAttempts=(s.roomAttempts||0)+1;persist();return}
    if(stage==='layout'&&s.workshop){
     const unfinished=productionReview(project,{...s,productionReview:true},text).layout.maps.filter(m=>!m.detail&&!m.solid)
     if(unfinished.length&&(s.drawRetry||0)<2){
      s.drawRetry=(s.drawRetry||0)+1
      s.guidance={action:'repair',issues:unfinished.map(m=>'地图 #'+m.id+' 尚未实际绘制，请直接执行 draft_tiles')}
-     persist();continue
+     persist();return
     }
    }
    check(message.content?.trim(),'模型未返回答复。')
@@ -230,14 +245,14 @@ export async function executeTurn({project,tools,dispatch,text,history,system,se
    if((project.painted||s.productionReview)&&!api.plain&&s.unresolved.length&&(s.repairCount||0)<2){
     s.repairCount=(s.repairCount||0)+1
     s.repairNote='仍有未解决的修改错误，先修正相同目标的参数。'+s.unresolved.map(r=>r[1]).join(' / ')
-    persist();continue
+    persist();return
    }
    if(audit&&audit.gaps.length&&!s.workshop&&!s.stalled&&(s.reviewCount||0)<2){
     s.reviewCount=(s.reviewCount||0)+1
     emit({type:'status',label:'制作检查 · '+audit.gaps[0]})
     s.guidance={issues:audit.gaps,action:'repair'}
     s.checklistCorrection='系统尚未验收。先继续调用制作工具修正列出的缺项。'+audit.gaps.join(' / ')
-    persist();continue
+    persist();return
    }
    if(s.assignment){
     const assessment=decision(project,s,answer)
@@ -246,7 +261,7 @@ export async function executeTurn({project,tools,dispatch,text,history,system,se
     if(assessment.action==='repair'){
      correction(s,assessment)
      emit({type:'status',label:'补齐阶段验收 · '+assessment.issues[0]})
-     persist();continue
+     persist();return
     }
    }
    s.reply=answer
@@ -260,6 +275,7 @@ export async function executeTurn({project,tools,dispatch,text,history,system,se
   }
   persist()
  }
+ const finish=async()=>{
  phase('verify')
  const goals=evaluateGoals(project,s)
  if(goals.total){
@@ -301,4 +317,25 @@ export async function executeTurn({project,tools,dispatch,text,history,system,se
  const incomplete=Object.values(s.playStatus||{}).filter(Boolean)
  if(incomplete.length)reply='实机验收未完成 · '+incomplete.join(' / ')+'\n\n'+reply
  return clip(reply,32000)
+ }
+ return {begin,state,nextTool,prepare,shrink,accept,finish}
+}
+
+// In-process driver for native RGSS jobs and engine regression tests.
+export async function executeTurn(options){
+ const turn=createTurn(options)
+ const {api,signal,emit}=options
+ await turn.begin()
+ while(!turn.state().done){
+  if(turn.state().pending){await turn.nextTool();continue}
+  const payload=turn.prepare()
+  if(!payload)break
+  try{
+   turn.accept(await request(api.url,api.token,payload,signal,emit,api.protocol,api.plain,api.advanced))
+  }catch(e){
+   if(e.code!=='CONTEXT_LIMIT')throw e
+   turn.shrink()
+  }
+ }
+ return turn.finish()
 }

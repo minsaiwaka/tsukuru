@@ -83,8 +83,8 @@ internal sealed class Desktop : Form {
   poll.Start();
  }
  async Task<string> Launch(){
-  var node=Path.Combine(Bootstrap.App,"runtime","node.exe");
-  var ps=new ProcessStartInfo(node,"server.mjs --no-open"){
+  var host=Path.Combine(Bootstrap.App,"host","TsukuruHost.exe");
+  var ps=new ProcessStartInfo(host,"--no-open"){
    WorkingDirectory=Bootstrap.App,UseShellExecute=false,CreateNoWindow=true,
    RedirectStandardOutput=true,RedirectStandardInput=true,RedirectStandardError=true,
    StandardOutputEncoding=Encoding.UTF8,StandardErrorEncoding=Encoding.UTF8
@@ -100,7 +100,8 @@ internal sealed class Desktop : Form {
   foreach(var key in new[]{"NODE_OPTIONS","NODE_PATH","NODE_DEBUG","NODE_V8_COVERAGE","NODE_REDIRECT_WARNINGS"})ps.EnvironmentVariables.Remove(key);
   ps.EnvironmentVariables["TSUKURU_DESKTOP"]="1";
   ps.EnvironmentVariables["LOCALAPPDATA"]=Path.GetDirectoryName(Bootstrap.Root);
-  ps.EnvironmentVariables["TSUKURU_FFMPEG"]=Path.Combine(Bootstrap.App,"runtime","ffmpeg.exe");
+  var ffmpeg=Path.Combine(Bootstrap.App,"runtime","ffmpeg.exe");
+  if(File.Exists(ffmpeg))ps.EnvironmentVariables["TSUKURU_FFMPEG"]=ffmpeg;
   backend=Process.Start(ps);
   backend.ErrorDataReceived+=delegate{};backend.BeginErrorReadLine();
   var endpoint=backend.StandardOutput.ReadLineAsync();

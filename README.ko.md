@@ -6,110 +6,112 @@
   <img src="rma/web/Tsukuru.svg" width="64" height="64" alt="">
 </p>
 <h1 align="center">Tsukuru</h1>
-<p align="center"><strong>RPG Maker를 위한 AI 에이전트</strong></p>
-<p align="center">
-  <a href="#빠른-시작">빠른 시작</a> ·
-  <a href="#테스트-범위">테스트 범위</a> ·
-  <a href="#모델-설정">모델 설정</a> ·
-  <a href="docs/windows.md">Windows 빌드</a> ·
-  <a href="CHANGELOG.ko.md">변경 내역</a>
-</p>
+<p align="center"><strong>RPG Maker 게임 기획과 제작을 돕는 에이전트</strong></p>
 
-매표소 바로 앞에서 결정 키를 눌러도 직원이 대답하지 않습니다. 스위치가 켜지면서 다른 이벤트 페이지가 활성화됐을까요? 카운터 타일에 속성을 지정하지 않았을까요? 어느 칸에서 어느 쪽을 바라봐야 대화가 시작될까요?
+[Windows x64 다운로드](https://github.com/minsaiwaka/tsukuru/releases/download/v0.9.0/Tsukuru-0.9.0-windows-x64.exe) · [0.9.0 미리 보기](https://github.com/minsaiwaka/tsukuru/releases/tag/v0.9.0) · [변경 기록](CHANGELOG.ko.md) · [Windows 빌드](docs/windows.md) · [이전 버전 0.7.0](https://github.com/minsaiwaka/tsukuru/releases/tag/v0.7.0)
 
-Tsukuru는 프로젝트의 맵과 타일 통행 설정, 이벤트 페이지를 읽습니다. 상호작용 조건을 추적하고 수정안을 만든 뒤, MV에서는 게임 사본으로 직접 경로를 확인할 수 있습니다.
+Tsukuru는 맵과 이벤트 페이지, 타일셋, 데이터베이스를 읽습니다. 퀘스트를 기획하고 이벤트를 만든 뒤 플레이어가 목표를 달성할 수 있는지 확인하세요. 변경 사항은 초안에서 비교한 다음 프로젝트에 반영하거나 내보낼 수 있습니다.
 
-![내장 데모의 맵과 이벤트 목록](docs/workspace.png)
+![데모 프로젝트와 맵 검사 화면](docs/workspace.png)
 
-**0.8.0 미리 보기** XP와 VX Ace 에디터에서 프로젝트를 만들고 테스트 플레이로 대화를 확인할 수 있습니다. [변경 내역과 알려진 문제](CHANGELOG.ko.md#080)
+## 시작하기
 
-## 빠른 시작
+1. Windows x64 프로그램을 실행합니다. Python과 Node.js가 포함되어 있으며 화면 표시에 Microsoft Edge WebView2를 사용합니다.
+2. 로컬 계정을 만들고 복구 코드를 보관합니다. 왼쪽 아래 언어 메뉴에서 한국어를 선택합니다.
+3. **프로젝트 검사 → 경로**에서 맵 1과 이벤트 1을 선택하고 실행합니다.
+4. **Ctrl+,** 로 모델 설정을 엽니다. 제공사와 모델 ID, API 키를 입력합니다. 프로젝트 편집에는 도구 호출을 지원하는 모델을 선택합니다.
+5. **Ctrl+O** 로 프로젝트를 엽니다. 초안을 반영하기 전에 RPG Maker에서 진행 중인 작업을 저장합니다.
 
-Windows x64와 [Node.js 24 이상](https://nodejs.org/)이 필요합니다. 브라우저 버전은 별도의 npm 패키지 설치 없이 실행됩니다.
+데모와 프로젝트 검사, 제작 계획 양식, 엔진 자료는 오프라인에서 사용할 수 있습니다.
+
+## 지원 범위
+
+| 에디터 | 프로젝트 파일 | 편집과 검사 | 플레이 테스트 |
+| --- | --- | --- | --- |
+| XP | `.rxproj` | 새 프로젝트, 타일, 이벤트, 대화 | F12로 시작 지점과 NPC 대화 확인 |
+| VX Ace | `.rvproj2` | 새 프로젝트, 타일, 이벤트, 대화 | F12로 시작 지점과 NPC 대화 확인 |
+| MV | `.rpgproject` | 새 프로젝트, 맵, 이벤트, 데이터베이스, 소재, 플러그인 | 복사본에서 이동, 메뉴 조작, 퀘스트 결과 기록 |
+| MZ | `.rmmzproject` | 맵, 이벤트, 데이터베이스, 정적 검사 | 에디터에서 직접 실행 |
+
+**지원 예정**　RPG Maker VX, RPG Maker 2003, RPG Maker 2000
+
+**지원 제외**　ACTION GAME MAKER, RPG MAKER U2U, Pixel Game Maker MV / アクションゲームツクールMV
+
+## 제작 계획
+
+**제작 계획 → 전체 제작 단계 불러오기**를 선택합니다. MV와 MZ는 12단계, XP와 VX Ace는 8단계로 시작합니다. 실제 MV, XP, VX Ace 프로젝트에는 플레이 테스트를 추가할 수 있습니다. 줄 단위로 순서를 바꾸고 `|` 뒤에 검증 도구를 쉼표로 구분해 적습니다.
+
+~~~text
+막차 탑승 조건과 실패 시 돌아갈 지점 정하기 | draft_document
+매표소 입구와 카운터 확인하기 | review_layers, inspect_cell
+구매 전후 대화 작성과 페이지 조건 확인하기 | draft_event, review_events
+구매 후 다시 대화하고 중복 결제 여부 확인하기 | trace_quest
+~~~
+
+기획 단계에서 핵심 플레이, 등장인물, 분기와 결말을 정합니다. 시범 맵에서 시작 위치와 출구를 확인한 뒤 이벤트와 대사, 직업 성장, 전투와 보상을 조정합니다. 배포 전에 캐릭터 이미지, 오디오 참조, 메뉴, 저장, 플러그인 순서를 점검합니다.
+
+실행 중에 지시를 추가하거나 일시 정지할 수 있습니다. 외부에서 프로젝트를 수정하면 관련 단계에 **확인 필요**가 표시됩니다.
+
+## 프로젝트 검사
+
+- **점검과 검색**　이벤트 구조와 소재, 플러그인을 점검합니다. 대사, 선택지, 주석, 데이터베이스 이름을 검색하고 스위치와 변수의 사용처를 추적합니다.
+- **이벤트**　뒷 페이지에 가려진 조건, 자동 실행 반복, 대기가 없는 병렬 처리, 겹친 장애물과 잘못된 이동 지점을 찾습니다.
+- **레이어**　타일과 통행 설정, 그림자, 영역, 시작 위치에서 걸어갈 수 있는 범위를 확인합니다.
+- **경로**　데모에서는 (9, 12)에서 위로 다섯 칸, 왼쪽으로 한 칸 이동합니다. (8, 7)에서 왼쪽을 보고 결정 버튼을 누르면 신문 가판대와 대화할 수 있습니다.
+- **수치**　MV와 MZ의 레벨별 직업 능력치 8개를 비교합니다. 적 ID와 목표 가격을 입력하면 양쪽의 필요 타격 횟수와 구매까지 필요한 전투 횟수를 추산합니다. 기본식은 `max(0, 공격력 × 4 − 방어력 × 2)`입니다. 장비, 특성, 스킬과 치명타는 전투 테스트에서 확인합니다.
+
+결과를 JSON으로 내보내거나 대화에 추가할 수 있습니다.
+
+![신문 가판대까지의 이동 경로](docs/route.png)
+
+## 장기 기억과 초안
+
+프로젝트 규칙에 명명 방식과 예약한 변수 번호를 기록하고 제작 계획의 프로젝트 설정에 인물과 이야기의 결정 사항을 저장합니다. Markdown 노트는 태그, 역링크, 선택형 벡터 검색을 지원합니다.
+
+기록은 프로젝트별로 검색합니다. 변경이 있는 작업은 파일에 반영한 뒤에 참조하며 되돌리거나 폐기한 초안은 완료한 작업에서 제외합니다. 대상이 달라지면 다시 읽도록 안내합니다.
+
+표준 권한에서는 차이를 확인한 뒤 취소, 내보내기, 반영 중에서 선택합니다. 자동 반영 중 맵에 새 문제가 생기면 초안으로 보관합니다. 원본은 반영 기록의 `before` 폴더에 남습니다.
+
+## 플레이 테스트와 모델
+
+MV를 찾지 못하면 `RMA_MV_HOME`에 `RPGMV.exe`가 있는 폴더를 지정합니다. Steam판은 먼저 Steam을 실행합니다. `trace_quest`는 지정한 상태에서 경로를 추정하고 `live_quest`는 MV 복사본에서 실제 이벤트와 변수, 보상, 중단 지점을 기록합니다. [XP와 VX Ace 설정](docs/rgss.md) · [공식 문서와 제작 예시](docs/design.md)
+
+Chat Completions, OpenAI Responses, Anthropic Messages, Google Gemini를 지원합니다. 이미지, 음성 인식, 음성 합성, 임베딩은 각각 설정합니다. 변환에는 FFmpeg를 PATH에 추가하거나 `TSUKURU_FFMPEG`에 실행 파일을 지정합니다.
+
+로컬 계정은 작업 공간과 모델 설정을 암호화합니다. 모델을 호출하면 요청과 관련 프로젝트 정보가 선택한 제공사로 전송됩니다. 비밀번호를 잊었다면 프로그램 종료 후 `%LOCALAPPDATA%\Tsukuru\config\reset.cmd`를 실행하고 복구 코드를 입력합니다.
+
+## 소스에서 실행
+
+Windows x64와 Python 3.11 이상을 사용합니다. 의존성 목록에 Node.js 24가 포함되어 있습니다.
 
 ~~~powershell
 git clone https://github.com/minsaiwaka/tsukuru.git
 cd tsukuru
-node .\rma\server.mjs --demo
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe .\rma\server.py --demo
 ~~~
 
-1. 로컬 계정을 만들고 복구 코드를 따로 보관하세요. 사이드바에서 언어를 바꿀 수 있습니다.
-2. **Ctrl+,** 로 모델 설정을 열고 제공업체, 모델 ID, API 키를 입력하세요. 프로젝트를 조작하려면 도구 호출을 지원하는 모델이 필요합니다.
-3. 프로젝트 패널에서 **셀 검사**를 선택하고 맵을 클릭하세요. 데모에서 아래와 같이 요청해 볼 수도 있습니다.
+`--demo` 대신 프로젝트 폴더나 파일을 지정하세요. 종료하려면 **Ctrl+C** 를 누릅니다.
 
-> 1번 맵의 (9, 12)에서 출발해서 (7, 7)에 있는 신문 가판대 직원과 대화할 수 있는 위치까지 가는 길을 알려 줘. 마지막에 어느 쪽을 바라봐야 하는지도 확인해 줘. 맵은 그대로 둬.
+### 명령줄과 MCP
 
-데모를 살펴보는 데는 RPG Maker 설치나 모델 연결이 필요하지 않습니다. 터미널에서 **Ctrl+C** 를 누르면 서버가 종료됩니다.
-
-직접 만든 게임은 **프로젝트 열기**에서 `.rxproj`, `.rvproj2`, `.rpgproject` 또는 `.rmmzproject` 파일을 선택하세요. 기본 권한에서는 수정안을 검토한 뒤 적용합니다. 전체 권한을 허용하면 현재 프로젝트에 변경 사항을 자동으로 적용할 수 있습니다.
-
-## 요청 예시
-
-| 작업 | 예시 |
-| --- | --- |
-| 맵 | 남쪽 출구 아래 칸이 왜 막혔지? 출발 지점과 다음 맵의 도착 지점을 모두 확인해 줘. |
-| 이벤트 | 방에 다시 들어가면 상자가 초기화돼. 셀프 스위치와 활성 페이지를 확인해 줘. |
-| 대사 | 예전 역 이름이 나오는 대사를 찾아 줘. 화자 이름과 색상 제어 문자는 유지해 줘. |
-| 캐릭터 | 다른 캐릭터와 프레임 크기를 맞춰서 배달원의 네 방향 걷기 시트를 만들어 줘. |
-| 전투 | 힐러가 8레벨에 회복 스킬을 배우고 지금 장비로 사용할 수 있을까? |
-| 보상 | 퀘스트 완료 후 의뢰인에게 두 번 말을 걸고, 각 대화 직후의 소지금을 비교해 줘. |
-
-여러 세션에 걸쳐 작업하려면 **제작 계획**에 한 줄씩 단계를 적으세요. `|` 뒤에는 확인에 쓸 도구 이름을 지정할 수 있습니다.
-
-~~~text
-12번 스위치를 읽는 이벤트 찾기 | references
-성문이 열린 뒤 이동 경로 확인하기 | trace_quest
-MV 에디터에서 경로 테스트하기 | live_quest
-~~~
-
-프로젝트 노트는 폴더, 링크, 백링크 및 Markdown 내보내기를 지원합니다. 작업 기록에서 도구 실행 결과와 모델 제공업체가 보고한 토큰 사용량을 확인할 수 있습니다.
-
-## 테스트 범위
-
-| RPG Maker | 검증 상태 |
-| --- | --- |
-| MV 1.6.1 | 플레이 테스트 완료 |
-| VX Ace | 플레이 테스트 완료 |
-| XP | 플레이 테스트 완료 |
-| MZ | 프로젝트 읽기·쓰기만 확인 |
-
-[XP 및 VX Ace 사용법](docs/rgss.md)
-
-### MV 플레이 테스트
-
-RPG Maker에서 편집 내용을 먼저 저장하세요. Steam 버전은 Steam을 먼저 실행하세요. MV를 찾지 못하면 `RMA_MV_HOME`에 `RPGMV.exe`가 있는 폴더를 지정한 뒤 서버를 실행하세요.
-
-새 게임부터 시작하도록 요청하고 확인하려는 결과를 알려 주세요. Tsukuru는 임시 사본에서 이동하고 메뉴를 조작하며 실제로 실행된 이벤트 페이지를 기록합니다. 캐릭터 일러스트가 나타나는 시점, 환경음이 시작되는 시점, 조작권이 돌아오는 시점도 확인할 수 있습니다.
-
-`trace_quest`는 지정한 전투 결과를 바탕으로 경로를 예측합니다. `live_quest`는 MV에서 관찰한 결과를 기록합니다. 선택지나 방향 확인 단계에서 중단되면 이후 단계는 검증되지 않은 상태로 남습니다. 커스텀 전투 메뉴는 직접 조작해야 할 수 있습니다.
-
-## 모델 설정
-
-| 인터페이스 | 설정 |
-| --- | --- |
-| Chat Completions | DeepSeek, OpenAI, Qwen, GLM, Kimi, MiniMax, OpenRouter 및 호환 서비스 |
-| 기타 대화 프로토콜 | OpenAI Responses, Anthropic Messages, Google Gemini |
-| 로컬 서버 | 기본값은 `http://127.0.0.1:11434/v1/chat/completions` |
-| 미디어 및 검색 | 이미지 인식, 이미지 생성, 음성 인식, 음성 합성, 임베딩을 개별 설정 |
-
-고급 설정에서 temperature, top-p, 출력 한도와 추가 JSON 필드를 지정할 수 있습니다. [대화 어댑터](rma/lib/providers.mjs) · [미디어 어댑터](rma/lib/services.mjs)
-
-앱은 PC에서 실행됩니다. 선택한 모델 엔드포인트로 요청과 관련 프로젝트 정보가 전송됩니다. 게임 파일, 내보낸 파일 및 임시 사본은 로컬 계정의 암호화된 작업 공간 외부에 있습니다.
-
-## 스킬과 플러그인
-
-- [이벤트 스킬](rma/skills/rm-events/SKILL.md)을 참고해 Markdown 파일을 작성하세요. 폴더와 스킬의 이름을 일치시켜 주세요.
-- [대사 검색 플러그인](rma/extensions/dialogue)은 JSON 선언과 JavaScript 실행 파일로 구성됩니다. 활성화된 플러그인은 로컬 파일과 네트워크에 접근할 수 있습니다.
-
-영어, 중국어 간체, 일본어, 한국어 UI를 지원합니다. 일부 자료와 스킬 설명, 진단 메시지는 중국어로 표시됩니다.
-
-## 개발
+아래 명령은 점검, 검색, 이벤트, 레이어, 경로, 참조, 직업 성장, 제작 계획 순서입니다. 마지막 명령은 표준 입출력 방식으로 MCP 서버를 시작합니다. 클라이언트 작업 폴더는 저장소 루트로 지정합니다.
 
 ~~~powershell
-node --test rma/test/*.test.mjs
-node continuity-sim.mjs
+$python = ".\.venv\Scripts\python.exe"
+$game = "D:\Games\MyProject\Game.rpgproject"
+& $python rma/server.py $game --audit
+& $python rma/server.py $game --search "역 앞"
+& $python rma/server.py $game --events 1
+& $python rma/server.py $game --layers 1
+& $python rma/server.py $game --route 1 2
+& $python rma/server.py $game --refs switch 12
+& $python rma/server.py $game --growth 1
+& $python rma/server.py $game --plan
+& $python rma/server.py $game --mcp
 ~~~
 
-[Windows 빌드 안내](docs/windows.md)에 데스크톱 의존성과 MV 설치가 필요한 테스트가 정리되어 있습니다.
+**단축키**　Ctrl+K 검색 · Ctrl+N 새 작업 · Ctrl+O 열기 · Ctrl+J 프로젝트 · Ctrl+B 사이드바 · Ctrl+, 모델
 
-[에이전트 루프](rma/lib/turn.mjs) · [맵 상호작용](rma/lib/spatial.mjs) · [플레이 테스트](rma/lib/playback.mjs) · [타사 라이선스](rma/THIRD_PARTY_NOTICES.md)
+[빌드 및 테스트](docs/windows.md) · [플러그인 예제](rma/extensions/dialogue) · [라이선스 안내](rma/THIRD_PARTY_NOTICES.md)

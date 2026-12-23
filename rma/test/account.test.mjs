@@ -129,7 +129,7 @@ test('backend login required for every workspace endpoint; sessions and saved se
  const {createInterface}=await import('node:readline')
  const {once}=await import('node:events')
  const {fileURLToPath}=await import('node:url')
- const proc=spawn(process.execPath,['server.mjs','--demo','--no-open'],{
+ const proc=spawn(process.env.TSUKURU_PYTHON||'python',['server.py','--demo','--no-open'],{
   cwd:fileURLToPath(new URL('..',import.meta.url)),
   env:{...process.env,LOCALAPPDATA:tmp,DEEPSEEK_API_KEY:'sample-unassigned-key',TSUKURU_ENV_ACCOUNT:''},stdio:['ignore','pipe','inherit']})
  t.after(async()=>{if(proc.exitCode===null){const done=once(proc,'exit');proc.kill();await done}})

@@ -15,9 +15,9 @@ using System.Runtime.InteropServices;
 [assembly: AssemblyProduct("Tsukuru")]
 [assembly: AssemblyDescription("RPG Maker desktop assistant")]
 [assembly: AssemblyCompany("Tsukuru")]
-[assembly: AssemblyVersion("0.8.0.0")]
-[assembly: AssemblyFileVersion("0.8.0.0")]
-[assembly: AssemblyInformationalVersion("0.8.0")]
+[assembly: AssemblyVersion("0.9.0.0")]
+[assembly: AssemblyFileVersion("0.9.0.0")]
+[assembly: AssemblyInformationalVersion("0.9.0")]
 
 internal static class Bootstrap {
  internal static readonly string Root=Path.GetFullPath(Path.Combine(Environment.GetEnvironmentVariable("LOCALAPPDATA")??Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"Tsukuru"));
@@ -48,7 +48,7 @@ internal static class Bootstrap {
   Ensure(Root);
   string index;
   using(var input=new StreamReader(Exe.GetManifestResourceStream("tsukuru.manifest"),Encoding.UTF8))index=input.ReadToEnd();
-  var version="0.8.0-"+Digest(Encoding.UTF8.GetBytes(index)).Substring(0,12);
+  var version="0.9.0-"+Digest(Encoding.UTF8.GetBytes(index)).Substring(0,12);
   App=Path.Combine(Root,"app",version);
   Ensure(Path.Combine(Root,"app"));Ensure(App);
   var map=new Dictionary<string,string>(StringComparer.OrdinalIgnoreCase);

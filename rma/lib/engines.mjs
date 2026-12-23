@@ -9,6 +9,9 @@ export const engines=[
 ]
 export function identify(files){
  const found=engines.filter(e=>files.some(s=>s.toLowerCase().endsWith(e.marker)))
+ if(!found.length&&files.some(s=>/\.rvproj$/i.test(s)))throw Error('RPG Maker VX 尚未适配。VX Ace 工程使用 .rvproj2。')
+ if(!found.length&&files.some(s=>/^RPG_RT\.(?:lmt|ldb)$/i.test(s)))throw Error('RPG Maker 2000 / 2003 尚未适配。')
+ if(!found.length&&files.some(s=>/\.pgmmv$/i.test(s)))throw Error('不支持 Pixel Game Maker MV / アクションゲームツクールMV。')
  if(found.length!==1)throw Error('请选择含单一工程入口的目录。支持 '+engines.map(e=>e.marker).join('、')+'。')
  return found[0].version
 }

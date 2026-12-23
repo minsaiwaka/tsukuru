@@ -2,11 +2,11 @@
 import {evaluateGoals} from './goals.mjs'
 import {editNames} from './studio.mjs'
 import {clip} from './context.mjs'
-const evidenceTools=new Set([...editNames,'review_scene','live_cues','inspect_cell','trace_quest','event_contact','live_input','live_quest','live_start','review_story','review_game','impact','audit','simulate_events','references','sprites','plugins','balance_report','journey','pathfind','live_walk','verify','inspect_map','actor_stats','music_audit','engine_compare'])
+const evidenceTools=new Set(['review_layers','review_events','growth_scenario','search_project','rgss_playtest',...editNames,'review_scene','live_cues','inspect_cell','trace_quest','event_contact','live_input','live_quest','live_start','review_story','review_game','impact','audit','simulate_events','references','sprites','plugins','balance_report','journey','pathfind','live_walk','verify','inspect_map','actor_stats','music_audit','engine_compare'])
 export function remaining(p,s){
  const goals=evaluateGoals(p,s)
  const current=s.assignment
- const successful=[...new Set(s.evidence.filter(r=>!['verify','review_scene','live_cues','inspect_cell','trace_quest','event_contact','live_input','live_quest','live_start','review_story','review_game','journey','simulate_events','pathfind','actor_stats','balance_report'].includes(r.tool)||r.revision===p.edits.length).map(r=>r.tool))]
+ const successful=[...new Set(s.evidence.filter(r=>!['review_layers','review_events','growth_scenario','search_project','rgss_playtest','verify','review_scene','live_cues','inspect_cell','trace_quest','event_contact','live_input','live_quest','live_start','review_story','review_game','journey','simulate_events','pathfind','actor_stats','balance_report'].includes(r.tool)||r.revision===p.edits.length).map(r=>r.tool))]
  const missing=(current?.requires||[]).filter(name=>!successful.includes(name))
  const issues=Object.values(s.playStatus||{}).filter(Boolean)
  if(current){

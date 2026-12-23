@@ -44,7 +44,11 @@ function welcome(){
  const d=S.info.demo
  const tasks=[['audit',uiText('排查工程'),uiText('检查整个工程的传送、事件页、行走图和插件，按影响排序。')],['plus',uiText('设计事件'),d?uiText('地图1 (15,7) 添加 NPC，名字为接待员，说「门诊在二楼。」再次交谈说「请收好挂号单。」'):uiText('根据当前地图的空位，设计一位能给出两条线索的 NPC，先生成事件草稿。')],['route',uiText('验证通行'),d?uiText('地图1 从 (9,12) 走到 (16,7) 的静态路线'):uiText('检查出生点到第一个传送事件的静态路线，报告坐标。')],['box',uiText('分析插件'),uiText('核对当前启用的插件、加载顺序和缺失文件。')]]
  const recent=S.tasks.filter(t=>t.root===S.root).slice(0,4)
- const rows=recent.length?recent.map(t=>taskRow(t,true)).join(''):tasks.map(([ic,label,s])=>'<button data-text="'+esc(s)+'" title="'+esc(s)+'">'+icon(ic)+label+'</button>').join('')
+ const rows=recent.length?recent.map(t=>taskRow(t,true)).join(''):tasks.map(([ic,label,s],i)=>{
+  const local=['audit',null,'route','search'][i]
+  if(local)return '<button data-quick="'+local+'">'+icon(ic)+(i===3?tr4('查找对白','Find dialogue','会話検索','대사 검색'):label)+'</button>'
+  return '<button data-text="'+esc(s)+'" title="'+esc(s)+'">'+icon(ic)+label+'</button>'
+ }).join('')
  const folder='<img src="/Tsukuru.svg" width="44" height="44" alt="">'
  return '<div class="welcome"><button id="projectTitle" data-open="1" title="'+esc(S.root||uiText('演示工程'))+'">'+folder+'<h1>'+esc(S.info.title)+'</h1>'+icon('down')+'</button></div><div id="dock"></div><section class="starts">'+(recent.length?uiText('<div class="smallTitle">最近任务<button data-book="1">全部 ↗</button></div>'):'')+'<div class="suggestions '+(recent.length?'':'quick')+'">'+rows+'</div></section>'
 }

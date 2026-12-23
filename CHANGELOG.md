@@ -6,7 +6,23 @@
 
 [← Tsukuru](README.md)
 
-0.7.0 is the first public source snapshot. Earlier entries summarize local Windows builds. The repository starts here, so there are no retroactive tags for those builds.
+## 0.9.0
+
+**Preview · 2026-12-23** · [Windows x64 and source](https://github.com/minsaiwaka/tsukuru/releases/tag/v0.9.0)
+
+### Production
+- Load an editable workflow for each editor, from the brief and prototype through maps, story, progression, combat, assets, testing and release.
+- Run project checks offline. Export JSON, send a report to chat or trace a route directly from an event search result.
+- Browse 22 engine topics with examples, manuals and tutorials.
+
+### Checks and recall
+- Detect shadowed event pages, risky autoruns, passage errors and invalid transfers. Compare class curves and purchases. New map risks pause automatic delivery.
+- Filter task recall by project, delivery state and object changes. Combine keyword and optional vector rankings in project notes.
+
+### Runtime
+- Python runs the local service, sessions, model requests, task scheduling and MCP. Node.js handles engine tools and plugins.
+- The Windows build bundles both runtimes. Media conversion uses a local FFmpeg installation.
+- Choose a high local port to avoid browser restrictions on lower ports.
 
 ## 0.8.0
 

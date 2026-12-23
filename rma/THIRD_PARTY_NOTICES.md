@@ -11,4 +11,4 @@ The application includes code or reference material under the following licenses
 | [MV CoreScript](https://github.com/rpgtkoolmv/corescript) | [MIT](vendor/MV-Core-LICENSE.txt) |
 | [RPG Maker Agent Skills](https://github.com/nightquill/rpgmaker-agent-skills) | [MIT](vendor/nightquill-LICENSE.txt) |
 
-The local Windows build also uses Node.js, WebView2 and FFmpeg. Their notices are included with the runtime components.
+The Windows package includes Python, aiohttp and its dependencies, Node.js and the WebView2 SDK loader. Their license files are in the installed app’s licenses directory. The optional media tools use a separately installed FFmpeg.

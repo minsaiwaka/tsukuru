@@ -233,17 +233,17 @@ export function accountGate(base=accountBase,clock=Date.now,protect=protectWindo
    return {session:current.sid,until,remember,recovery}
   }catch(e){store?.close();throw e}finally{busy=false}
  }
- async function handle(req,res,json,b){
+ async function withSession(session,active,callback){
   expire()
-  const session=req.headers['x-tsukuru-session']
-  if(req.url.startsWith('/auth/'))return json(await auth(req.url,b,session,build))
-  if(!matches(session)){res.statusCode=401;return json({error:'账户已锁定。'})}
+  if(!matches(session))throw Object.assign(Error('账户已锁定。'),{code:'LOCKED'})
   const s=current
-  if(req.url!=='/live'&&req.url!=='/ping')s.last=clock()
-  if(req.url==='/ping'||req.url==='/activity')return json({until:s.until,remember:s.remember})
+  if(active)s.last=clock()
   s.open++
-  try{return await s.store.run(()=>s.app.handle(req,res,obj=>{if(s===current)json(obj);else res.end()},b))}
-  finally{if(!--s.open&&s!==current)s.store.close()}
+  try{
+   const data=await s.store.run(()=>callback(s))
+   if(current!==s)throw Object.assign(Error('账户已锁定。'),{code:'LOCKED'})
+   return data
+  }finally{if(!--s.open&&s!==current)s.store.close()}
  }
- return {handle,auth,expire,lock,valid:matches}
+ return {withSession,auth,expire,lock,valid:matches}
 }

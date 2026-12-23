@@ -1,12 +1,13 @@
-"""Local Windows x64 release. No network, no package manager, no user profile data."""
+"""Build the Windows x64 app from an isolated Python environment."""
 from pathlib import Path
-import hashlib,json,os,shutil,subprocess,zipfile
+from importlib.metadata import distribution
+import sys,hashlib,json,os,shutil,subprocess,zipfile
 here=Path(__file__).resolve().parent
 src=here/'source' if (here/'source').is_dir() else here.parent/'rma'
 deps=here/'deps'
 out=here/'build'
 version=json.loads((src/'package.json').read_text('utf8'))['version']
-files=['rgss.mjs','server.mjs','package.json','SYSTEM.md','THIRD_PARTY_NOTICES.md','本地账户.md','多模态与平台.md']
+files=['rgss.mjs','engine.mjs','package.json','SYSTEM.md','THIRD_PARTY_NOTICES.md','本地账户.md','多模态与平台.md']
 pinned={
  'node.exe':'58E74BF02FC5BBACC41DCB8BEF089961CD5BDDD37830B87784E4FC624D145D1F',
  'ffmpeg.exe':'4989001B5BE5D48018A50F081780702647D11FBE8CFA0C644BFAE09D3A4B29D0',
@@ -17,12 +18,20 @@ def digest(file):
  with open(file,'rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()
 def components():
  for name,sha in pinned.items():
+  if name=='ffmpeg.exe' and '--with-ffmpeg' not in sys.argv:continue
   p=deps/name
   if not p.exists() and name in ['node.exe','ffmpeg.exe']:
    p=Path(os.environ['ProgramFiles'])/'nodejs'/name if name=='node.exe' else Path(os.environ['SystemRoot'])/'System32'/name
   if digest(p).upper()!=sha:raise RuntimeError('SHA-256 mismatch '+name)
   yield 'runtime/'+name,p
- for name in ['GPLv3.txt','Node-LICENSE.txt','LICENSE.txt','Components.txt']:
+ yield 'licenses/Python.txt',Path(sys.base_prefix)/'LICENSE.txt'
+ for name in ['aiohttp','aiosignal','aiohappyeyeballs','attrs','frozenlist','multidict','propcache','yarl','idna','typing-extensions','pyinstaller']:
+  package=distribution(name)
+  for file in package.files or []:
+   if '.dist-info/' in str(file) and ('LICENSE' in file.name.upper() or 'COPYING' in file.name.upper()):
+    yield 'licenses/'+name+'-'+file.name,Path(package.locate_file(file))
+ if '--with-ffmpeg' in sys.argv:yield 'licenses/GPLv3.txt',deps/'GPLv3.txt'
+ for name in ['Node-LICENSE.txt','LICENSE.txt','Components.txt']:
   yield 'licenses/'+name,deps/name
 def source():
  for name in files:yield name,src/name
@@ -49,6 +58,14 @@ def build():
  if '"'+version+'"' not in (here/'Bootstrap.cs').read_text('utf8'):raise ValueError('Incorrect version')
  runtime=dict(components())
  app=dict(source())
+ # Build only from the current interpreter's environment. Keep Python private to this app.
+ run(sys.executable,'-m','PyInstaller','--noconfirm','--clean','--onedir','--noupx',
+     '--name','TsukuruHost','--distpath',out/'dist','--workpath',out/'pyi','--specpath',out,
+     '--exclude-module','nodejs_wheel',src/'server.py')
+ host=out/'dist'/'TsukuruHost'
+ for file in sorted(host.rglob('*')):
+  if file.is_file():app['host/'+file.relative_to(host).as_posix()]=file
+
  node=runtime['runtime/node.exe']
  for k,p in app.items():
   if k.endswith(('.js','.mjs')):run(node,'--check',p)

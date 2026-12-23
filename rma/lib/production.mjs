@@ -7,7 +7,7 @@ import {projectSignals} from './impact.mjs'
 import {editNames} from './studio.mjs'
 import {clip} from './context.mjs'
 
-const measurable=new Set([...editNames,'review_scene','live_cues','inspect_cell','trace_quest','event_contact','live_input','live_quest','live_start','review_story','review_game','inspect_map','audit','impact','references','simulate_events','balance_report','journey','pathfind','actor_stats','engine_compare','live_walk','sprites','plugins','music_audit','verify'])
+const measurable=new Set(['review_layers','review_events','growth_scenario','search_project','rgss_playtest',...editNames,'review_scene','live_cues','inspect_cell','trace_quest','event_contact','live_input','live_quest','live_start','review_story','review_game','inspect_map','audit','impact','references','simulate_events','balance_report','journey','pathfind','actor_stats','engine_compare','live_walk','sprites','plugins','music_audit','verify'])
 const modes={pause:'paused',resume:'active',block:'blocked',complete:'complete',create:'active'}
 const continuation=/^(?:请|帮我|接着)?(?:继续(?:$|[。！ ，,]|下一|制作|上次|这个|工程|项目|开发|推进|计划|进度|第)|接着做|下一阶段|continue\b|resume\b|next milestone|続き|再開|계속|이어서)/iu
 export const proposalTool={name:'plan_production',description:'用户要求制定长期制作计划时，提议跨会话里程碑。只提议，不写入工程。每步命名具体成果，requires 指明验收该步必须成功的制作或核查工具。之后由用户在制作计划中启用。',
@@ -169,5 +169,16 @@ export function production(get,save){
   }
   if(n!==state.roundsStarted){foldGoal(doc.events);commit(p,doc)}
  }
- return {index,view,prepare,change,reconcile}
+ async function retrieve(p,sid,query,continuing,rank){
+  const rows=entries(p).filter(e=>e.sid!==sid&&(!e.changes||e.delivery==='已写入'))
+  const eligible=rows.map(({id,title,artifacts,excerpt,delivery,changes,at})=>({id,title,artifacts,excerpt,delivery,changes,at}))
+  if(!eligible.length)return []
+  const matches=await rank({query,continuing},eligible)
+  return matches.map(hit=>{
+   const original=rows.find(e=>e.id===hit.task)
+   const changed=drift(p,original.proof)
+   return {...hit,changed,note:changed.length?'对象已经变化，请重新读取。'+original.title:hit.note}
+  })
+ }
+ return {index,view,prepare,change,reconcile,retrieve}
 }

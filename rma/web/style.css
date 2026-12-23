@@ -569,3 +569,34 @@ img[src="/Tsukuru.svg"]{object-fit:contain;flex-shrink:0}
 .cellTable th{font-weight:500;color:var(--muted)}
 #editorPlay{white-space:normal}
 #dialogBody .buttons:has(#nativePlay),#dialogBody .buttons:has(#newMV){flex-wrap:wrap}
+
+.formats{display:flex;flex-wrap:wrap;justify-content:space-between;color:var(--sub);font-size:12px;margin:14px 0;gap:6px}
+.formats details[open]{flex:1 1 100%}
+.formats p{margin:6px 0}
+#prod-template{background:var(--panel);margin:0 0 12px}
+dialog:has(#checks){width:min(790px,96vw);padding:24px 28px}
+.qcHead{display:flex;align-items:baseline;gap:12px;padding-right:30px;flex-wrap:wrap}
+.qcHead h2{margin:0}
+#checks small,#checks label span,.qcCount{color:var(--sub);font-size:12px}
+#checks nav{display:flex;flex-wrap:wrap;gap:3px;margin:18px 0;border-bottom:1px solid var(--line);padding-bottom:12px}
+#checks nav button{padding:6px 10px;color:var(--sub);font-size:13px}
+#checks nav button[aria-pressed=true]{background:#222;color:white}
+#qcFields{display:flex;flex-wrap:wrap;gap:9px;align-items:flex-end}
+#qcFields label{display:grid;flex:1 1 90px;min-width:0;gap:4px;margin:0}
+#qcFields label:has(#qcLevels){flex-basis:165px}
+#qcFields input,#qcFields select,#qcFields button{height:38px;min-width:0;width:100%;margin:0;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:#fafafa}
+#qcFields button{width:auto;padding:6px 15px;background:#eee}
+#qcReport{max-height:48vh;overflow:auto;margin:12px 0;min-height:105px}
+.qcMetrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(95px,1fr));gap:9px;margin-bottom:13px}
+.qcMetrics>div{background:#f6f6f5;padding:12px 15px;border-radius:10px}
+.qcMetrics b{display:block;font-size:21px;font-weight:550;font-variant-numeric:tabular-nums}
+.qcRow{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:10px 2px;gap:6px;border-bottom:1px solid #f0f0ef;font-size:13px}
+.qcRow code,.qcRow button{color:#686869;font:12px var(--mono)}
+.qcRow button{color:#27614c;background:#f0f6f3}
+.qcOk{color:var(--ok)}
+.qcTable{max-width:100%;overflow:auto;margin:10px 0}
+.qcTable table{margin:0;font-variant-numeric:tabular-nums;white-space:nowrap}
+#qcFoot{display:flex;gap:10px;justify-content:flex-end;align-items:center;padding-top:12px;border-top:1px solid var(--line)}
+@media(max-width:600px){dialog:has(#checks){padding:18px 14px}.qcMetrics{grid-template-columns:1fr 1fr}#checks nav{margin:12px 0;gap:2px}#checks nav button{padding:5px 7px}}
+.lesson ol{padding-left:20px}.lesson li{margin:12px 0}.lesson a{color:#26634f;text-underline-offset:3px}.lesson small{color:var(--sub)}
+#productionPanel .liveChoice{display:inline-flex;align-items:center;gap:5px;margin:0 0 12px 12px}#productionPanel #includeLive{width:16px;height:16px;margin:0}
