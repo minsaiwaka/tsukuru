@@ -10,18 +10,20 @@ from html import escape
 from pathlib import Path
 from uuid import uuid4
 
-from PySide6.QtCore import Qt, QTimer
+from PySide6.QtCore import QDir, QLocale, Qt, QTimer
 from PySide6.QtGui import QIcon
 from PySide6.QtWidgets import (
+    QAbstractButton,
     QApplication,
     QCheckBox,
     QDialog,
     QFileDialog,
     QInputDialog,
+    QLabel,
     QListWidget,
+    QListWidgetItem,
     QMessageBox,
     QPlainTextEdit,
-    QStackedWidget,
     QTabWidget,
     QVBoxLayout,
     QWidget,
@@ -32,10 +34,10 @@ from .catalog import resource
 from .engine import Engine
 from .plan import blueprint
 from .providers import ENDPOINTS, configure
+from .shell import Shell, mark
 from .store import ROOT, Store, check, dump
 from .widgets import (
     STYLE,
-    Canvas,
     box,
     btn,
     choose,
@@ -74,7 +76,7 @@ ACTIONS = {
 
 
 def ask(w, t):
-    return QMessageBox.question(w, "Tsukuru", t) == QMessageBox.Yes
+    return QMessageBox.question(w, "Tsukuru", w.translated(t)) == QMessageBox.Yes
 
 
 def fill(combo, items):
@@ -89,7 +91,10 @@ def fill(combo, items):
 
 def pick(w):
     return QFileDialog.getOpenFileName(
-        w, "打开工程", "", "RPG Maker (*.rpgproject *.rmmzproject *.rvproj2 *.rxproj)"
+        w,
+        w.translated("打开工程"),
+        "",
+        "RPG Maker (*.rpgproject *.rmmzproject *.rvproj2 *.rxproj)",
     )[0]
 
 
@@ -101,7 +106,14 @@ class Login(QDialog):
         self.e = engine
         self.loop = loop
         status = loop.run_until_complete(self.auth("status"))
+        self.locale = choose({"zh-CN": "简体中文", "en": "English"})
+        self.locale.setCurrentIndex(
+            0 if QLocale.system().language() == QLocale.Chinese else 1
+        )
+        self.locale.setMinimumWidth(115)
         self.mode = choose(dict(login="登录", create="创建本地账户", reset="重置密码"))
+        self.continue_btn = btn("继续", self.submit, "go")
+        self.locale.activated.connect(self.change)
         self.name = line("账户 ID")
         self.pw = line("密码", True)
         self.code = line("恢复码", True)
@@ -116,7 +128,7 @@ class Login(QDialog):
         l.setContentsMargins(38, 40, 38, 38)
         l.addWidget(
             box(
-                label("Tsukuru", "title"),
+                row(mark("brand", 32), label("Tsukuru", "title"), None, self.locale),
                 label("RPG Maker   /   " + __version__, "muted"),
                 self.mode,
                 self.name,
@@ -124,7 +136,7 @@ class Login(QDialog):
                 self.pw,
                 self.keep,
                 self.note,
-                btn("继续", self.submit, "go"),
+                self.continue_btn,
                 space=14,
             )
         )
@@ -136,10 +148,31 @@ class Login(QDialog):
             except ValueError:
                 self.note.setText("请重新登录。")
 
+    def L(self, cn, en):
+        return en if self.locale.currentData() == "en" else cn
+
     def change(self):
+        for i, t in enumerate(
+            [
+                ("登录", "Sign in"),
+                ("创建本地账户", "Create local account"),
+                ("重置密码", "Reset password"),
+            ]
+        ):
+            self.mode.setItemText(i, self.L(*t))
+        self.keep.setText(
+            self.L("在此电脑上保持登录 7 天", "Stay signed in for 7 days")
+        )
+        self.continue_btn.setText(self.L("继续", "Continue"))
+        self.name.setPlaceholderText(self.L("账户 ID", "Account ID"))
+        self.code.setPlaceholderText(self.L("恢复码", "Recovery code"))
         self.code.setVisible(self.mode.currentData() == "reset")
         self.pw.setPlaceholderText(
-            "密码" if self.mode.currentIndex() == 0 else "新密码，至少 15 个字符"
+            self.L("密码", "Password")
+            if self.mode.currentIndex() == 0
+            else self.L(
+                "新密码，至少 15 个字符", "New password, at least 15 characters"
+            )
         )
 
     async def auth(self, op):
@@ -166,22 +199,23 @@ class Login(QDialog):
             recovery = code or r.get("recovery")
             if recovery:
                 m = QMessageBox(self)
-                m.setWindowTitle("账户恢复码")
-                m.setText("请单独保存恢复码")
+                m.setWindowTitle(self.L("账户恢复码", "Recovery code"))
+                m.setText(self.L("请单独保存恢复码", "Keep this code in a safe place."))
                 m.setInformativeText(recovery)
                 m.setTextInteractionFlags(Qt.TextSelectableByMouse)
                 m.exec()
+            if self.locale.currentIndex() >= 0 and not self.e.store.get(
+                "desktop-locale"
+            ):
+                self.e.store.save("desktop-locale", self.locale.currentData())
             self.accept()
         except Exception as ex:
             self.note.setText(str(ex) or "请核对账户和恢复码。")
 
 
-class Window(QWidget):
+class Window(Shell, QWidget):
     def __init__(self, e, ws, loop):
         super().__init__()
-        self.setWindowTitle("Tsukuru   ·   RPG Maker")
-        self.resize(1220, 802)
-        self.setMinimumSize(1040, 690)
         self.e = e
         self.ws = ws
         self.loop = loop
@@ -189,74 +223,9 @@ class Window(QWidget):
         self.data = {}
         self.last = None
         self.pause = None
-        self.title = label("", "title")
-        self.project = label("", "strong")
-        self.meta = label("", "muted")
-        self.status = label("就绪", "muted")
-        self.status.setWordWrap(True)
-        self.nav = []
-        self.pages = QStackedWidget()
-        for i, page in enumerate(
-            (
-                self.inspect_ui,
-                self.chat_ui,
-                self.plan_ui,
-                self.battle_ui,
-                self.memory_ui,
-                self.files_ui,
-                self.history_ui,
-                self.guide_ui,
-                self.model_ui,
-            )
-        ):
-            b = btn(PAGES[i], lambda i=i: self.goto(i), "nav")
-            b.setCheckable(True)
-            self.nav.append(b)
-            self.pages.addWidget(page())
-        icon = label()
-        icon.setPixmap(QApplication.windowIcon().pixmap(32))
-        side = box(
-            row(icon, label("Tsukuru", "title"), None),
-            label("   RPG MAKER    /    " + __version__, "muted"),
-            label(""),
-            *self.nav,
-            None,
-            btn("锁定账户", self.lock),
-        )
-        side.setFixedWidth(190)
-        side.setObjectName("sidebar")
-        side.layout().setContentsMargins(15, 24, 15, 22)
-        side.layout().setSpacing(5)
-        top = row(
-            self.title,
-            None,
-            box(self.project, self.meta, space=2),
-            btn("打开工程", self.open_file),
-            btn("新建", self.new_file),
-            btn("示例", lambda: self.action("open", root="")),
-        )
-        body = box(top, (self.pages, 1), self.status, space=17)
-        body.layout().setContentsMargins(26, 24, 26, 15)
-        l = QVBoxLayout(self)
-        l.setContentsMargins(0, 0, 0, 0)
-        l.addWidget(row(side, (body, 1)))
-        self.goto(0)
-        self.clock = QTimer(self)
-        self.clock.timeout.connect(self.alive)
-        self.clock.start(1500)
-        self.reload_config()
-        self.refresh(loop.run_until_complete(ws.snapshot()))
-        self.run_check()
-
-    def goto(self, i):
-        self.pages.setCurrentIndex(i)
-        self.title.setText(PAGES[i])
-        for j, b in enumerate(self.nav):
-            b.setChecked(j == i)
-
-    def info(self, text):
-        self.status.setText(str(text)[:260])
-        self.status.setToolTip(str(text))
+        self.actions = ACTIONS
+        self.page_names = PAGES
+        self.setup_shell()
 
     def launch(self, coro, done=None, msg="处理中…"):
         if self.busy:
@@ -286,6 +255,7 @@ class Window(QWidget):
                     self.close()
             finally:
                 self.busy = False
+                self.show_chat()
 
         self.job = self.loop.create_task(execute())
 
@@ -334,63 +304,31 @@ class Window(QWidget):
     def new_file(self):
         v, ok = QInputDialog.getItem(
             self,
-            "新建工程",
-            "引擎",
+            self.L("新建工程", "New project"),
+            self.L("引擎", "Engine"),
             ["MV", *self.ws.meta["native"]["legacy"]],
             0,
             False,
         )
-        if ok and (folder := QFileDialog.getSaveFileName(self, "新工程目录")[0]):
+        if ok and (
+            folder := QFileDialog.getSaveFileName(
+                self, self.L("新工程目录", "New project folder")
+            )[0]
+        ):
             self.action("newMV" if v == "MV" else "newRGSS", root=folder, version=v)
-
-    def inspect_ui(self):
-        self.maps = choose()
-        self.maps.activated.connect(
-            lambda: self.action("focus", mapId=self.maps.currentData())
-        )
-        self.events = choose()
-        self.events.activated.connect(self.show_route)
-        self.canvas = Canvas()
-        self.canvas.selected.connect(self.probe)
-        self.coords = label("", "muted")
-        self.op = choose(ACTIONS)
-        self.op.setMinimumWidth(165)
-        self.report = viewer()
-        self.raw = QCheckBox("原始数据")
-        self.raw.toggled.connect(self.render_report)
-        self.query = line("搜索事件、台词、数据库")
-        self.query.returnPressed.connect(self.search)
-        self.playlist = btn("多路线试玩", self.multi)
-        self.go = btn("运行检查", self.run_check, "go")
-        left = box(
-            row((self.maps, 1), (self.events, 1)),
-            (self.canvas, 1),
-            row(label("S  出生点     ①  事件     ■  阻挡", "muted"), None, self.coords),
-            row(
-                (self.query, 1),
-                btn("搜索", self.search),
-                self.playlist,
-                btn("编辑器", lambda: self.action("editor")),
-            ),
-        )
-        right = box(
-            row((self.op, 1), self.go),
-            (self.report, 1),
-            row(
-                self.raw, None, btn("导出", self.export), btn("交给助手", self.to_chat)
-            ),
-        )
-        return row((left, 6), (right, 4))
 
     def search(self):
         if self.query.text():
             self.inspect("search_project", dict(query=self.query.text()))
 
     def show_route(self):
-        self.op.setCurrentIndex(self.op.findData("route_trials"))
-        self.run_check()
+        self.open_check("route_trials")
 
     def probe(self, x, y):
+        self.goto(0)
+        self.filterbar.hide()
+        self.settings.show()
+        self.highlight()
         self.coords.setText(f"X {x}   Y {y}")
         for ev in self.canvas.g.m["events"]:
             if (ev["x"], ev["y"]) == (x, y):
@@ -430,20 +368,57 @@ class Window(QWidget):
         if self.e.project.demo or self.e.project.version != "MV":
             self.info("多路线试玩需要本机 MV 工程。")
             return
-        steps = [
-            dict(steps=[dict(mapId=self.maps.currentData(), eventId=e["id"])])
-            for e in self.canvas.g.m["events"][:2]
-        ]
-        v, ok = QInputDialog.getMultiLineText(
-            self,
-            "多路线试玩",
-            "路线 JSON · 每条路线从新游戏开始",
-            json.dumps(steps, ensure_ascii=False, indent=2),
+        dialog = QDialog(self)
+        dialog.setWindowTitle(self.translated("多路线试玩"))
+        dialog.resize(480, 400)
+        choices = QListWidget()
+        advanced = QCheckBox(self.L("自定义路线 JSON", "Custom routes (JSON)"))
+        editor = QPlainTextEdit()
+        editor.hide()
+        mid = self.maps.currentData()
+        for i, e in enumerate(self.canvas.g.m["events"]):
+            item = QListWidgetItem(f"E{e['id']:03d}    {e['name']}", choices)
+            item.setData(Qt.UserRole, e["id"])
+            item.setCheckState(Qt.Checked if i < 2 else Qt.Unchecked)
+
+        def selected():
+            return [
+                dict(steps=[dict(mapId=mid, eventId=choices.item(i).data(Qt.UserRole))])
+                for i in range(choices.count())
+                if choices.item(i).checkState() == Qt.Checked
+            ]
+
+        def switch(checked):
+            choices.setVisible(not checked)
+            editor.setVisible(checked)
+            if checked and not editor.toPlainText():
+                editor.setPlainText(
+                    json.dumps(selected(), ensure_ascii=False, indent=2)
+                )
+
+        advanced.toggled.connect(switch)
+        QVBoxLayout(dialog).addWidget(
+            box(
+                label(
+                    self.L("每条路线从新游戏开始", "Each route starts a new game"),
+                    "muted",
+                ),
+                choices,
+                editor,
+                row(
+                    advanced,
+                    None,
+                    btn(self.L("取消", "Cancel"), dialog.reject),
+                    btn(self.L("继续", "Continue"), dialog.accept, "go"),
+                ),
+            )
         )
-        if not ok:
+        if not dialog.exec():
             return
         try:
-            routes = json.loads(v)
+            routes = (
+                json.loads(editor.toPlainText()) if advanced.isChecked() else selected()
+            )
             check(
                 isinstance(routes, list) and 1 <= len(routes) <= 8,
                 "请填写 1–8 条路线。",
@@ -490,18 +465,13 @@ class Window(QWidget):
             self.canvas.paths = [v["points"] for v in r["routes"]]
             self.canvas.update()
 
-    def render_report(self):
-        if self.last is not None:
-            self.report.setPlainText(
-                json.dumps(self.last, indent=2, ensure_ascii=False)
-                if self.raw.isChecked()
-                else describe(self.last) or "无记录"
-            )
-
     def export(self):
         if self.last is not None and (
             f := QFileDialog.getSaveFileName(
-                self, "导出检查结果", "report.json", "JSON (*.json)"
+                self,
+                self.L("导出检查结果", "Export results"),
+                "report.json",
+                "JSON (*.json)",
             )[0]
         ):
             try:
@@ -513,43 +483,17 @@ class Window(QWidget):
                 self.info(err)
 
     def to_chat(self):
-        self.prompt.setPlainText(
-            "请复核检查结果，给出修改建议。\n" + self.report.toPlainText()[:3500]
+        if self.last is None:
+            return
+        self.insert(
+            ("\n" if self.prompt.toPlainText() else "")
+            + self.L(
+                "请复核检查结果，给出修改建议。\n",
+                "Review these results and suggest changes.\n",
+            )
+            + self.report.toPlainText()[:3500]
         )
         self.goto(1)
-
-    def chat_ui(self):
-        self.chat = viewer()
-        self.prompt = QPlainTextEdit()
-        self.prompt.setMaximumHeight(114)
-        self.prompt.setPlaceholderText("描述目标、地图和要验证的结果")
-        self.allow = QCheckBox("允许副本试玩")
-        self.plugins = QCheckBox("允许插件草稿")
-        self.use_model = btn("选择模型", lambda: self.goto(8))
-        self.resume = btn("恢复任务", lambda: self.send(resume=True))
-        self.abandon = btn(
-            "放弃任务", lambda: self.action("abandon", id=self.pause["id"])
-        )
-        return box(
-            row(
-                self.use_model,
-                None,
-                self.allow,
-                self.plugins,
-                btn("新会话", lambda: self.action("clear")),
-            ),
-            (self.chat, 1),
-            self.prompt,
-            row(
-                self.resume,
-                self.abandon,
-                None,
-                btn("补充", lambda: self.control("steer")),
-                btn("暂停", lambda: self.control("pause")),
-                btn("停止", lambda: self.control("stop")),
-                btn("发送任务", self.send, "go"),
-            ),
-        )
 
     def control(self, op):
         if self.ws.agent:
@@ -596,7 +540,14 @@ class Window(QWidget):
             agent = await self.ws.handle("run", body)
             q = agent.subscribe()
             self.prompt.clear()
-            self.chat.append("<b>你</b>　" + escape(body["text"]))
+            self.show_chat(True)
+            self.chat.append(
+                "<b>"
+                + self.L("你", "You")
+                + "</b>　"
+                + escape(body["text"])
+                + "<br><br><b>Tsukuru</b><br>"
+            )
             try:
                 while True:
                     ev = await q.get()
@@ -619,9 +570,11 @@ class Window(QWidget):
         self.objective = line("本轮制作目标")
         self.stages = QPlainTextEdit()
         self.planstate = label("", "strong")
-        self.stages.setPlaceholderText(
-            '每行一个阶段，示例\n地图 1 传送点 | review_events | [{"kind":"valid_transfers","mapId":1}]'
-        )
+        self.stages.setPlaceholderText("每行一个阶段")
+        self.criteria = label("", "muted")
+        advanced = QCheckBox("验收条件")
+        advanced.toggled.connect(self.criteria.setVisible)
+        self.criteria.hide()
         self.progress = QListWidget()
         return box(
             row(
@@ -630,9 +583,7 @@ class Window(QWidget):
                 btn("采用建议", self.proposal),
                 btn("保存计划", self.save_plan, "go"),
             ),
-            label(
-                "阶段名称  |  必查工具（空格分隔）  |  验收条件（选填 JSON）", "muted"
-            ),
+            row(advanced, self.criteria, None),
             (self.stages, 4),
             self.planstate,
             (self.progress, 3),
@@ -649,7 +600,7 @@ class Window(QWidget):
     def template(self):
         steps = blueprint(
             self.e.project.version,
-            self.ws.language,
+            "en" if self.english else "zh-CN",
             live=self.allow.isChecked(),
             demo=self.e.project.demo,
         )
@@ -720,13 +671,17 @@ class Window(QWidget):
         self.cls = choose()
         self.foe = choose()
         self.skill = choose()
+        self.skill_label = label("技能")
         self.level = spin(5, 1, 99)
         self.count = spin(500, 10, 3000)
         self.seed = spin(42, 0, 999999)
         self.price = spin(400, 0, 999999)
         self.cost = spin(0, 0)
         self.savings = spin(0, 0)
+        for s in (self.price, self.savings, self.cost):
+            s.setMinimumWidth(72)
         self.breport = viewer()
+        self.breport.setObjectName("report")
         self.equip = line("例如 1,2")
         self.armor = line("例如 3,4")
         self.chance = spin(95, 0, 100)
@@ -734,18 +689,18 @@ class Window(QWidget):
         left = box(
             label("队伍与敌人", "strong"),
             row(label("职业"), (self.cls, 1), label("等级"), self.level),
-            row(label("技能"), (self.skill, 1)),
+            row(self.skill_label, (self.skill, 1)),
             row(label("敌人"), (self.foe, 1)),
             row(label("武器 ID"), (self.equip, 1), label("防具 ID"), (self.armor, 1)),
             row(label("命中 %"), self.chance, label("暴击 %"), self.crit),
             label("经济目标", "strong"),
             row(
                 label("物价"),
-                self.price,
+                (self.price, 1),
                 label("本金"),
-                self.savings,
+                (self.savings, 1),
                 label("场均支出"),
-                self.cost,
+                (self.cost, 1),
             ),
             row(label("场次"), self.count, label("随机种子"), self.seed),
             row(
@@ -753,7 +708,7 @@ class Window(QWidget):
             ),
             None,
         )
-        return row((left, 4), (self.breport, 5))
+        return box((left, 5), (self.breport, 6), h=True, space=28)
 
     def sim(self, growth=False):
         try:
@@ -779,7 +734,7 @@ class Window(QWidget):
                     name="growth_scenario" if growth else "battle_trials",
                     args=a,
                 ),
-                lambda r: self.breport.setPlainText(describe(r)),
+                self.battle_result,
             )
         except ValueError:
             self.info("装备 ID 请用英文逗号分隔。")
@@ -957,19 +912,78 @@ class Window(QWidget):
             self.action("discard")
 
     def apply(self):
-        if ask(self, "确认已检查差异，并备份、写入以下工程？\n" + self.ws.root):
+        if ask(
+            self,
+            self.L(
+                "确认已检查差异，并备份、写入以下工程？\n",
+                "Back up and apply the reviewed changes to this project?\n",
+            )
+            + self.ws.root,
+        ):
             self.action("apply", intent="save-reviewed-draft")
 
     def history_ui(self):
         self.threads = QListWidget()
         self.records = viewer()
+        self.details = QCheckBox("原始数据")
+        self.details.toggled.connect(self.render_history)
         self.threads.itemDoubleClicked.connect(self.restore)
         return box(
             row(label("最近会话", "strong"), None, btn("恢复选中会话", self.restore)),
             (self.threads, 2),
-            label("当前任务与验收记录", "strong"),
+            row(label("当前任务与验收记录", "strong"), None, self.details),
             (self.records, 3),
         )
+
+    def render_history(self):
+        parts = []
+        for r in reversed(self.data.get("history", [])):
+            if not r.get("taskId"):
+                continue
+            if self.details.isChecked():
+                fields = (
+                    "title",
+                    "state",
+                    "taskId",
+                    "stage",
+                    "goals",
+                    "evidence",
+                    "playtests",
+                    "versions",
+                    "readings",
+                    "delivery",
+                )
+                parts.append(
+                    json.dumps(
+                        {k: r[k] for k in fields if k in r},
+                        indent=2,
+                        ensure_ascii=False,
+                    )
+                )
+                continue
+            title = "   ·   ".join(
+                self.translated(str(r[k]))
+                for k in ("state", "delivery", "title")
+                if r.get(k)
+            )
+            rows = [title]
+            for ev in r.get("evidence", []):
+                a = ev.get("args") or {}
+                loc = " ".join(
+                    f"{t}{a[key]}"
+                    for t, key in (("M", "mapId"), ("E", "eventId"))
+                    if key in a
+                )
+                rows.append(
+                    ("✓ " if ev.get("passed") else "× ")
+                    + ev.get("tool", "")
+                    + "   "
+                    + loc
+                    + "   "
+                    + str(ev.get("reason") or "")
+                )
+            parts.append("\n".join(rows))
+        self.records.setPlainText("\n\n".join(parts) or self.L("暂无任务", "No tasks"))
 
     def restore(self):
         i = self.threads.currentRow()
@@ -1040,7 +1054,7 @@ class Window(QWidget):
         self.plain.setChecked(bool(c.get("plain")))
         self.keep.setChecked(bool(c))
         self.lang.setCurrentIndex(max(0, self.lang.findData(self.ws.language)))
-        self.use_model.setText(c.get("model") or "选择模型")
+        self.use_model.setText(c.get("model") or self.L("接入模型", "Connect model"))
         em = self.e.store.get("embedding", {})
         self.emburl.setText(em.get("endpoint", ""))
         self.embmodel.setText(em.get("model", ""))
@@ -1069,7 +1083,7 @@ class Window(QWidget):
                 "language", self.payload(language=self.lang.currentData())
             )
             self.config = c
-            self.use_model.setText(c["model"] or "选择模型")
+            self.use_model.setText(c["model"] or self.L("接入模型", "Connect model"))
 
         self.launch(task(), lambda _: self.info("已保存"))
 
@@ -1092,11 +1106,6 @@ class Window(QWidget):
             self.fvalue.clear()
             self.source.clear()
         if session or d["rev"] != prev.get("rev") or d["focus"] != prev.get("focus"):
-            self.project.setText(info["title"][:24])
-            self.project.setToolTip(p.root)
-            self.meta.setText(
-                f"{'示例  ·  ' if p.demo else ''}{p.version}   /   {len(p.maps)} 张地图   /   {len(p.edits)} 项草稿"
-            )
             self.playlist.setVisible(p.version == "MV" and not p.demo)
             self.report.clear()
             self.last = None
@@ -1108,17 +1117,18 @@ class Window(QWidget):
                 [
                     (
                         m["id"],
-                        f"M{m['id']:03d}   {m['name']}   {m['width']} × {m['height']}",
+                        f"#{m['id']:03d}   {self.demo_name(m['name'])}",
                     )
                     for m in info["maps"]
                 ],
             )
             self.maps.setCurrentIndex(self.maps.findData(p.focus))
             self.canvas.load(p, p.focus)
+            self.sync_map()
             fill(
                 self.events,
                 [
-                    (e["id"], f"E{e['id']:03d}   {e['name']}")
+                    (e["id"], f"E{e['id']:03d}   {self.demo_name(e['name'])}")
                     for e in self.canvas.g.m["events"]
                 ],
             )
@@ -1129,9 +1139,13 @@ class Window(QWidget):
             ]:
                 fill(
                     c,
-                    ([(0, "基础攻击")] if key == "Skills" else [])
+                    (
+                        [(0, self.L("基础攻击", "Basic attack"))]
+                        if key == "Skills"
+                        else []
+                    )
                     + [
-                        (i, f"{i}   {e['name']}")
+                        (i, f"{i}   {self.demo_name(e['name'])}")
                         for i, e in enumerate(p.db.get(key, []))
                         if e
                         and e.get("name")
@@ -1147,17 +1161,22 @@ class Window(QWidget):
             )
             self.guide()
             self.changes.setPlainText(
-                "\n\n".join(e["summary"] for e in p.edits) or "暂无草稿"
+                "\n\n".join(e["summary"] for e in p.edits)
+                or self.L("暂无草稿", "No drafts")
             )
         self.pause = self.ws.paused.get(self.ws.sid)
         self.resume.setVisible(bool(self.pause))
         self.abandon.setVisible(bool(self.pause))
         self.chat.setHtml(
             "".join(
-                '<p style="color:#116953"><b>'
-                + ("你" if m["role"] == "user" else "Tsukuru")
+                '<p style="color:#383838"><b>'
+                + (self.L("你", "You") if m["role"] == "user" else "Tsukuru")
                 + "　"
-                + escape(m.get("state", "") + "　" + m.get("delivery", ""))
+                + escape(
+                    self.translated(m.get("state", ""))
+                    + "　"
+                    + self.translated(m.get("delivery", ""))
+                )
                 + "</b></p><p>"
                 + escape(m.get("content", "")).replace("\n", "<br>")
                 + "</p>"
@@ -1165,41 +1184,18 @@ class Window(QWidget):
             )
         )
         self.chat.verticalScrollBar().setValue(self.chat.verticalScrollBar().maximum())
+        self.sync_shell(d)
         self.threads.clear()
         self.threads.addItems(
             [r["project"] + "    /    " + r["title"] for r in d["threads"]]
         )
-        self.records.setPlainText(
-            "\n\n".join(
-                json.dumps(
-                    {
-                        k: v
-                        for k, v in r.items()
-                        if k
-                        in (
-                            "title",
-                            "state",
-                            "evidence",
-                            "playtests",
-                            "versions",
-                            "stage",
-                            "goals",
-                            "readings",
-                            "delivery",
-                            "taskId",
-                        )
-                    },
-                    indent=2,
-                    ensure_ascii=False,
-                )
-                for r in reversed(d["history"])
-                if r.get("taskId")
-            )
-            or "暂无任务"
-        )
+        self.render_history()
         plan = d["production"]
         g = plan["goal"] or {}
-        self.planstate.setText(f"阶段进度    {plan['done']} / {len(plan['stages'])}")
+        self.planstate.setText(
+            self.L("阶段进度", "Progress")
+            + f"    {plan['done']} / {len(plan['stages'])}"
+        )
         if (
             session
             or prev.get("production", {}).get("goal") != plan["goal"]
@@ -1218,7 +1214,7 @@ class Window(QWidget):
         )
         for st in plan["stages"]:
             self.progress.addItem(
-                states[st["state"]]
+                self.translated(states[st["state"]])
                 + "    "
                 + st["title"]
                 + "    "
@@ -1226,9 +1222,11 @@ class Window(QWidget):
             )
         f = d["facts"]
         self.fstatus.setText(
-            "存在冲突    " + "、".join(f["conflicts"])
+            self.L("存在冲突    ", "Conflicts    ") + "、".join(f["conflicts"])
             if f["conflicts"]
-            else f"生效 {len(f['current'])}    待核对 {len(f['pending'])}"
+            else self.L("生效 {}    待核对 {}", "Active {}    Pending {}").format(
+                len(f["current"]), len(f["pending"])
+            )
         )
         self.settings_list.clear()
         status = dict(
@@ -1240,11 +1238,15 @@ class Window(QWidget):
         )
         for r in reversed(f["history"]):
             self.settings_list.addItem(
-                f"{status[r['status']]}   v{r['version']}    {r['key']}    {r['value']}      /   {r['source']}"
+                f"{self.translated(status[r['status']])}   v{r['version']}    {r['key']}    {r['value']}      /   {r['source']}"
             )
         j = d["journal"]
         self.synonyms.setPlainText("\n".join(" = ".join(v) for v in j["aliases"]))
-        fill(self.notes, [(None, "选择笔记")] + [(k, k) for k in j["notes"]])
+        fill(
+            self.notes,
+            [(None, self.L("选择笔记", "Choose a note"))]
+            + [(k, k) for k in j["notes"]],
+        )
         self.lessons.clear()
         self.lessons.addItems(
             [r["source"] + "    " + r["text"] for r in reversed(j["lessons"])]
@@ -1260,6 +1262,7 @@ def launch(project="", demo=False, qa=None):
     app = QApplication(sys.argv[:1])
     app.setApplicationName("Tsukuru")
     app.setStyle("Fusion")
+    QDir.addSearchPath("art", str(ROOT / "resources"))
     app.setStyleSheet(STYLE)
     app.setWindowIcon(QIcon(str(ROOT / "resources/Tsukuru.svg")))
     loop = asyncio.new_event_loop()
@@ -1285,10 +1288,14 @@ def launch(project="", demo=False, qa=None):
         ws = Workspace(e, asyncio.Lock())
         run(ws.init(project, demo or bool(qa)))
         if not e.store.get("language"):
-            ws.language = "zh-CN"
+            ws.language = e.store.get("desktop-locale", "zh-CN")
+        if qa:
+            e.store.save("desktop-locale", "en")
         w = Window(e, ws, loop)
         if qa:
             w.setAttribute(Qt.WA_DontShowOnScreen)
+            w.resize(1440, 920)
+            w.toggle_rail()
         w.show()
         timer = QTimer()
 
@@ -1303,6 +1310,16 @@ def launch(project="", demo=False, qa=None):
             path = Path(qa)
             path.mkdir(exist_ok=True, parents=True)
 
+            def screenshot(name):
+                import re
+
+                for item in w.findChildren(QWidget):
+                    if item.isVisible() and isinstance(item, (QLabel, QAbstractButton)):
+                        check(
+                            not re.search(r"[\u3400-\u9fff]", item.text()), item.text()
+                        )
+                check(w.grab().save(str(path / (name + ".png"))), "Screenshot failed")
+
             def test(n=0):
                 if w.busy:
                     QTimer.singleShot(50, lambda: test(n))
@@ -1310,11 +1327,15 @@ def launch(project="", demo=False, qa=None):
                 try:
                     if n == 0:
                         check(w.last and w.last["count"] == 1, w.status.text())
-                        w.grab().save(str(path / "workspace.png"))
+                        screenshot("workspace")
                         w.show_route()
                     if n == 1:
                         check(w.last.get("routes"), w.status.text())
-                        w.grab().save(str(path / "route.png"))
+                        check(
+                            "Interaction tile" in w.report.toPlainText(),
+                            "English paths",
+                        )
+                        screenshot("route")
                         w.update_book("fact", key="港口", value="东岸")
                     if n == 2:
                         check(w.data["facts"]["current"], "memory")
@@ -1322,17 +1343,42 @@ def launch(project="", demo=False, qa=None):
                         w.sim()
                     if n == 3:
                         check(w.breport.toPlainText(), w.status.text())
-                        w.grab().save(str(path / "battle.png"))
+                        check("Win rate" in w.breport.toPlainText(), "English battles")
+                        screenshot("battle")
                         for i in range(len(PAGES)):
                             w.goto(i)
                             w.grab()
+                        w.goto(1)
+                        w.prompt.setPlainText("test")
+                        for code, expected in [(0, "雾镇手记"), (1, "Fogtown Journal")]:
+                            w.locale.setCurrentIndex(code)
+                            w.change_locale()
+                            check(
+                                w.project.text() == expected
+                                and w.prompt.toPlainText() == "test",
+                                "Locale",
+                            )
+                        w.toggle_rail()
+                        check(w.rail.isHidden(), "Rail toggle")
+                        w.resize(880, 640)
+                        w.toggle_rail()
+                        check(
+                            w.side.isHidden() and not w.rail.isHidden(), "Compact rail"
+                        )
+                        w.find_text()
+                        check(w.filterbar.isVisible(), "Search")
+                        w.escape_panel()
+                        check(
+                            w.shade.isHidden() and w.prompt.isEnabled(),
+                            "Return to chat",
+                        )
                         (path / "check.json").write_text(
                             dump(
                                 dict(
                                     version=__version__,
                                     ok=True,
                                     engine="Python",
-                                    checks=4,
+                                    checks=10,
                                 )
                             ),
                             "utf8",

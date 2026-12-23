@@ -1,5 +1,7 @@
 """Concrete evidence, exact postconditions and independent acceptance."""
 
+import re
+
 from .design import PARAMS
 from .editing import cell
 from .project import at
@@ -105,6 +107,26 @@ def check_goal(p, g):
     return False
 
 
+def event_targets(title, maps):
+    """Group explicit event numbers under the map named in the same clause."""
+    grouped = {}
+    current = None
+    for token in re.finditer(
+        r"(?:地图|マップ|맵|\bmap|\bM)\s*#?\s*(\d+)|(?:事件|イベント|이벤트|\bevent|\bE)\s*#?\s*(\d+)",
+        title,
+        re.I,
+    ):
+        if token[1]:
+            current = int(token[1])
+        else:
+            grouped.setdefault(current, set()).add(int(token[2]))
+    return [
+        (m, e)
+        for m in maps or [None]
+        for e in sorted(grouped.get(m) or grouped.get(None) or {None})
+    ]
+
+
 def assess(p, stage, receipts, goals, base_edits):
     issues = []
     successful = []
@@ -143,9 +165,23 @@ def assess(p, stage, receipts, goals, base_edits):
             )
             else []
         )
-        for mid in targets or [None]:
-            valid = [r for r in matches if mid is None or r["args"].get("mapId") == mid]
-            tag = tool + (f" · M{mid}" if mid else "")
+        pairs = [(m, None) for m in targets or [None]]
+        if tool in (
+            "explore_event",
+            "route_trials",
+            "revise_event",
+            "revise_dialogue",
+            "revise_page",
+        ):
+            pairs = event_targets(stage.get("title", ""), targets)
+        for mid, eid in pairs:
+            valid = [
+                r
+                for r in matches
+                if (mid is None or r["args"].get("mapId") == mid)
+                and (eid is None or r["args"].get("eventId") == eid)
+            ]
+            tag = tool + (f" · M{mid}" if mid else "") + (f" E{eid}" if eid else "")
             if not valid:
                 issues.append("缺少本版本检查 · " + tag)
                 continue

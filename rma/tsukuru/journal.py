@@ -24,8 +24,23 @@ def file_versions(p, paths):
     }
 
 
-def proof(p, evidence):
+def proof(p, evidence, goals=()):
     files = set(p.changed) | set(p.assets)
+    for g in goals:
+        if type(g.get("mapId")) is int:
+            files.add(p.rel(g["mapId"]))
+        if type(g.get("toMap")) is int:
+            files.add(p.rel(g["toMap"]))
+        if g.get("kind") == "valid_transfers" and g.get("mapId") in p.maps:
+            for e in p.design(g["mapId"])["events"]:
+                for page in e["pages"]:
+                    files.update(
+                        p.rel(t["mapId"])
+                        for t in page["transfers"]
+                        if type(t["mapId"]) is int
+                    )
+        if g.get("kind") in ("stat", "learning", "enemy", "actor", "world"):
+            files.update(f for f in p.files if not re.search(r"/Map\d+\.", f))
     for r in evidence:
         if r.get("error"):
             continue
@@ -165,11 +180,22 @@ class Book:
         self.store.save(self.key, data)
         self.data = data
 
+    def concept(self, key):
+        names = {normalize(key)}
+        while True:
+            n = len(names)
+            for group in self.data["aliases"]:
+                group = set(map(normalize, group))
+                if names & group:
+                    names.update(group)
+            if n == len(names):
+                return min(names)
+
     def facts(self):
         groups = {}
         for row in self.data["facts"]:
             if row["status"] in ("current", "pending"):
-                groups.setdefault(normalize(row["key"]), []).append(row)
+                groups.setdefault(self.concept(row["key"]), []).append(row)
         return dict(
             current=[
                 r for rows in groups.values() for r in rows if r["status"] == "current"
@@ -198,7 +224,7 @@ class Book:
             rows = [
                 r
                 for r in doc["facts"]
-                if normalize(r["key"]) == normalize(k)
+                if self.concept(r["key"]) == self.concept(k)
                 and r["status"] in ("current", "pending")
             ]
             check(
@@ -213,7 +239,9 @@ class Book:
                     source=b.get("source", "手工录入")[:240],
                     time=now(),
                     version=1
-                    + sum(normalize(r["key"]) == normalize(k) for r in doc["facts"]),
+                    + sum(
+                        self.concept(r["key"]) == self.concept(k) for r in doc["facts"]
+                    ),
                     status="pending" if rows or model else "current",
                 )
             )
@@ -226,7 +254,7 @@ class Book:
             if op == "accept":
                 for other in doc["facts"]:
                     if (
-                        normalize(row["key"]) == normalize(other["key"])
+                        self.concept(row["key"]) == self.concept(other["key"])
                         and other["status"] == "current"
                     ):
                         other.update(
@@ -244,6 +272,15 @@ class Book:
                 2 <= len(parts) <= 8 and all(len(v) <= 64 for v in parts),
                 "输入两个以上的同义词，用 = 分隔。",
             )
+            check(len(set(map(normalize, parts))) == len(parts), "同义词不能重复。")
+            related = set(map(self.concept, parts))
+            currents = [
+                r
+                for r in doc["facts"]
+                if r["status"] == "current" and self.concept(r["key"]) in related
+            ]
+            for r in currents[1:]:
+                r.update(status="pending")
             doc["aliases"].append(parts)
         elif op == "note":
             name = b["name"].strip()

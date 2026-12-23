@@ -278,6 +278,24 @@ class Turn:
                     "route_trials",
                 ):
                     issues.append(r["tool"] + " · " + r["reason"])
+        if not j["assignment"] and len(j["log"]) == self.base:
+            requested = re.search(
+                r"(新建|添加|创建|写入|改成|新增|修改).{0,90}(草稿|NPC|事件|地图|图块|对白|角色)|(?:create|add|edit|change).{0,90}(?:event|map|npc|draft|tile)",
+                j["text"],
+                re.I,
+            )
+            claimed = re.search(
+                r"已(?:经)?(?:成功)?(?:新建|创建|写入|新增|修改|添加)|草稿(?:已|准备)|(?:created|edited|wrote|added) (?:a |the )?(?:map|event|npc|draft)",
+                message.get("content") or "",
+                re.I,
+            )
+            if claimed or (
+                requested
+                and not re.search(
+                    r"如何|怎样|怎么|建议|方案|不要|how to|explain", j["text"], re.I
+                )
+            ):
+                issues.append("未检测到与任务对应的工程修改。")
         issues += list(j["failures"].values())
         answer = message.get("content") or ""
         if not answer.strip():
@@ -478,7 +496,9 @@ class Turn:
         if j.get("proposal"):
             msg["proposal"] = j["proposal"]
         if not error:
-            msg["versions"] = proof(self.p, j["evidence"])
+            msg["versions"] = proof(
+                self.p, j["evidence"], [*j["goals"], *(stage or {}).get("checks", [])]
+            )
         return [dict(role="user", content=j["text"]), msg]
 
     def finish(self, stamp):

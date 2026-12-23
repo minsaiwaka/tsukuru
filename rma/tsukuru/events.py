@@ -232,7 +232,11 @@ def execute(p, mid, eid, state, choice=None, outcome=None, limit=96):
                             lambda: old - value,
                             lambda: old * value,
                             lambda: old // value,
-                            lambda: old % value,
+                            lambda: (
+                                old % (-abs(value) if old < 0 else abs(value))
+                                if not p.legacy
+                                else old % value
+                            ),
                         ][x[2]]()
                         if abs(val) > 10**12:
                             raise Unknown("数值超出预算")
@@ -245,10 +249,18 @@ def execute(p, mid, eid, state, choice=None, outcome=None, limit=96):
                         -1 if op else 1
                     )
                     if code == 125:
-                        s["gold"] = max(0, s["gold"] + n)
+                        before = s["gold"]
+                        s["gold"] = max(0, before + n)
+                        if not p.legacy:
+                            s["gold"] = min(s["gold"], 99999999)
+                        n = s["gold"] - before
                     else:
                         k = str(x[0])
-                        s["counts"][k] = max(0, s["counts"].get(k, 0) + n)
+                        before = s["counts"].get(k, 0)
+                        s["counts"][k] = max(0, before + n)
+                        if not p.legacy:
+                            s["counts"][k] = min(99, s["counts"][k])
+                        n = s["counts"][k] - before
                         flag(s, "items", x[0], s["counts"][k] > 0)
                     if n > 0:
                         rewards.append(

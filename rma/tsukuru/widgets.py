@@ -17,36 +17,9 @@ from PySide6.QtWidgets import (
 )
 
 from .routes import Grid
+from .store import ROOT
 
-STYLE = """
-QWidget {background:#fafbf9;color:#22332f;font:14px "Microsoft YaHei UI"}
-QLabel {background:transparent}
-QLabel#title {font-size:23px;font-weight:bold;letter-spacing:1px}
-QLabel#strong {font-size:16px;font-weight:bold}
-QLabel#muted {font-size:13px;color:#56706a}
-QLabel#error {color:#aa411b}
-QWidget#sidebar QWidget {background:transparent}
-QWidget#sidebar {background:#eef2ee;border-right:1px solid #dae2dd}
-QPushButton {background:white;border:1px solid #d6ded9;border-radius:7px;padding:7px 12px}
-QPushButton:hover {background:#edf3ed;border-color:#8aa69b}
-QPushButton:disabled {color:#97a8a2;background:#f3f5f2}
-QPushButton#go {background:#116953;color:white;border-color:#116953;font-weight:bold}
-QPushButton#go:hover {background:#0e5646}
-QPushButton#nav {background:transparent;border:0;text-align:left;padding:11px 16px;font-size:15px;color:#46625b}
-QPushButton#nav:hover {background:#e4ebe5}
-QPushButton#nav:checked {background:#d3e8df;color:#105a45;font-weight:bold}
-QLineEdit,QSpinBox,QComboBox,QPlainTextEdit,QTextBrowser,QListWidget {background:white;border:1px solid #d5dfd9;border-radius:7px;padding:7px;selection-background-color:#15745b}
-QSpinBox,QComboBox {padding-right:20px}
-QComboBox QAbstractItemView{background:white;selection-background-color:#d3e8df;selection-color:#105a45}
-QLineEdit:focus,QPlainTextEdit:focus,QComboBox:focus {border-color:#438675}
-QListWidget::item {padding:8px;border-radius:4px}
-QListWidget::item:selected {color:#105a45;background:#d3e8df}
-QToolTip {background:white;color:#22332f}
-QCheckBox {background:transparent;spacing:7px}
-QTabBar::tab {background:#eef2ee;padding:9px 19px}
-QTabBar::tab:selected {background:#d3e8df;color:#105a45}
-QTabWidget::pane {border:0;padding-top:10px}
-"""
+STYLE = (ROOT / "resources/desktop.qss").read_text("utf8")
 
 
 def label(s="", role=""):
@@ -331,7 +304,7 @@ class Canvas(QWidget):
         super().__init__()
         self.g = None
         self.paths = []
-        self.setMinimumSize(310, 250)
+        self.setMinimumSize(180, 110)
         self.setCursor(Qt.CrossCursor)
 
     def load(self, p, mid):
@@ -357,9 +330,7 @@ class Canvas(QWidget):
         q = QPainter(self)
         q.setRenderHint(QPainter.Antialiasing)
         q.setPen(Qt.NoPen)
-        q.setBrush(QColor("#e8eeea"))
-        q.drawRoundedRect(self.rect(), 10, 10)
-        z = self.scale = min((self.width() - 30) / g.w, (self.height() - 30) / g.h)
+        z = self.scale = min((self.width() - 2) / g.w, (self.height() - 2) / g.h)
         self.left = (self.width() - z * g.w) / 2
         self.top = (self.height() - z * g.h) / 2
         q.translate(self.left, self.top)
@@ -369,19 +340,20 @@ class Canvas(QWidget):
             for x in range(0, g.w, step):
                 i = g.index((x, y))
                 mask = g.mask[i]
-                v = g.m["data"][i]
-                c = (
-                    "#718683"
-                    if mask == 15
-                    else "#b9b1a3"
-                    if mask is None
-                    else "#bad3c7"
-                    if any(g.m["data"][i + g.size * k] for k in (1, 2, 3))
-                    else ["#f7fbf5", "#e0efdb", "#dbe9dd", "#d1e6de", "#e5edde"][v % 5]
-                )
-                q.fillRect(
-                    QRectF(z * x, z * y, z * step - gap, z * step - gap), QColor(c)
-                )
+                x0, y0 = x * z, y * z
+                if mask == 15 or mask is None:
+                    q.fillRect(
+                        QRectF(x0, y0, z * step - gap, z * step - gap),
+                        QColor("#454a59" if mask == 15 else "#5a4f45"),
+                    )
+                    if z > 7:
+                        q.fillRect(
+                            QRectF(x0 + 2.5, y0 + 2.5, z - 6, z - 6), QColor("#363a47")
+                        )
+                else:
+                    q.fillRect(
+                        QRectF(x0 + z / 2, y0 + z / 2, 1.15, 1.15), QColor("#61718d")
+                    )
 
         def pt(x, y):
             return QPointF((x + 0.5) * z, (y + 0.5) * z)
@@ -389,7 +361,7 @@ class Canvas(QWidget):
         for n, points in reversed(list(enumerate(self.paths[:5]))):
             q.setPen(
                 QPen(
-                    QColor("#16816a" if not n else "#7cb7b7"),
+                    QColor("#8cdcff" if not n else "#4775a1"),
                     max(1, z * 0.14),
                     Qt.DashLine if n else Qt.SolidLine,
                 )
@@ -400,23 +372,22 @@ class Canvas(QWidget):
 
         def marker(x, y, s, c):
             p = pt(x, y)
-            r = max(2, z * 0.43)
-            q.setPen(QPen(QColor("white"), 1.3))
-            q.setBrush(QColor(c))
-            q.drawEllipse(p, r, r)
-            if z > 17:
-                q.drawText(
-                    QRectF(p.x() - z / 2, p.y() - z / 2, z, z), Qt.AlignCenter, s
-                )
+            q.save()
+            q.translate(p)
+            if s != "S":
+                q.rotate(45)
+            r = max(2.2, z * 0.29)
+            q.fillRect(QRectF(-r, -r, 2 * r, 2 * r), QColor(c))
+            q.restore()
 
         if self.origin[0] == g.mid:
-            marker(*self.origin[1:], "S", "#146452")
+            marker(*self.origin[1:], "S", "#e4f2ff")
         for e in g.m["events"]:
             marker(
-                e["x"], e["y"], str(e["id"]), "#b95a32" if e["active"] else "#8b9694"
+                e["x"], e["y"], str(e["id"]), "#ffb66c" if e["active"] else "#8b9694"
             )
         if self.tile:
             q.setBrush(Qt.NoBrush)
-            q.setPen(QPen(QColor("#183c5c"), 2))
+            q.setPen(QPen(QColor("#cef1ff"), 2))
             q.drawRect(QRectF(self.tile[0] * z, self.tile[1] * z, z, z))
         q.end()

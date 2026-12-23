@@ -4,7 +4,7 @@
 
 ## 运行发行版
 
-在 [v0.10.0](https://github.com/minsaiwaka/tsukuru/releases/tag/v0.10.0) 下载 `Tsukuru-0.10.0-windows-x64.exe` 和同名 `.sha256` 文件。用 `Get-FileHash` 计算程序的 SHA-256，对照校验文件的第一列。双击程序，新用户创建本地账户。已有账户可直接登录。升级前关闭旧版，备份工程和 `%LOCALAPPDATA%\Tsukuru`。先用旧版完成旧版的暂停任务。
+在 [v0.10.1](https://github.com/minsaiwaka/tsukuru/releases/tag/v0.10.1) 下载 `Tsukuru-0.10.1-windows-x64.exe` 和同名 `.sha256` 文件。用 `Get-FileHash` 计算程序的 SHA-256，对照校验文件的第一列。双击程序，新用户创建本地账户。已有账户可直接登录。升级前关闭旧版，备份工程和 `%LOCALAPPDATA%\Tsukuru`。先用旧版完成旧版的暂停任务。
 
 ## 从源码构建
 
@@ -17,6 +17,7 @@ $py = ".\.venv\Scripts\python.exe"
 & $py -m pip install pyinstaller
 & $py -X utf8 -m unittest discover -s rma/test -v
 & $py -X utf8 rma/test/probes.py
+& $py -X utf8 rma/test/acceptance.py
 & $py -X utf8 desktop/build.py
 ```
 

@@ -261,9 +261,14 @@
     info.mapId=map.mapId(); info.x=hero.x;info.y=hero.y;info.dir=hero.direction();info.moving=hero.isMoving();info.eventRunning=map.isEventRunning();
     info.events=map.events().slice(0,150).map(function(e){return [e.eventId(),e.x,e.y,e._pageIndex+1]});
     info.switches=[];var arr=$gameSwitches._data||[];
-    for(var i=1;i<arr.length&&info.switches.length<180;i++){if(arr[i])info.switches.push(i)}
+    for(var i=1;i<arr.length;i++){if(arr[i])info.switches.push(i)}
     info.variables={};var vs=$gameVariables._data||[];
-    for(var j=1;j<Math.min(vs.length,301);j++){if(typeof vs[j]==='number'&&vs[j]!==0)info.variables[j]=vs[j]}
+    info.variableCount=$dataSystem.variables.length-1;info.nonNumeric=[];
+    for(var j=1;j<=info.variableCount;j++){
+     var value=$gameVariables.value(j);
+     if(typeof value!=='number'||!isFinite(value)) info.nonNumeric.push(j);
+     else if(value!==0) info.variables[j]=value;
+    }
     if(active&&scene instanceof Scene_Map){
      if(result==='moving'&&Date.now()-last>14000){queue=[];result='timed_out'}
      if(result==='moving'&&queue.length===0&&map.isEventRunning()&&!hero.isTransferring()&&!hero.isMoving()&&command==null&&steps.length&&Date.now()>=next&&scene instanceof Scene_Map&&scene._messageWindow&&scene._messageWindow.pause)result='triggered';

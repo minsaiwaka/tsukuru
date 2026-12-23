@@ -49,6 +49,6 @@ MZ 编辑器的第 1 至 4 层对应报告原始数据的图块层 0 至 3，阴
 
 ## 跨会话与发布
 
-固定设定放进「项目记忆」的设定版本，频繁修改的台词和清单放进笔记。任务检索先限定工程和交付状态，使用 [BM25](https://nlp.stanford.edu/IR-book/html/htmledition/okapi-bm25-a-non-binary-model-1.html) 匹配文本。配置嵌入服务后，笔记检索按 [RRF](https://learn.microsoft.com/en-us/azure/search/hybrid-search-ranking) 合并关键词和向量结果。涉及对象被手工修改时，先重读当前记录，再沿用前次结论。
+固定设定放进「项目知识库」的设定版本，频繁修改的台词和清单放进笔记。任务检索先限定工程和交付状态，使用 [BM25](https://nlp.stanford.edu/IR-book/html/htmledition/okapi-bm25-a-non-binary-model-1.html) 匹配文本。配置嵌入服务后，笔记检索按 [RRF](https://learn.microsoft.com/en-us/azure/search/hybrid-search-ranking) 合并关键词和向量结果。涉及对象被手工修改时，先重读当前记录，再沿用前次结论。
 
 发布前在独立目录运行打包成品，分别检查新档、旧档、分支结局、失败重试和退出重启。检查按文件名动态加载的图片、音频与插件依赖，尤其是启用「排除未使用文件」的构建。参见 [MV 部署](https://rpgmakerofficial.com/product/MV_Help/page/01_11_04.html)和 [MZ 部署](https://rpgmakerofficial.com/product/MZ_help-en/01_11_03.html)。

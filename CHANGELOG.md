@@ -6,6 +6,16 @@
 
 [← Tsukuru](README.md)
 
+## 0.10.1 · Preview
+
+- Restored the conversation workspace, collapsible project map and on-demand check panels. Switch between English and Simplified Chinese from the sidebar.
+- Added path tables, combat summaries, event selection for multi-route tests and a raw evidence view in task history.
+- Match numbered event checks to the requested map and event. Reopen affected stages when a file supporting an acceptance condition changes. Flag common claims of an edit when no draft exists.
+- Review different values filed under linked aliases together. Preserve the earlier source and revision.
+- Read MV variables beyond #300 and active switches beyond the previous limit. Match MV and MZ remainder signs and currency and item limits in event analysis.
+
+[User guide](docs/guide.md) · [Test results](docs/validation.md)
+
 ## 0.10.0 · Preview
 
 - Rewrote project I/O, agent tools, storage, task checks and the desktop in Python. Windows x64 uses a single PySide6 executable. Only in-game bridges use JavaScript or Ruby.

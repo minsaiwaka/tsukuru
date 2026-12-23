@@ -90,6 +90,20 @@ def stock(folder):
     return str(folder)
 
 
+def variables_match(s, expected):
+    """Use zero only for a known numeric slot in a complete sparse snapshot."""
+    return isinstance(expected, dict) and all(
+        str(i).isascii()
+        and str(i).isdecimal()
+        and len(str(i)) <= 8
+        and 0 < int(i) <= s.get("variableCount", 0)
+        and int(i) not in s.get("nonNumeric", [])
+        and type(v) in (int, float)
+        and s["variables"].get(str(int(i)), 0) == v
+        for i, v in expected.items()
+    )
+
+
 class Player:
     def __init__(self):
         self.process = None
@@ -355,10 +369,7 @@ class Player:
                 "预期开关没有开启。",
             )
             check(
-                all(
-                    s["variables"].get(str(i), 0) == v
-                    for i, v in goal.get("expectedVariables", {}).items()
-                ),
+                variables_match(s, goal.get("expectedVariables", {})),
                 "变量回执不匹配。",
             )
             check(
