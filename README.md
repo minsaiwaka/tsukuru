@@ -1,144 +1,95 @@
-<p align="center">
-  <strong>English</strong> &nbsp;·&nbsp; <a href="README.zh-CN.md">简体中文</a> &nbsp;·&nbsp; <a href="README.ja.md">日本語</a> &nbsp;·&nbsp; <a href="README.ko.md">한국어</a>
-</p>
+**English**　·　[简体中文](README.zh-CN.md)　·　[日本語](README.ja.md)　·　[한국어](README.ko.md)
 
-<p align="center">
-  <img src="rma/web/Tsukuru.svg" width="64" height="64" alt="">
-</p>
-<h1 align="center">Tsukuru</h1>
-<p align="center"><strong>A game design and development agent for RPG Maker</strong></p>
+# Tsukuru
 
-[Download for Windows x64](https://github.com/minsaiwaka/tsukuru/releases/download/v0.9.0/Tsukuru-0.9.0-windows-x64.exe) · [0.9.0 preview](https://github.com/minsaiwaka/tsukuru/releases/tag/v0.9.0) · [Changelog](CHANGELOG.md) · [Build for Windows](docs/windows.md) · [0.7.0 archive](https://github.com/minsaiwaka/tsukuru/releases/tag/v0.7.0)
+A local RPG Maker assistant for planning, building and testing games. Inspect the project, follow a route from the starting position, check event branches, simulate battles or ask the agent to prepare edits.
 
-Plan a quest, edit its events and check whether the player can finish it. Tsukuru reads maps, event pages, tilesets and database records directly from your project. Review the proposed changes in a draft, then write them to the game or export a copy.
+**[Windows x64 preview](https://github.com/minsaiwaka/tsukuru/releases/download/v0.10.0/Tsukuru-0.10.0-windows-x64.exe)** · [SHA-256](https://github.com/minsaiwaka/tsukuru/releases/download/v0.10.0/Tsukuru-0.10.0-windows-x64.exe.sha256) · [Changes](CHANGELOG.md) · [Test report](docs/validation.md)
 
-![The Fogtown Journal demo with the map inspector and two events](docs/workspace.png)
+![An invalid transfer in the demo project](docs/workspace.png)
 
-## Quick start
+## Start with the demo
 
-1. Run the Windows x64 download. It includes Python and Node.js and uses Microsoft Edge WebView2.
-2. Create a local account and save the recovery code. The language menu is at the bottom left.
-3. Open **Project checks → Route**. In the demo, select map 1 and event 1, then run the check.
-4. Open **Models** with **Ctrl+,**. Choose a provider and enter your model ID and credentials. Select a model with tool calling for project work.
-5. Use **Ctrl+O** to open a project. Save any pending changes in RPG Maker before writing drafts back to disk.
+1. Start Tsukuru, create a local account and save the recovery code. Use a password of at least 15 characters.
+2. Choose **示例**. The event review for map 1 finds a sign pointing to missing map 9. Select event 1 and choose **交互路线** to see three routes to the newsstand. Click a tile to inspect its layers, region, shadow and exits.
+3. Open **战斗与经济**. Run the level 5 apprentice against the forest guard. Compare win rates and purchasing costs at different levels with the same seed.
+4. Use **打开工程** to select an RPG Maker project. **模型设置** accepts a model ID, provider, endpoint and API key. The desktop UI is in Simplified Chinese. Agent responses support Chinese, English, Japanese and Korean.
 
-The demo, checks, production templates and built-in reference work offline. Chat, web search and media services have separate settings.
+Project checks, the handbook, notes and simulations work offline. Agent tasks use the selected local or hosted model. Optional embedding search sends queries and project note excerpts to the configured service.
 
-## Editors
+## Engine coverage
 
-| Edition | Project file | Editing and checks | Playtesting |
-| --- | --- | --- | --- |
-| XP | `.rxproj` | New projects, tiles, events and dialogue | F12 in the editor, spawn and NPC dialogue |
-| VX Ace | `.rvproj2` | New projects, tiles, events and dialogue | F12 in the editor, spawn and NPC dialogue |
-| MV | `.rpgproject` | New projects, maps, events, database, assets and plugins | Walk a test copy, use menus and record quest outcomes |
-| MZ | `.rmmzproject` | Maps, events, database and static checks | Run manually in the MZ editor |
-
-**Planned** · RPG Maker VX, RPG Maker 2003 and RPG Maker 2000.
-
-**Unsupported** · ACTION GAME MAKER, RPG MAKER U2U and Pixel Game Maker MV / アクションゲームツクールMV.
-
-## Plan a playable chapter
-
-Open **Project plan → Load production workflow**. MV and MZ start with 12 milestones. XP and VX Ace start with eight. Include a live playtest for an installed MV, XP or VX Ace editor. Edit or reorder the lines and set the request limit for each run. After the vertical bar, list the tools to use for verification.
-
-~~~text
-Define the last train deadline and two ways to miss it | draft_document
-Check the ticket office entrance and counter | review_layers, inspect_cell
-Write the first purchase and repeat visit | draft_event, review_events
-Buy one ticket, speak again and check the fare | trace_quest
-~~~
-
-| Stage | Example task |
+| Project | Features |
 | --- | --- |
-| Concept and prototype | Write a ten-minute chapter. Identify the first decision, failure state and retry point. |
-| Story and localization | Track character names, route flags and endings. Keep speaker names, line breaks and control codes intact. |
-| Maps and navigation | Find a sight line to the exit. Check approach tiles, counters, transfers and the route back. |
-| Events and quests | List the active page before and after payment. Test cancellation, early arrival and repeated rewards. |
-| Progression and combat | Compare class curves, equipment and learned skills. Estimate hits to win and battles to afford a new weapon. |
-| Assets and presentation | Check sprite sheets, portraits and audio references. Return control to the player after a cutscene. |
-| QA and deployment | Revisit branches from new and existing saves. Check assets and plugin order before packaging the build. |
+| MV · `.rpgproject` | Map, event and database edits, asset and plugin checks, battle simulation, new projects and live tests on copies |
+| MZ · `.rmmzproject` | Map, event and database edits, asset and plugin checks, battle simulation |
+| VX Ace · `.rvproj2` | RGSS3 data reader, map and event checks, tile and event edits |
+| XP · `.rxproj` | RGSS data reader, three-layer passability, tile and event edits |
 
-Milestones keep the tool results used for verification. Pause a run, add instructions or resume from a checkpoint. If the underlying project changes, review the affected milestones.
+XP and VX Ace project creation and F12 tests require the corresponding Windows editor. See the [RGSS notes](docs/rgss.md) for test coverage. Support for VX, 2003 and 2000 is planned. ACTION GAME MAKER, RPG MAKER U2U and Pixel Game Maker MV / アクションゲームツクールMV are outside the supported range.
 
-## Project checks
+## Plans and acceptance
 
-- **Audit** lists event, transfer, sprite and plugin issues. Export a JSON report or add the findings to a conversation.
-- **Find** searches map and event names, dialogue, choices, comments, common events and database entries. Open a route from an event result. **References** follows switch, variable, actor and map IDs.
-- **Events** flags pages hidden by later conditions, possible autorun loops, parallel pages without waits, overlapping blockers and invalid destinations.
-- **Layers** counts tiles, checks flags, shadows and regions, and measures reachability from the start. Open **Project → Inspect** for entry and exit directions at a single cell.
-- **Route** traces steps, final position and facing from New Game. In Fogtown Journal, start at (9, 12). Walk five tiles north and one west. Face west at (8, 7) and press the action button to speak at the newsstand.
-- **Balance** compares eight class parameters at selected levels in MV and MZ. Enter an enemy ID and target price to estimate hits in both directions and battles per purchase. The default estimate uses `max(0, 4 × ATK − 2 × DEF)`. Verify equipment, traits, skills, variance and critical hits in battle tests.
+Open **制作计划** and load the production template. It covers the brief, world, opening, map, event, narrative, character, combat, asset, usability, testing and release stages. Each row contains a title, required tools and optional JSON postconditions.
 
-![Six steps from the starting position to the newsstand, facing west](docs/route.png)
+```text
+Map 2 transfers | review_events | [{"kind":"valid_transfers","mapId":2}]
+Map 2 ticket seller | draft_event review_events | [{"kind":"event","mapId":2,"x":4,"y":4,"name":"Ticket seller"}]
+Map 2 return visit | map_layout route_trials explore_event
+```
 
-## Memory and drafts
+The agent records intended results before editing. A stage needs evidence for the requested maps and current revision. A failed check, stale result or mismatched postcondition keeps the stage open. Check the task record for evidence and file versions.
 
-| Workspace | What to keep there |
-| --- | --- |
-| Project rules | Naming conventions, reserved switch IDs and map boundaries |
-| Project plan → Project facts | Recurring characters, plot constraints and decisions across milestones |
-| Project notes | Markdown files, tags and backlinks, with optional embedding search |
-| Task history | Conversations, tool results, changed files, delivery status and model usage |
+Use **草稿与备份** to view diffs, undo the latest batch, save a copy or write the draft. Applying a draft backs up the affected files and reopens the project for verification. Export a backup to obtain the `before` and `after` folders. Reload the project in RPG Maker after applying changes.
 
-Recall is scoped to the current project. Tasks with edits enter recall after the changes are written. Undoing or discarding a draft removes it from completed work. When a referenced object changes, the agent gets a prompt to read it again.
+## Project memory
 
-With standard access, open a draft to review, undo, export or write changes. Full access allows automatic delivery. New map risks hold the draft for review. The delivery record keeps original files in `before`.
+**项目记忆** stores settings, sources, revision history and conflicting candidates. Approve a replacement to supersede the previous value. Add synonyms, project rules, notes and feedback. Retrieval combines project-specific records and keyword ranking, with optional vector search for notes. A changed file marks related evidence for review. Test results and human feedback are retrieved for later tasks.
 
-## Playtesting and reference
+## Maps, events and playtesting
 
-Save the MV project and start Steam for the Steam edition. Set `RMA_MV_HOME` to the folder containing `RPGMV.exe` if discovery fails. See [XP and VX Ace editor setup](docs/rgss.md) for F12 playtests.
+![Alternative routes to an event](docs/route.png)
 
-`trace_quest` simulates a route from the specified state. `live_quest` records actual MV events, variables, rewards and stops in a copy of the game. Custom battle menus can require manual input.
+Analyze four tile planes, shadows and regions in MV/MZ. The layout report counts walkable components, dead ends, split regions and upper-layer density by screen third. The experience report covers opening distances, waiting time, long passages of dialogue and duplicate choices.
 
-Open **Engine reference** for 22 production topics with editor-specific steps and examples. The [design guide](docs/design.md) connects the checks to the manuals and tutorials.
+The event interpreter tracks conditions, choices, switches, variables, items, gold, common events and battle outcomes. The default is three visits, capped at eight visits and 128 traces. Repeated rewards, loops and unresolved commands are listed with their traces.
 
-## Models and data
+On Windows, MV tests start local runtime copies. Run only trusted projects. The copies execute the game's scripts and plugins. Each route starts a new game, and the desktop retries a failed route once. For a project with two reward events, enter the following in **多路线试玩**.
 
-Chat supports Chat Completions, OpenAI Responses, Anthropic Messages and Google Gemini. The local preset points to `http://127.0.0.1:11434/v1/chat/completions`. Configure vision, image generation, transcription, speech and embeddings separately. For media conversion, add FFmpeg to PATH or set `TSUKURU_FFMPEG` to the executable.
+```json
+[
+  {"steps":[{"mapId":1,"eventId":1,"page":1,"expectedGold":15}]},
+  {"steps":[{"mapId":1,"eventId":2,"page":1,"expectedGold":30}]}
+]
+```
 
-The local account encrypts the workspace, model settings and delivery history. External projects, exports and test copies live outside that workspace. The selected provider receives the prompt and relevant project context on a model call.
+Supply up to eight routes with 1–16 steps each. Use `choices` for zero-based option indices, `switchesOn` for required switches and `expectedVariables` for numeric variable values.
 
-## Run from source
+## Battle trials
 
-Use Python 3.11 or later on Windows x64. The requirements include the Node.js 24 runtime for project tools.
+The one-on-one simulator reads class curves, equipment stats, enemy actions and supported damage formulas. It samples turn order, hit, critical hits and variance, accounting for MP and repeats. Run 10–3000 trials to see the win rate, Wilson interval, timeouts, median and 90th percentile turns, remaining HP and net income. Each trial stops after 60 turns. Status effects, elemental modifiers and custom battle plugins require testing in the game.
 
-~~~powershell
-git clone https://github.com/minsaiwaka/tsukuru.git
-cd tsukuru
+## Python 3.12
+
+```powershell
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe .\rma\server.py --demo
-~~~
+.\.venv\Scripts\python.exe -X utf8 rma\server.py --demo
+```
 
-Replace `--demo` with a project folder or file. Press **Ctrl+C** to stop the server.
+Replace `--demo` with a project folder or project file for local checks. The MCP server uses standard input and output. Edits made in an MCP process are held in memory.
 
-### Command line and MCP
+```powershell
+$py = ".\.venv\Scripts\python.exe"
+& $py rma/server.py --demo --audit
+& $py rma/server.py --demo --events 1
+& $py rma/server.py --demo --explore 1 1
+& $py rma/server.py --demo --layout 1
+& $py rma/server.py --demo --alternatives 1 1
+& $py rma/server.py --demo --experience 1
+& $py rma/server.py --demo --battle 1 1 --level 5 --trials 500 --seed 42 --price 400
+& $py rma/server.py "D:\Games\MyProject" --refs switch 12
+& $py rma/server.py "D:\Games\MyProject" --mcp
+```
 
-Set `$game` to the project file. These examples run an audit, text search, event and layer checks, a route, a reference lookup, class growth and the production plan. The last command starts the MCP server over standard input and output. Set the MCP client's working directory to the repository root.
-
-~~~powershell
-$python = ".\.venv\Scripts\python.exe"
-$game = "D:\Games\MyProject\Game.rpgproject"
-& $python rma/server.py $game --audit
-& $python rma/server.py $game --search "Station"
-& $python rma/server.py $game --events 1
-& $python rma/server.py $game --layers 1
-& $python rma/server.py $game --route 1 2
-& $python rma/server.py $game --refs switch 12
-& $python rma/server.py $game --growth 1
-& $python rma/server.py $game --plan
-& $python rma/server.py $game --mcp
-~~~
-
-## Troubleshooting
-
-| Symptom | Action |
-| --- | --- |
-| Chat works but tools never run | Turn off chat-only mode and check tool support in the selected model and endpoint. |
-| The editor saved changes during a task | Wait for synchronization. On conflict, reopen the project in a new session and compare drafts. |
-| Lost password | Close Tsukuru. Run `%LOCALAPPDATA%\Tsukuru\config\reset.cmd` with the account ID and recovery code. |
-| Adding a tool | Start with the [dialogue plugin](rma/extensions/dialogue) or the [event skill](rma/skills/rm-events/SKILL.md). Enable trusted plugins only. |
-
-**Shortcuts** · Ctrl+K search · Ctrl+N new task · Ctrl+O open project · Ctrl+J project panel · Ctrl+B sidebar · Ctrl+, models
-
-[Build and test](docs/windows.md) · [Provider adapters](rma/lib/providers.mjs) · [Third-party notices](rma/THIRD_PARTY_NOTICES.md)
+[Build and test](docs/windows.md) · [Design examples and references](docs/design.md) · [Component notices](rma/THIRD_PARTY_NOTICES.md)

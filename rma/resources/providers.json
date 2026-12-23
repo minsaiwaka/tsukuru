@@ -1,0 +1,102 @@
+{
+  "deepseek": [
+    "DeepSeek",
+    "https://api.deepseek.com/chat/completions",
+    "chat"
+  ],
+  "openai": [
+    "OpenAI",
+    "https://api.openai.com/v1/chat/completions",
+    "chat"
+  ],
+  "minimax": [
+    "MiniMax",
+    "https://api.minimaxi.com/v1/chat/completions",
+    "chat"
+  ],
+  "ernie": [
+    "ERNIE",
+    "https://qianfan.baidubce.com/v2/chat/completions",
+    "chat"
+  ],
+  "mimo": [
+    "MiMo",
+    "https://api.xiaomimimo.com/v1/chat/completions",
+    "chat"
+  ],
+  "cowagent": [
+    "CowAgent",
+    "https://api.cowagent.cn/v1/chat/completions",
+    "chat"
+  ],
+  "linkai": [
+    "LinkAI",
+    "https://api.link-ai.tech/v1/chat/completions",
+    "chat"
+  ],
+  "local": [
+    "本机 · OpenAI 兼容",
+    "",
+    "chat"
+  ],
+  "qwen": [
+    "通义千问 · 百炼",
+    "https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions",
+    "chat"
+  ],
+  "doubao": [
+    "豆包 · 火山方舟",
+    "https://ark.cn-beijing.volces.com/api/v3/chat/completions",
+    "chat"
+  ],
+  "glm": [
+    "智谱 GLM",
+    "https://open.bigmodel.cn/api/paas/v4/chat/completions",
+    "chat"
+  ],
+  "kimi": [
+    "Kimi · 月之暗面",
+    "https://api.moonshot.cn/v1/chat/completions",
+    "chat"
+  ],
+  "siliconflow": [
+    "硅基流动",
+    "https://api.siliconflow.cn/v1/chat/completions",
+    "chat"
+  ],
+  "openrouter": [
+    "OpenRouter",
+    "https://openrouter.ai/api/v1/chat/completions",
+    "chat"
+  ],
+  "mistral": [
+    "Mistral",
+    "https://api.mistral.ai/v1/chat/completions",
+    "chat"
+  ],
+  "groq": [
+    "Groq",
+    "https://api.groq.com/openai/v1/chat/completions",
+    "chat"
+  ],
+  "compatible": [
+    "自定义 · Chat Completions",
+    "",
+    "chat"
+  ],
+  "responses": [
+    "OpenAI · Responses",
+    "https://api.openai.com/v1/responses",
+    "responses"
+  ],
+  "anthropic": [
+    "Anthropic · Claude",
+    "https://api.anthropic.com/v1/messages",
+    "anthropic"
+  ],
+  "gemini": [
+    "Google · Gemini",
+    "https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+    "gemini"
+  ]
+}

@@ -1,59 +1,33 @@
-# Building Tsukuru on Windows
+# Windows x64
 
-[README](../README.md) · [Changelog](../CHANGELOG.md) · [Windows x64 preview](https://github.com/minsaiwaka/tsukuru/releases/tag/v0.9.0)
+[中文说明](../README.zh-CN.md) · [English](../README.md) · [测试记录](validation.md)
 
-## Run from source
+## 运行发行版
 
-Use 64-bit Python 3.11 or later. The preview was built with Python 3.12. Run these commands from the repository root in PowerShell.
+在 [v0.10.0](https://github.com/minsaiwaka/tsukuru/releases/tag/v0.10.0) 下载 `Tsukuru-0.10.0-windows-x64.exe` 和同名 `.sha256` 文件。用 `Get-FileHash` 计算程序的 SHA-256，对照校验文件的第一列。双击程序，新用户创建本地账户。已有账户可直接登录。升级前关闭旧版，备份工程和 `%LOCALAPPDATA%\Tsukuru`。先用旧版完成旧版的暂停任务。
 
-~~~powershell
+## 从源码构建
+
+Windows x64，CPython 3.12。在仓库根目录运行以下命令。
+
+```powershell
 py -3.12 -m venv .venv
-$python = (Resolve-Path .\.venv\Scripts\python.exe).Path
-& $python -m pip install -r requirements.txt
-& $python .\rma\server.py --demo
-~~~
+$py = ".\.venv\Scripts\python.exe"
+& $py -m pip install -r requirements.txt
+& $py -m pip install pyinstaller
+& $py -X utf8 -m unittest discover -s rma/test -v
+& $py -X utf8 rma/test/probes.py
+& $py -X utf8 desktop/build.py
+```
 
-The Python server opens a loopback URL in the browser. Press **Ctrl+C** to stop it. The requirements include Node.js 24 for the engine worker. Pass the project path in place of `--demo` to open your game.
+产物为 `desktop\build\native\Tsukuru.exe`。发行构建使用 CPython 3.12、PySide6 Essentials 6.12.1、PyInstaller 6.22.3。运行 `Tsukuru.exe --self-test desktop/screens` 在临时账户中进行自检，结果和截图写到指定目录。
 
-## Build the desktop executable
+## MV 运行时
 
-Install Visual Studio 2022 Build Tools with Roslyn and .NET Framework 4.8 build support. Set `TSUKURU_CSC` to the path of `csc.exe` if the build cannot find the compiler. The desktop app uses the Microsoft Edge WebView2 Runtime.
+默认搜索本机 Steam 库。安装路径可设置 `RMA_MV_HOME`，`RMA_MV_RUNTIME` 可指定测试版 `Game.exe`。新建工程需要 MV 安装目录内的 `NewData`。运行 `python -X utf8 desktop/playtest.py`，测试使用临时空白地图、两名 NPC 和独立进程。
 
-Copy the official Windows binaries below directly into `desktop/deps/`. Keep the license files in that directory. [build.py](../desktop/build.py) verifies each input against a pinned SHA-256 digest. The browser server can use the Node.js wheel. The desktop build uses the official Windows executable.
+## 接口
 
-| Package | Files |
-| --- | --- |
-| [Node.js 24.14.1 Windows x64](https://nodejs.org/dist/v24.14.1/) | `node.exe` from the Windows distribution or the matching installation in `%ProgramFiles%\nodejs` |
-| [Microsoft.Web.WebView2 1.0.3537.50](https://www.nuget.org/packages/Microsoft.Web.WebView2/1.0.3537.50) | `lib/net462/Microsoft.Web.WebView2.Core.dll` and `lib/net462/Microsoft.Web.WebView2.WinForms.dll` |
-| Same WebView2 package | `runtimes/win-x64/native/WebView2Loader.dll` |
+`python rma/server.py --demo --mcp` 启动标准输入输出服务。每行一个 JSON-RPC 请求。`tools/list` 根据引擎列出工具，`tools/call` 执行检查或在内存中生成草稿。
 
-~~~powershell
-& $python -m pip install pyinstaller typing-extensions
-& $python -X utf8 .\desktop\build.py
-.\desktop\build\Tsukuru.exe
-~~~
-
-The build creates a private Python host with PyInstaller, checks JavaScript syntax, compiles the WebView2 shell and bundles the runtime, project tools and licenses. It prints the executable size and SHA-256. The launcher extracts the app to `%LOCALAPPDATA%\Tsukuru`. The optional `desktop/install.ps1` adds a shortcut to the current user's Startup folder.
-
-For media conversion, install FFmpeg on PATH or set `TSUKURU_FFMPEG` to the executable. The release uses external FFmpeg. For a local build with `--with-ffmpeg`, supply the matching `ffmpeg.exe` listed in [Components.txt](../desktop/deps/Components.txt).
-
-## Run tests
-
-Use Node.js 24 on PATH. The complete media suite also uses FFmpeg. Set `TSUKURU_PYTHON` to the virtual environment's interpreter for Node tests that launch the server.
-
-~~~powershell
-$env:TSUKURU_PYTHON = $python
-& $python -X utf8 -m unittest discover -s rma/test -v
-node --test rma/test/*.test.mjs
-node continuity-sim.mjs
-~~~
-
-The browser test uses Google Chrome. The desktop test needs a completed build, WebView2 and a Windows desktop session. Both create disposable accounts.
-
-~~~powershell
-& $python -m pip install playwright psutil
-& $python -X utf8 rma/test/web.py
-& $python -X utf8 desktop/qa.py
-~~~
-
-The [new-project test](../desktop/world-ui.py) needs an installed copy of MV and its NewData template. For a live quest test, save pending edits in MV, start the editor from Tsukuru and request a run from New Game. Check the active event page, observed state changes and stopping point in the report. See [XP and VX Ace](rgss.md) for the F12 checks.
+`python rma/server.py --no-open` 启动回环 HTTP 接口。启动输出中 `#` 后的值作为 `X-Tsukuru` 请求头，登录后用 `X-Tsukuru-Session` 传会话令牌。

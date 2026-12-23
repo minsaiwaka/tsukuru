@@ -1,0 +1,3724 @@
+[
+  {
+    "name": "live_quest",
+    "description": "在 MV 试玩副本按顺序尝试事件并检查交互回执。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": [
+            "runtime"
+          ]
+        },
+        "steps": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 12,
+          "items": {
+            "type": "object",
+            "properties": {
+              "mapId": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "eventId": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "page": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "outcome": {
+                "type": "string",
+                "enum": [
+                  "win",
+                  "escape",
+                  "lose"
+                ]
+              },
+              "action": {
+                "type": "string",
+                "enum": [
+                  "step",
+                  "bump",
+                  "front",
+                  "here",
+                  "counter"
+                ]
+              },
+              "choices": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "maxItems": 12
+              },
+              "expect": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "value": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "value"
+                  ],
+                  "additionalProperties": false
+                },
+                "maxItems": 128
+              },
+              "expectedGold": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "choice": {
+                "type": "integer",
+                "minimum": -2
+              }
+            },
+            "required": [
+              "mapId",
+              "eventId"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "expect": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "event",
+                  "map",
+                  "control",
+                  "audio",
+                  "audio_stop",
+                  "show",
+                  "motion",
+                  "motion_end",
+                  "erase",
+                  "animation",
+                  "movie",
+                  "movie_end",
+                  "black",
+                  "lit",
+                  "face",
+                  "dialogue"
+                ]
+              },
+              "mapId": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "eventId": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "page": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "id": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "channel": {
+                "type": "string",
+                "enum": [
+                  "bgm",
+                  "bgs",
+                  "me"
+                ]
+              },
+              "portrait": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "face": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "absent": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "once": {
+                "type": "boolean"
+              },
+              "minFrames": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "type"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 30
+        },
+        "skills": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "maxItems": 48
+        }
+      },
+      "required": [
+        "mode",
+        "steps"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "live_cues",
+    "description": "读取试玩副本近期演出记录。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "after": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "expect": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "event",
+                  "map",
+                  "control",
+                  "audio",
+                  "audio_stop",
+                  "show",
+                  "motion",
+                  "motion_end",
+                  "erase",
+                  "animation",
+                  "movie",
+                  "movie_end",
+                  "black",
+                  "lit",
+                  "face",
+                  "dialogue"
+                ]
+              },
+              "mapId": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "eventId": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "page": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "id": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "channel": {
+                "type": "string",
+                "enum": [
+                  "bgm",
+                  "bgs",
+                  "me"
+                ]
+              },
+              "portrait": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "face": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "absent": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 128
+              },
+              "once": {
+                "type": "boolean"
+              },
+              "minFrames": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "type"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 30
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "live_start",
+    "description": "启动 MV 运行时的隔离试玩副本。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": [
+            "runtime"
+          ]
+        }
+      },
+      "required": [
+        "mode"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "live_input",
+    "description": "操控本次 MV 试玩。new_game 在标题启动，ok 确认，advance 仅推进对白直到选择、行动或地图空闲，select 按当前 window 名和 index（从 0）或 symbol 操作。probe 指定 x,y 查询实机碰撞。close 仅关闭受控副本。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "action": {
+          "type": "string",
+          "enum": [
+            "new_game",
+            "ok",
+            "cancel",
+            "advance",
+            "select",
+            "probe",
+            "close"
+          ]
+        },
+        "x": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "y": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "window": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "symbol": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "index": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "action"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "rm_guide",
+    "description": "查询指定制作环节的操作顺序、验收重点及当前版本官方资料，省略 topic 列目录。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "topic": {
+          "type": "string",
+          "enum": [
+            "project",
+            "maps",
+            "test",
+            "actors",
+            "inventory",
+            "skills",
+            "battle",
+            "events",
+            "automation",
+            "assets",
+            "plugin",
+            "opening",
+            "ending",
+            "release",
+            "composition",
+            "layers",
+            "spritesheet",
+            "portrait",
+            "staging",
+            "triggers",
+            "sound",
+            "onboarding"
+          ]
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "journey",
+    "description": "固定当前开关、变量、独立开关、队伍、持有物，寻找跨图最短步行路径。仅自动穿过直接接触传送。涉及实际任务推进用 trace_quest。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "from": {
+          "type": "object",
+          "properties": {
+            "x": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "y": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "mapId": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "required": [
+            "x",
+            "y",
+            "mapId"
+          ],
+          "additionalProperties": false
+        },
+        "to": {
+          "type": "object",
+          "properties": {
+            "x": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "y": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "mapId": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "required": [
+            "x",
+            "y",
+            "mapId"
+          ],
+          "additionalProperties": false
+        },
+        "roundTrip": {
+          "type": "boolean"
+        },
+        "state": {
+          "type": "object",
+          "properties": {
+            "switches": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "maxItems": 128
+            },
+            "variables": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "value": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "id",
+                  "value"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 128
+            },
+            "actors": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "maxItems": 128
+            },
+            "gold": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "count": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                },
+                "required": [
+                  "id",
+                  "count"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 128
+            },
+            "selfSwitches": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "mapId": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "eventId": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "channel": {
+                    "type": "string",
+                    "enum": [
+                      "A",
+                      "B",
+                      "C",
+                      "D"
+                    ]
+                  }
+                },
+                "required": [
+                  "mapId",
+                  "eventId",
+                  "channel"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 128
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "from",
+        "to"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "impact",
+    "description": "工程影响分析。查看地图、事件、公共事件、开关变量、人物职业、敌群、敌人、技能、状态、图片或行走图的上下游，含触发页和指令行。event 传 mapId 和 id，character/picture 传不含扩展名的 name。动态代码仅报告位置。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "map",
+            "event",
+            "common",
+            "switch",
+            "variable",
+            "actor",
+            "class",
+            "character",
+            "picture",
+            "item",
+            "troop",
+            "enemy",
+            "skill",
+            "state"
+          ]
+        },
+        "id": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "mapId": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 92
+        },
+        "direction": {
+          "type": "string",
+          "enum": [
+            "in",
+            "out",
+            "both"
+          ]
+        },
+        "depth": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "references",
+    "description": "查开关、变量、公共事件、角色、职业、地图的静态引用，包括草稿，返回读写方向、地图、事件、页、行。每页 60 条。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "switch",
+            "variable",
+            "common",
+            "actor",
+            "class",
+            "map"
+          ]
+        },
+        "id": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "kind",
+        "id"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "vault_search",
+    "description": "在当前工程 Markdown 知识库按标题、别名、正文或 #标签 搜索。返回笔记名供 vault_read 读取。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string"
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "vault_read",
+    "description": "按笔记名读取当前工程 Markdown 正文、标签、关联与反向链接。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "line": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "lines": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "engine_compare",
+    "description": "对照本机工程与内置 MV 方法索引。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "symbol": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "symbol"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "live_state",
+    "description": "查看最近 60 次实际调用 trace，含事件触发、指令、开关、移动及传送。读取本机 MV 试玩的场景、地图 ID、坐标、开启的开关、数值变量与实时事件 [id,x,y,当前页]。未连接时返回说明。",
+    "parameters": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "live_walk",
+    "description": "仅用户要求实际走动、测试或验证路线时使用。仅控制本次临时试玩副本。2 下 4 左 6 右 8 上。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "moves": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 32,
+          "items": {
+            "type": "integer",
+            "enum": [
+              2,
+              4,
+              6,
+              8
+            ]
+          }
+        }
+      },
+      "required": [
+        "moves"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "knowledge",
+    "description": "在内置 MV 源码与 MV/MZ 资料中按 query 检索，或按返回的 file 与 line 读取片段",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string"
+        },
+        "file": {
+          "type": "string"
+        },
+        "line": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "engine",
+    "description": "按类名或方法名定位工程实际核心和插件引用，插件仅返回位置",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "symbol": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "symbol"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "database",
+    "description": "在 RPG 数据表中按名称关键词或 id 查找记录",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "table": {
+          "type": "string",
+          "enum": [
+            "Actors",
+            "Classes",
+            "Skills",
+            "Items",
+            "Weapons",
+            "Armors",
+            "Enemies",
+            "Troops",
+            "States",
+            "Animations",
+            "Tilesets",
+            "CommonEvents",
+            "MapInfos",
+            "Switches",
+            "Variables"
+          ]
+        },
+        "id": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "keyword": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "table"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "project",
+    "description": "读取工程版本、地图清单、起始格和已有草稿",
+    "parameters": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "inspect_map",
+    "description": "查看地图、事件页及指令。地图列表 offset 从 0 开始，指定 eventId 后 line 从 1 开始。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "mapId": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "eventId": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "line": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "mapId"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "audit",
+    "description": "静态检查地图、公共事件、坐标、页结构、传送与素材引用",
+    "parameters": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "sprites",
+    "description": "检查现有 PNG 行走图规格和帧尺寸",
+    "parameters": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "plugins",
+    "description": "检查游戏插件启用顺序、缺失和重复",
+    "parameters": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "pathfind",
+    "description": "按生效页和图块计算同图站位。不能证明能触发任务。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "mapId": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "x": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "y": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "toX": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "toY": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "state": {
+          "type": "object",
+          "properties": {
+            "switches": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "maxItems": 128
+            },
+            "variables": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "value": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "id",
+                  "value"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 128
+            },
+            "actors": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "maxItems": 128
+            },
+            "gold": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "count": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                },
+                "required": [
+                  "id",
+                  "count"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 128
+            },
+            "selfSwitches": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "mapId": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "eventId": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "channel": {
+                    "type": "string",
+                    "enum": [
+                      "A",
+                      "B",
+                      "C",
+                      "D"
+                    ]
+                  }
+                },
+                "required": [
+                  "mapId",
+                  "eventId",
+                  "channel"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 128
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "mapId",
+        "x",
+        "y",
+        "toX",
+        "toY"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "draft_event",
+    "description": "仅向空格追加 NPC 或踩踏传送草稿。npc 需要 text，可附 choices 和再次对话 repeatText，character 为已有 PNG 不含扩展名。transfer 需 toMap,toX,toY。一次仅建一个。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "mapId": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "x": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "y": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "toX": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "toY": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "npc",
+            "transfer"
+          ]
+        },
+        "toMap": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "name": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "character": {
+          "type": "string"
+        },
+        "characterIndex": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "repeatText": {
+          "type": "string"
+        },
+        "choices": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "reply": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "label",
+              "reply"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "mapId",
+        "x",
+        "y",
+        "type",
+        "name"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "draft_hud",
+    "description": "导出独立坐标插件，需在编辑器中启用。",
+    "parameters": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "revise_event",
+    "description": "精准修改已有事件一行，页码和指令行号从 1 起。text 要求 oldText 与 text；transfer 指定 toMap/toX/toY。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "mapId": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "eventId": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "page": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "line": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "text",
+            "transfer"
+          ]
+        },
+        "oldText": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "toMap": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "toX": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "toY": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "mapId",
+        "eventId",
+        "type"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "verify",
+    "description": "检查草稿改动范围和事件结构，返回已有问题及新增文件。",
+    "parameters": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "read_skill",
+    "description": "取已启用技能的完整操作步骤",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "draft_room",
+    "description": "对一个未布置的单色底图整图搭建室内场景。自选可走地面 floor 与阻挡墙体 wall，画四周一格边墙。zones 是地面或分隔墙的矩形列表。props 为物件的左上角和部件组首 ID，自动绘齐全部部件。保留现有事件与传送口。只适用可读取图块索引的 MV 工程。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "mapId": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "floor": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "wall": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "zones": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "x": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "y": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "w": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "h": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "tile": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "required": [
+              "x",
+              "y",
+              "w",
+              "h",
+              "tile"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 60
+        },
+        "props": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "x": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "y": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "tile": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "required": [
+              "x",
+              "y",
+              "tile"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 90
+        }
+      },
+      "required": [
+        "mapId",
+        "floor",
+        "wall",
+        "zones",
+        "props"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "tileset_catalog",
+    "description": "列出图块组，或查指定 tilesetId 的图块 ID、英文用途、通行位。query 为英文关键词（竖线分隔），sheet 为 A2 A4 A5 B C D E。多格物件下半通常是上半 ID 加 8，需分别绘制。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "tilesetId": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "query": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "sheet": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "draft_world",
+    "description": "仅用于单张空白地图的全新 MV 工程。按 1 起编排地图、起点、队伍和底层。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "currency": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "titleImage": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "start": {
+          "type": "object",
+          "properties": {
+            "x": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "y": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "mapId": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "required": [
+            "x",
+            "y",
+            "mapId"
+          ],
+          "additionalProperties": false
+        },
+        "party": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4,
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "maps": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "width": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 100
+              },
+              "height": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 100
+              },
+              "tilesetId": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "floor": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "battleback1": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "battleback2": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              }
+            },
+            "required": [
+              "name",
+              "width",
+              "height",
+              "tilesetId",
+              "floor"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "title",
+        "start",
+        "party",
+        "maps"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "draft_tiles",
+    "description": "在地图按顺序绘制若干矩形，返回通行图。起点 x、y 从 0 开始，宽 w 高 h 默认 1。地面、墙用 layer 0，物件用 2 或 3，阴影 4，区域 5。tile 为图块 ID，0 擦除。允许后画覆盖前画。对已有图需先查 map_grid 并传入其 revision。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "mapId": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "rectangles": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 180,
+          "items": {
+            "type": "object",
+            "properties": {
+              "x": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "y": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "w": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "h": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "layer": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 5
+              },
+              "tile": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": [
+              "x",
+              "y",
+              "layer",
+              "tile"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "revision": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        }
+      },
+      "required": [
+        "mapId",
+        "rectangles"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "draft_foe",
+    "description": "新增正面战斗敌人及对应单敌敌群。battler 为 enemies 图片名，params 八项为 HP MP 攻 防 魔攻 魔防 敏捷 幸运。动作填已有技能 ID，默认普通攻击。可用返回的 troopId 设计战斗，或传 enemyId 调整本轮新增敌人。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "battler": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "hue": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 360
+        },
+        "params": {
+          "type": "array",
+          "minItems": 8,
+          "maxItems": 8,
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "skills": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "exp": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "gold": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "enemyId": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "name",
+        "battler",
+        "params"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "draft_effects",
+    "description": "在指定事件页的原行 line（从 1 开始）之前按序插入演出。black 淡出、lit 淡入、bgs 环境声、se 音效，资源名无后缀。wait、shake、flash 用 frames。animation 和 balloon 用 id 以及 target（-1 主角，0 本事件）。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "mapId": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "eventId": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "page": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "line": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "effects": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 30,
+          "items": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "black",
+                  "lit",
+                  "wait",
+                  "bgs",
+                  "stop_bgs",
+                  "shake",
+                  "flash",
+                  "se",
+                  "balloon",
+                  "animation"
+                ]
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              },
+              "volume": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 100
+              },
+              "frames": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 600
+              },
+              "id": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "target": {
+                "type": "integer",
+                "minimum": -1
+              }
+            },
+            "required": [
+              "type"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "mapId",
+        "eventId",
+        "page",
+        "line",
+        "effects"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "revise_costume",
+    "description": "指定事件所有使用同一行走图的页，替换角色图，保留无图的消失页。old 是原行走图名。character 是现有含 $ 前缀的新图，无后缀。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "mapId": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "eventId": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "old": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "character": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "index": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 7
+        }
+      },
+      "required": [
+        "mapId",
+        "eventId",
+        "old",
+        "character",
+        "index"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "revise_picture",
+    "description": "按 mapId、eventId、page、line 指定 231 图片指令，复核 name 后更新绝对坐标与显示百分比。伴随的 232 移动需单独核对。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "mapId": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "eventId": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "page": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "line": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "x": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "y": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "scale": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1200
+        }
+      },
+      "required": [
+        "mapId",
+        "eventId",
+        "page",
+        "line",
+        "name",
+        "x",
+        "y",
+        "scale"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "map_grid",
+    "description": "返回当前地图的脚下通行图（# 墙，X 同层阻挡，+ 部分方向阻挡，. 可行），起点及事件坐标。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "mapId": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "mapId"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "stage_portrait",
+    "description": "在原事件页从指定 101 行起连续的对话框前后加入立绘入场、等待和清图，沿用换页和分支。给定工程 pictures 已有文件名，不含后缀。拒绝覆盖本页已占用的图片槽。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "mapId": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "eventId": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "page": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "line": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "slot": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "x": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "y": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "frames": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 180
+        }
+      },
+      "required": [
+        "mapId",
+        "eventId",
+        "page",
+        "line",
+        "name",
+        "slot",
+        "x",
+        "y",
+        "frames"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "review_scene",
+    "description": "检查地图或事件页的开场、过场、图片槽、头像、音轨、淡出恢复、消息立绘和资源。portrait 是预期对白期间显示的图片文件名（无后缀）。静态检查。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "mapId": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "eventId": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "page": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "portrait": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "face": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "mapId"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "inspect_cell",
+    "description": "按当前或假设状态查格子的通行判定栈、图层绘制、区域、事件生效页与未满足的条件。directions 按上下左右编号返回走动和确定键触发列表。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "x": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "y": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "mapId": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "state": {
+          "type": "object",
+          "properties": {
+            "switches": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "maxItems": 128
+            },
+            "variables": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "value": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "id",
+                  "value"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 128
+            },
+            "actors": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "maxItems": 128
+            },
+            "gold": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "count": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                },
+                "required": [
+                  "id",
+                  "count"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 128
+            },
+            "selfSwitches": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "mapId": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "eventId": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "channel": {
+                    "type": "string",
+                    "enum": [
+                      "A",
+                      "B",
+                      "C",
+                      "D"
+                    ]
+                  }
+                },
+                "required": [
+                  "mapId",
+                  "eventId",
+                  "channel"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 128
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "mapId",
+        "x",
+        "y"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "trace_quest",
+    "description": "按真实站位推演事件顺序。默认从开局，自动执行先结算，路径包含朝向、撞击和柜台。steps 按顺序列要触发的事件，可校验页码、变量、金币，战斗需指定 outcome，选项从 0 开始。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "from": {
+          "type": "object",
+          "properties": {
+            "x": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "y": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "mapId": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "required": [
+            "x",
+            "y",
+            "mapId"
+          ],
+          "additionalProperties": false
+        },
+        "direction": {
+          "type": "integer",
+          "enum": [
+            2,
+            4,
+            6,
+            8
+          ]
+        },
+        "state": {
+          "type": "object",
+          "properties": {
+            "switches": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "maxItems": 128
+            },
+            "variables": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "value": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "id",
+                  "value"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 128
+            },
+            "actors": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "maxItems": 128
+            },
+            "gold": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "count": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                },
+                "required": [
+                  "id",
+                  "count"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 128
+            },
+            "selfSwitches": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "mapId": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "eventId": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "channel": {
+                    "type": "string",
+                    "enum": [
+                      "A",
+                      "B",
+                      "C",
+                      "D"
+                    ]
+                  }
+                },
+                "required": [
+                  "mapId",
+                  "eventId",
+                  "channel"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 128
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "steps": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 24,
+          "items": {
+            "type": "object",
+            "properties": {
+              "mapId": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "eventId": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "page": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "outcome": {
+                "type": "string",
+                "enum": [
+                  "win",
+                  "escape",
+                  "lose"
+                ]
+              },
+              "action": {
+                "type": "string",
+                "enum": [
+                  "step",
+                  "bump",
+                  "front",
+                  "here",
+                  "counter"
+                ]
+              },
+              "choices": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "maxItems": 12
+              },
+              "expect": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "value": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "value"
+                  ],
+                  "additionalProperties": false
+                },
+                "maxItems": 128
+              },
+              "expectedGold": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "choice": {
+                "type": "integer",
+                "minimum": -2
+              }
+            },
+            "required": [
+              "mapId",
+              "eventId"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "steps"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "event_contact",
+    "description": "给定玩家站位，预测事件主动朝指定方向移动是否撞到玩家并触发。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "mapId": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "eventId": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "x": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "y": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "direction": {
+          "type": "integer",
+          "enum": [
+            2,
+            4,
+            6,
+            8
+          ]
+        },
+        "state": {
+          "type": "object",
+          "properties": {
+            "switches": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "maxItems": 128
+            },
+            "variables": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "value": {
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "id",
+                  "value"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 128
+            },
+            "actors": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "maxItems": 128
+            },
+            "gold": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "count": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                },
+                "required": [
+                  "id",
+                  "count"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 128
+            },
+            "selfSwitches": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "mapId": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "eventId": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "channel": {
+                    "type": "string",
+                    "enum": [
+                      "A",
+                      "B",
+                      "C",
+                      "D"
+                    ]
+                  }
+                },
+                "required": [
+                  "mapId",
+                  "eventId",
+                  "channel"
+                ],
+                "additionalProperties": false
+              },
+              "maxItems": 128
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "mapId",
+        "eventId",
+        "x",
+        "y",
+        "direction"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "revise_page",
+    "description": "仅修改指定事件页的触发、优先级及穿透，必须同时提供原值和新值。trigger 为 0 确认 1 玩家接触 2 事件接触 3 自动 4 并行，priorityType 为 0 下 1 同层 2 上。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "mapId": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "eventId": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "page": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "before": {
+          "type": "object",
+          "properties": {
+            "trigger": {
+              "type": "integer",
+              "enum": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            },
+            "priorityType": {
+              "type": "integer",
+              "enum": [
+                0,
+                1,
+                2
+              ]
+            },
+            "through": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "trigger",
+            "priorityType",
+            "through"
+          ],
+          "additionalProperties": false
+        },
+        "after": {
+          "type": "object",
+          "properties": {
+            "trigger": {
+              "type": "integer",
+              "enum": [
+                0,
+                1,
+                2,
+                3,
+                4
+              ]
+            },
+            "priorityType": {
+              "type": "integer",
+              "enum": [
+                0,
+                1,
+                2
+              ]
+            },
+            "through": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "trigger",
+            "priorityType",
+            "through"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "mapId",
+        "eventId",
+        "page",
+        "before",
+        "after"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "revise_tile",
+    "description": "仅替换一个坐标、一个数据层的图块。必须提供旧 ID。0–3 需使用当前图块组的现有 ID，4 为阴影 0–15，5 为区域 0–255。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "x": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "y": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "mapId": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "layer": {
+          "type": "integer",
+          "enum": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "before": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "after": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "mapId",
+        "layer",
+        "before",
+        "after"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "draft_character",
+    "description": "生成四方向三帧简易角色图。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 48
+        },
+        "hair": {
+          "type": "string",
+          "description": "#RRGGBB",
+          "minLength": 7,
+          "maxLength": 7
+        },
+        "coat": {
+          "type": "string",
+          "description": "#RRGGBB",
+          "minLength": 7,
+          "maxLength": 7
+        },
+        "accent": {
+          "type": "string",
+          "description": "#RRGGBB",
+          "minLength": 7,
+          "maxLength": 7
+        },
+        "skin": {
+          "type": "string",
+          "description": "#RRGGBB",
+          "minLength": 7,
+          "maxLength": 7
+        },
+        "boots": {
+          "type": "string",
+          "description": "#RRGGBB",
+          "minLength": 7,
+          "maxLength": 7
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 24,
+          "maximum": 192
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 24,
+          "maximum": 192
+        }
+      },
+      "required": [
+        "name",
+        "hair",
+        "coat",
+        "accent"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "draft_battle_quest",
+    "description": "创建一条战斗委托。intro 为自动执行的一次性开场（放在空格）。giver 为接任务和回报的 NPC，target 为按确定键触发的敌人，已有敌群 troopId。未接时显示 before。胜利后敌人消失，回 NPC 结算一次金币。允许逃跑和战败恢复后重试。所有对白按换行分行。三个事件须在空格，variableId 用未引用的专用变量。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "variableId": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "troopId": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "intro": {
+          "type": "object",
+          "properties": {
+            "mapId": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "x": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "y": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "text": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 800
+            }
+          },
+          "required": [
+            "mapId",
+            "x",
+            "y",
+            "text"
+          ],
+          "additionalProperties": false
+        },
+        "giver": {
+          "type": "object",
+          "properties": {
+            "mapId": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "x": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "y": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "character": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "characterIndex": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 7
+            }
+          },
+          "required": [
+            "mapId",
+            "x",
+            "y",
+            "name"
+          ],
+          "additionalProperties": false
+        },
+        "target": {
+          "type": "object",
+          "properties": {
+            "mapId": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "x": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "y": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "character": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "characterIndex": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 7
+            }
+          },
+          "required": [
+            "mapId",
+            "x",
+            "y",
+            "name"
+          ],
+          "additionalProperties": false
+        },
+        "offer": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 800
+        },
+        "reminder": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 800
+        },
+        "before": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 800
+        },
+        "challenge": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 800
+        },
+        "win": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 800
+        },
+        "escape": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 800
+        },
+        "lose": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 800
+        },
+        "complete": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 800
+        },
+        "after": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 800
+        },
+        "gold": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 999999
+        }
+      },
+      "required": [
+        "variableId",
+        "troopId",
+        "intro",
+        "giver",
+        "target",
+        "offer",
+        "reminder",
+        "before",
+        "challenge",
+        "win",
+        "escape",
+        "lose",
+        "complete",
+        "after",
+        "gold"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "draft_link",
+    "description": "同时创建两端踩踏传送。a 和 b 各自有本地图触发坐标 x/y、从对面返回本地图时的相邻安全落点 landX/landY。核验双向通行，不覆盖事件。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "a": {
+          "type": "object",
+          "properties": {
+            "mapId": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "x": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "y": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "landX": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "landY": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            }
+          },
+          "required": [
+            "mapId",
+            "x",
+            "y",
+            "landX",
+            "landY",
+            "name"
+          ],
+          "additionalProperties": false
+        },
+        "b": {
+          "type": "object",
+          "properties": {
+            "mapId": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "x": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "y": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "landX": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "landY": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            }
+          },
+          "required": [
+            "mapId",
+            "x",
+            "y",
+            "landX",
+            "landY",
+            "name"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "a",
+        "b"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "draft_quest",
+    "description": "两个 NPC 的支线。委托人 giver 接取，目标 target 互动，返回 giver 领取一次金币。variableId 为专用且未被引用的现有变量。offer 提示，reminder 催办，contact 接触目标，complete 交付，after 完成后。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "variableId": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "giver": {
+          "type": "object",
+          "properties": {
+            "mapId": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "x": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "y": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "character": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "characterIndex": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 7
+            }
+          },
+          "required": [
+            "mapId",
+            "x",
+            "y",
+            "name"
+          ],
+          "additionalProperties": false
+        },
+        "target": {
+          "type": "object",
+          "properties": {
+            "mapId": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "x": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "y": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "name": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "character": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "characterIndex": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 7
+            }
+          },
+          "required": [
+            "mapId",
+            "x",
+            "y",
+            "name"
+          ],
+          "additionalProperties": false
+        },
+        "offer": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 800
+        },
+        "reminder": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 800
+        },
+        "contact": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 800
+        },
+        "complete": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 800
+        },
+        "after": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 800
+        },
+        "gold": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 999999
+        }
+      },
+      "required": [
+        "variableId",
+        "giver",
+        "target",
+        "offer",
+        "reminder",
+        "contact",
+        "complete",
+        "after",
+        "gold"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "simulate_events",
+    "description": "仅按事件编号测试指令逻辑，忽略空间和触发，不可作为通关证据。请用 trace_quest 验证玩家互动。按顺序测试条件页、台词、变量、开关、金币和直接传送。战斗步骤可显式指定 outcome 为 win/escape/lose，仅推演分支，不计算战利品。选择最高有效页，遇到未支持的指令即停止。静态推演，不修改工程，不替代试玩。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "steps": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "mapId": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "eventId": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "outcome": {
+                "type": "string",
+                "enum": [
+                  "win",
+                  "escape",
+                  "lose"
+                ]
+              },
+              "choice": {
+                "type": "integer",
+                "minimum": -2
+              }
+            },
+            "required": [
+              "mapId",
+              "eventId"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 30
+        },
+        "variables": {
+          "type": "array",
+          "maxItems": 50,
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "value": {
+                "type": "integer"
+              }
+            },
+            "required": [
+              "id",
+              "value"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "switches": {
+          "type": "array",
+          "maxItems": 50,
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      },
+      "required": [
+        "steps"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "review_story",
+    "description": "查地图事件对话框的行号、换行、超宽及剧情约定。checks 指定某事件页必须出现或不出现的字词。仅检查文字，不推断语义。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "mapId": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "eventId": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "page": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "columns": {
+          "type": "integer",
+          "minimum": 8,
+          "maximum": 80
+        },
+        "checks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "mapId": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "eventId": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "page": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "phrase": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 100
+              },
+              "present": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "mapId",
+              "eventId",
+              "page",
+              "phrase",
+              "present"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 30
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "revise_dialogue",
+    "description": "按 review_story 给出的 101 起始行修改完整对话框。oldText 必须与原文完全相同，保留控制符、脸图、姓名及分支。多个框从末尾开始改。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "mapId": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "eventId": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "page": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "line": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "oldText": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        }
+      },
+      "required": [
+        "mapId",
+        "eventId",
+        "page",
+        "line",
+        "oldText",
+        "text"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "review_game",
+    "description": "分项检查开场、自动执行、事件页、职业习得、遇敌概率、敌群行动、发布依赖。可限定地图、人物和等级。静态检查。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "scope": {
+          "type": "string",
+          "enum": [
+            "release",
+            "opening",
+            "events",
+            "party",
+            "battle"
+          ]
+        },
+        "mapId": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "actorId": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "level": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 99
+        }
+      },
+      "required": [
+        "scope"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "draft_learning",
+    "description": "为职业新增一项现有技能的习得等级。影响共享该职业的角色。不改旧存档或类型许可。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "classId": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "skillId": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "level": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 99
+        }
+      },
+      "required": [
+        "classId",
+        "skillId",
+        "level"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "draft_encounter",
+    "description": "增加随机遇敌。region 为 0 时全图，其他编号须有对应区域。按现有敌群和权重计算。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "mapId": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "troopId": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "region": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 255
+        },
+        "weight": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        }
+      },
+      "required": [
+        "mapId",
+        "troopId",
+        "region",
+        "weight"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "asset_catalog",
+    "description": "按类型和名称查工程现有图像或音频文件，仅列文件元数据。图像附 PNG 尺寸。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "characters",
+            "faces",
+            "pictures",
+            "parallaxes",
+            "titles1",
+            "titles2",
+            "system",
+            "tilesets",
+            "sv_actors",
+            "enemies",
+            "sv_enemies",
+            "battlebacks1",
+            "battlebacks2",
+            "bgm",
+            "bgs",
+            "me",
+            "se"
+          ]
+        },
+        "query": {
+          "type": "string"
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "music_audit",
+    "description": "只读扫描地图、公共事件、系统和事件页的音频引用及缺失文件，按地图或文件名筛选。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "mapId": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "query": {
+          "type": "string"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "balance_report",
+    "description": "按指定等级比较不同职业在同一参数上的分布，标记与均值偏差超过两倍标准差的职业。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "level": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "param": {
+          "type": "string",
+          "enum": [
+            "mhp",
+            "mmp",
+            "atk",
+            "def",
+            "mat",
+            "mdf",
+            "agi",
+            "luk"
+          ]
+        }
+      },
+      "required": [
+        "level",
+        "param"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "actor_stats",
+    "description": "查看当前人物、职业、初始等级和指定等级的八项基础参数，不计装备和特性。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "actorId": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "levels": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "minItems": 1,
+          "maxItems": 20
+        }
+      },
+      "required": [
+        "actorId"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "draft_actor",
+    "description": "修改指定人物资料。新增时 actorId 填下一个编号并提供 cloneFrom 模板。不替换原人物的其他字段。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "actorId": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "cloneFrom": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "name": {
+          "type": "string"
+        },
+        "nickname": {
+          "type": "string"
+        },
+        "profile": {
+          "type": "string"
+        },
+        "classId": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "initialLevel": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "maxLevel": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "characterName": {
+          "type": "string"
+        },
+        "characterIndex": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 7
+        },
+        "faceName": {
+          "type": "string"
+        },
+        "faceIndex": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 7
+        }
+      },
+      "required": [
+        "actorId"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "draft_curve",
+    "description": "调整职业一项参数的等级曲线。在两端等级之间线性插值。影响共用该职业的角色。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "classId": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "param": {
+          "type": "string",
+          "enum": [
+            "mhp",
+            "mmp",
+            "atk",
+            "def",
+            "mat",
+            "mdf",
+            "agi",
+            "luk"
+          ]
+        },
+        "levelFrom": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "levelTo": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "from": {
+          "type": "integer"
+        },
+        "to": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "classId",
+        "param",
+        "levelFrom",
+        "levelTo",
+        "from",
+        "to"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "draft_scene",
+    "description": "在空格创建确认键触发的剧情。say 用 text，可带 actorId 或 speaker。choice 用 options。switch 用 id 和 0 关 1 开。variable 用 id 和常量 value。wait 用 frames。picture 用 id,name,x,y。erase、common 用 id。voice 用 name 播放 SE 中的已有对白或新生成的配音。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "mapId": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "name": {
+          "type": "string"
+        },
+        "x": {
+          "type": "integer"
+        },
+        "y": {
+          "type": "integer"
+        },
+        "actorId": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "character": {
+          "type": "string"
+        },
+        "characterIndex": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 7
+        },
+        "beats": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "say",
+                  "choice",
+                  "switch",
+                  "variable",
+                  "wait",
+                  "picture",
+                  "erase",
+                  "common",
+                  "voice"
+                ]
+              },
+              "actorId": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "speaker": {
+                "type": "string"
+              },
+              "text": {
+                "type": "string"
+              },
+              "frames": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "id": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "value": {
+                "type": "integer"
+              },
+              "name": {
+                "type": "string"
+              },
+              "x": {
+                "type": "integer"
+              },
+              "y": {
+                "type": "integer"
+              },
+              "options": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "label": {
+                      "type": "string"
+                    },
+                    "reply": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "label",
+                    "reply"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 1,
+                "maxItems": 6
+              }
+            },
+            "required": [
+              "type"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 100
+        },
+        "repeatText": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "mapId",
+        "name",
+        "x",
+        "y",
+        "beats"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "draft_pixel",
+    "description": "把显式像素矩阵做成透明 PNG 草稿。palette 为 #RRGGBB 数组，rows 等宽，. 或 0 透明，1–F 表示色板索引。character 须完整 3×4 帧表，名字自动加 $。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "picture",
+            "character"
+          ]
+        },
+        "palette": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "maxItems": 15
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "maxItems": 192
+        },
+        "scale": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 8
+        }
+      },
+      "required": [
+        "name",
+        "kind",
+        "palette",
+        "rows"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "draft_ui",
+    "description": "生成对话框样式插件 TsukuruMessage，仅影响消息窗口。支持字号、底色透明度和内容边距。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "fontSize": {
+          "type": "integer"
+        },
+        "opacity": {
+          "type": "integer"
+        },
+        "padding": {
+          "type": "integer"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "draft_plugin",
+    "description": "写入未启用的游戏插件源文件，仅供人工审阅。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "source": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "name",
+        "source"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "draft_document",
+    "description": "创建随工程交付的 Markdown 设计稿。适合剧本、人物小传、UI 规格、美术需求、已有音乐引用表和测试清单。",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string"
+        },
+        "content": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "title",
+        "content"
+      ],
+      "additionalProperties": false
+    }
+  }
+]

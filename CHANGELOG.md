@@ -6,6 +6,14 @@
 
 [← Tsukuru](README.md)
 
+## 0.10.0 · Preview
+
+- Rewrote project I/O, agent tools, storage, task checks and the desktop in Python. Windows x64 uses a single PySide6 executable. Only in-game bridges use JavaScript or Ruby.
+- Bound stage acceptance to actual results, maps and revisions. Added checked writes, per-project fact history, conflict review, synonyms and retrieval of feedback and playtest observations.
+- Added bounded event-state exploration, branch traces, cycle detection, repeat reward checks, alternative routes and layout and pacing reports.
+- Added seeded MV/MZ duel trials with win intervals, turn percentiles and purchase estimates. MV tests launch independent copies, retry failed runs and check game state.
+- The new desktop has a Simplified Chinese interface. The former browser UI, web extensions and media generation panel remain in v0.9.0. Finish outstanding tasks there before upgrading. See [test coverage](docs/validation.md).
+
 ## 0.9.0
 
 **Preview · 2026-12-23** · [Windows x64 and source](https://github.com/minsaiwaka/tsukuru/releases/tag/v0.9.0)

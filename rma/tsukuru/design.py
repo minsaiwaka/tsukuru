@@ -190,6 +190,8 @@ def layer_review(m, args):
     for row in rows:
         if row["code"] == "unknown_tile":
             row["cells"] = bad[(row["layer"], row["tile"])]
+    if args.get("_grid") is True:
+        return masks, occupied
     spawn = m["start"]
     origin = args.get("from")
     if origin is None and spawn[0] == m["mapId"]:

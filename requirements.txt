@@ -1,2 +1,6 @@
 aiohttp>=3.12,<4
-nodejs-wheel-binaries==24.14.1
+cryptography>=45
+Pillow>=11
+PySide6-Essentials>=6.8,<7
+psutil>=6
+pywin32>=308; sys_platform == "win32"

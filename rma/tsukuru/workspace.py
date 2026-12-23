@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import asyncio
 import os
-import re
 import time
 from hashlib import sha256
 from pathlib import Path
@@ -221,6 +220,7 @@ class Workspace:
             elif not self.probe or self.probe[0] != stamp:
                 self.probe = (stamp, time.monotonic())
             elif not self.conflict and time.monotonic() - self.probe[1] >= 0.65:
+                check(not self.log, "草稿与外部修改冲突。")
                 self.project = await self.call("reload", log=self.log)
                 self.stamp = self.project["stamp"]
                 self.probe = None
@@ -417,13 +417,6 @@ class Workspace:
                 slots.pop(kind, None)
             await self.save("models", slots)
             return {"ok": True}
-        if op == "avatar":
-            return await self.call("avatar", data=b.get("data"))
-        if op == "research-key":
-            if "value" in b:
-                check(re.fullmatch(r"[!-~]{0,300}", b["value"]), "无效的 Key。")
-                await self.save("research", b["value"])
-            return {"configured": bool(await self.read("research", ""))}
         check(b.get("sid") == self.sid, "另一个窗口切换了会话，请刷新。")
         if op == "follow" and not self.agent:
             return {"type": "done", "state": await self.snapshot()}
@@ -441,7 +434,6 @@ class Workspace:
             "apply",
             "discard",
             "memory",
-            "link",
             "production",
         ):
             raise ValueError("请先处理未结束的任务。")
@@ -461,7 +453,6 @@ class Workspace:
             "editorPlay",
             "cell",
             "apply",
-            "link",
             "export",
             "undo",
             "local",
@@ -473,15 +464,13 @@ class Workspace:
             return await local(self.call, self.info, {**b, "language": self.language})
         if op in (
             "detect",
-            "pick",
             "editor",
             "editorPlay",
             "play",
-            "link",
             "deliveries",
         ):
             return await self.call(op)
-        if op in ("release", "reveal"):
+        if op == "release":
             return await self.call(op, folder=b.get("folder"))
         if op == "cell":
             return await self.call(
@@ -490,23 +479,6 @@ class Workspace:
                 mapId=b.get("mapId"),
                 x=b.get("x"),
                 y=b.get("y"),
-            )
-        if op == "vault":
-            return await self.call(
-                "vault",
-                **{
-                    k: b[k]
-                    for k in (
-                        "exportNotes",
-                        "mkdir",
-                        "move",
-                        "save",
-                        "name",
-                        "query",
-                        "offset",
-                    )
-                    if k in b
-                },
             )
         if op == "diff":
             check(b.get("rev") == self.rev, "草稿版本已变更。")
@@ -587,12 +559,6 @@ class Workspace:
         elif op == "focus":
             await self.call("focus", mapId=b["mapId"])
             self.project["focus"] = b["mapId"]
-        elif op == "reload":
-            await self.call("catalog")
-        elif op == "toggle":
-            await self.call(
-                "toggle", key=b.get("key"), on=bool(b.get("on")), trust=b.get("trust")
-            )
         elif op == "clear":
             await self.load(root=self.root)
         elif op == "undo":

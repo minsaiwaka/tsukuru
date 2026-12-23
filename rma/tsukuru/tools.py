@@ -109,6 +109,22 @@ async def local(call, info, args):
 
     if action in ("review_events", "review_layers", "growth_scenario", "game_plan"):
         return await run_tool(call, action, args)
+    if action in (
+        "explore_event",
+        "route_trials",
+        "experience_review",
+        "battle_trials",
+        "map_layout",
+    ):
+        return await call(
+            "invoke",
+            name=action,
+            args={
+                k: v
+                for k, v in args.items()
+                if k not in ("sid", "root", "action", "rev", "language", "focus")
+            },
+        )
     if action == "search":
         return search(await call("rows"), args)
     if action == "guide":

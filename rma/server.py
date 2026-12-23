@@ -1,4 +1,4 @@
-"""Tsukuru browser, local project checks and MCP entry point."""
+"""Tsukuru desktop, local project checks and MCP entry point."""
 
 import argparse
 import asyncio
@@ -6,13 +6,13 @@ import json
 import sys
 
 from tsukuru import __version__
-from tsukuru.engine import Engine, dump
+from tsukuru.engine import Engine
 from tsukuru.server import serve
-from tsukuru.tools import definitions, local, project_path, run_tool
+from tsukuru.store import dump
+from tsukuru.tools import local, project_path
 
 
-async def mcp(engine, info):
-    extras = definitions(info)
+async def mcp(engine):
 
     async def handle(method, params):
         if method == "initialize":
@@ -32,17 +32,14 @@ async def mcp(engine, info):
                         "description": t["description"],
                         "inputSchema": t["parameters"],
                     }
-                    for t in [*defs, *extras]
+                    for t in defs
                 ]
             }
         if method == "tools/call":
             try:
                 name = params["name"]
                 args = params.get("arguments") or {}
-                if name in {t["name"] for t in extras}:
-                    data = await run_tool(engine.call, name, args)
-                else:
-                    data = await engine.call("invoke", name=name, args=args)
+                data = await engine.call("invoke", name=name, args=args)
                 return {"content": [{"type": "text", "text": dump(data)[:35000]}]}
             except (ValueError, KeyError, TypeError) as exc:
                 return {
@@ -75,7 +72,7 @@ async def mcp(engine, info):
         print(dump(reply), flush=True)
 
 
-async def main():
+def main():
     parser = argparse.ArgumentParser(
         description="Tsukuru · RPG Maker XP / VX Ace / MV / MZ"
     )
@@ -123,6 +120,20 @@ async def main():
         "--growth", metavar="CLASS", type=int, help="Compare a class at key levels"
     )
     group.add_argument("--plan", action="store_true", help="Print the project workflow")
+    for option in ("explore", "alternatives"):
+        group.add_argument("--" + option, nargs=2, type=int, metavar=("MAP", "EVENT"))
+    group.add_argument("--battle", nargs=2, type=int, metavar=("CLASS", "ENEMY"))
+    for k, v in [
+        ("level", 5),
+        ("skill", 0),
+        ("trials", 500),
+        ("seed", 42),
+        ("price", 0),
+        ("cost", 0),
+    ]:
+        parser.add_argument("--" + k, type=int, default=v)
+    group.add_argument("--layout", type=int, metavar="MAP")
+    group.add_argument("--experience", type=int, metavar="MAP")
     opts = parser.parse_args()
     if opts.project and opts.demo:
         parser.error("Choose a project or --demo.")
@@ -136,13 +147,55 @@ async def main():
         or opts.layers is not None
         or opts.growth is not None
         or opts.plan
+        or opts.explore
+        or opts.alternatives
+        or opts.battle
+        or opts.layout is not None
+        or opts.experience is not None
     )
+    if not standalone and not opts.no_open:
+        from tsukuru.desktop import launch
+
+        return launch(opts.project, opts.demo)
+    return asyncio.run(execute(opts, standalone))
+
+
+async def execute(opts, standalone):
     async with Engine(standalone) as engine:
         if not standalone:
             return await serve(engine, opts)
         info = await engine.call("open", root=project_path(opts.project))
         if opts.mcp:
-            return await mcp(engine, info)
+            return await mcp(engine)
+        cmd = None
+        if opts.explore or opts.alternatives:
+            mid, eid = opts.explore or opts.alternatives
+            cmd = "explore_event" if opts.explore else "route_trials"
+            a = dict(mapId=mid, eventId=eid)
+        elif opts.battle:
+            cmd = "battle_trials"
+            a = dict(
+                classId=opts.battle[0],
+                enemyId=opts.battle[1],
+                skillId=opts.skill,
+                level=opts.level,
+                trials=opts.trials,
+                seed=opts.seed,
+                price=opts.price,
+                cost=opts.cost,
+            )
+        elif opts.layout is not None or opts.experience is not None:
+            cmd = "map_layout" if opts.layout is not None else "experience_review"
+            a = dict(mapId=opts.layout if opts.layout is not None else opts.experience)
+        if cmd:
+            print(
+                json.dumps(
+                    await engine.call("invoke", name=cmd, args=a),
+                    ensure_ascii=False,
+                    indent=2,
+                )
+            )
+            return
         if opts.search is not None:
             args = {"action": "search", "query": opts.search}
         elif opts.events is not None:
@@ -173,7 +226,7 @@ async def main():
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
     try:
-        asyncio.run(main())
+        sys.exit(main())
     except KeyboardInterrupt:
         pass
     except (ValueError, OSError, RuntimeError) as e:

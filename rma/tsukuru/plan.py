@@ -27,7 +27,7 @@ STAGES = [
     ),
     (
         "maps",
-        "review_layers inspect_cell",
+        "review_layers map_layout inspect_cell",
         "按角色动线核对图层、遮挡、柜台、区域与传送落点",
         "Check layers, occlusion, counters, regions and transfer landings",
         "レイヤー、遮蔽、カウンター、リージョン、移動先を確認",
@@ -43,7 +43,7 @@ STAGES = [
     ),
     (
         "story",
-        "review_story search_project",
+        "review_story experience_review search_project",
         "检查分支对白、说话人、控制符和本地化用语",
         "Check dialogue branches, speaker names, control codes and terminology",
         "分岐会話、話者、制御文字、用語を確認",
@@ -83,7 +83,7 @@ STAGES = [
     ),
     (
         "test",
-        "trace_quest review_events",
+        "trace_quest review_events explore_event route_trials",
         "从新游戏推演关键事件，检查失败重试、回访和重复结算",
         "Trace key events from New Game, retries, revisits and duplicate rewards",
         "ニューゲームから再挑戦、再訪、二重報酬を検証",

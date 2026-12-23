@@ -1,0 +1,1873 @@
+{
+  "XP": {
+    "project": {
+      "key": "project",
+      "summary": "工程与制作范围",
+      "steps": [
+        "先确定版本、范围和最小可玩流程。把开场、目标、一次挑战、结果和返回标题连成一段能测试的体验。"
+      ],
+      "version": "XP",
+      "manual": "https://rpgmakerofficial.com/product/products/rpgxp/tokucho/index.html",
+      "sources": [
+        [
+          "RPG Maker XP",
+          "https://rpgmakerofficial.com/product/products/rpgxp/tokucho/index.html"
+        ],
+        [
+          "RPG Maker XP · Map layers",
+          "https://store.rpgmakerofficial.com/ja/products/rpg-maker-xp"
+        ]
+      ]
+    },
+    "maps": {
+      "key": "maps",
+      "summary": "地图与通路",
+      "steps": [
+        "确认起点、目标与回程。用 inspect_cell 检查双向通行和碰撞，用 journey 验证静态往返。"
+      ],
+      "version": "XP",
+      "manual": "https://rpgmakerofficial.com/product/products/rpgxp/tokucho/index.html",
+      "sources": [
+        [
+          "RPG Maker XP",
+          "https://rpgmakerofficial.com/product/products/rpgxp/tokucho/index.html"
+        ],
+        [
+          "RPG Maker XP · Map layers",
+          "https://store.rpgmakerofficial.com/ja/products/rpg-maker-xp"
+        ]
+      ]
+    },
+    "test": {
+      "key": "test",
+      "summary": "试玩与回归",
+      "steps": [
+        "在当前工程另存副本。对照初始位置与事件页，按 F12 进入试玩。",
+        "需要实测时用 rgss_playtest 检查开局或出生地图的指定 NPC，逐字对照回执。"
+      ],
+      "version": "XP",
+      "manual": "https://rpgmakerofficial.com/product/products/rpgxp/tokucho/index.html",
+      "sources": [
+        [
+          "RPG Maker XP",
+          "https://rpgmakerofficial.com/product/products/rpgxp/tokucho/index.html"
+        ],
+        [
+          "RPG Maker XP · Map layers",
+          "https://store.rpgmakerofficial.com/ja/products/rpg-maker-xp"
+        ]
+      ]
+    },
+    "actors": {
+      "key": "actors",
+      "summary": "人物、职业与成长",
+      "steps": [
+        "记录角色和职业的对应关系。在编辑器对比初期、中期、终期的能力与技能习得。"
+      ],
+      "version": "XP",
+      "manual": "https://rpgmakerofficial.com/product/products/rpgxp/tokucho/index.html",
+      "sources": [
+        [
+          "RPG Maker XP",
+          "https://rpgmakerofficial.com/product/products/rpgxp/tokucho/index.html"
+        ],
+        [
+          "RPG Maker XP · Map layers",
+          "https://store.rpgmakerofficial.com/ja/products/rpg-maker-xp"
+        ]
+      ]
+    },
+    "inventory": {
+      "key": "inventory",
+      "summary": "物品、装备与状态",
+      "steps": [
+        "区分消耗品、贵重物品、武器防具和状态。核查目标范围、使用场景、消耗和成功率。",
+        "关联商店价格、敌人掉落、角色装备槽、职业许可、状态抗性与解除时机。检查物品效果引用的公共事件。",
+        "检查满血、倒下、重复获得和数量不足。缺少对应写入工具时给出具体表、记录编号、字段和验证方法。"
+      ],
+      "version": "XP",
+      "manual": "https://rpgmakerofficial.com/product/products/rpgxp/tokucho/index.html",
+      "sources": [
+        [
+          "RPG Maker XP",
+          "https://rpgmakerofficial.com/product/products/rpgxp/tokucho/index.html"
+        ],
+        [
+          "RPG Maker XP · Map layers",
+          "https://store.rpgmakerofficial.com/ja/products/rpg-maker-xp"
+        ]
+      ]
+    },
+    "skills": {
+      "key": "skills",
+      "summary": "技能与习得",
+      "steps": [
+        "在编辑器核对技能习得、消耗、使用场合和效果，在不同等级、装备与状态下分别测试。"
+      ],
+      "version": "XP",
+      "manual": "https://rpgmakerofficial.com/product/products/rpgxp/tokucho/index.html",
+      "sources": [
+        [
+          "RPG Maker XP",
+          "https://rpgmakerofficial.com/product/products/rpgxp/tokucho/index.html"
+        ],
+        [
+          "RPG Maker XP · Map layers",
+          "https://store.rpgmakerofficial.com/ja/products/rpg-maker-xp"
+        ]
+      ]
+    },
+    "battle": {
+      "key": "battle",
+      "summary": "敌人、敌群与遭遇",
+      "steps": [
+        "在编辑器核对敌群、行动条件、遇敌范围和权重。比较正常战斗、逃跑、失败、重试后的状态与奖励。"
+      ],
+      "version": "XP",
+      "manual": "https://rpgmakerofficial.com/product/products/rpgxp/tokucho/index.html",
+      "sources": [
+        [
+          "RPG Maker XP",
+          "https://rpgmakerofficial.com/product/products/rpgxp/tokucho/index.html"
+        ],
+        [
+          "RPG Maker XP · Map layers",
+          "https://store.rpgmakerofficial.com/ja/products/rpg-maker-xp"
+        ]
+      ]
+    },
+    "events": {
+      "key": "events",
+      "summary": "事件页与剧情",
+      "steps": [
+        "先按开关、变量及独立开关确认哪一页生效，再核对图像、触发与穿透。",
+        "用 review_events 找到条件遮蔽和缺失的传送目标。离开地图再返回，验证奖励不会重复。"
+      ],
+      "version": "XP",
+      "manual": "https://rpgmakerofficial.com/product/products/rpgxp/tokucho/index.html",
+      "sources": [
+        [
+          "RPG Maker XP",
+          "https://rpgmakerofficial.com/product/products/rpgxp/tokucho/index.html"
+        ],
+        [
+          "RPG Maker XP · Map layers",
+          "https://store.rpgmakerofficial.com/ja/products/rpg-maker-xp"
+        ]
+      ]
+    },
+    "automation": {
+      "key": "automation",
+      "summary": "公共事件与自动执行",
+      "steps": [
+        "检查自动执行页每条分支的结束条件。并行页检查等待、开关重置和重复发奖。"
+      ],
+      "version": "XP",
+      "manual": "https://rpgmakerofficial.com/product/products/rpgxp/tokucho/index.html",
+      "sources": [
+        [
+          "RPG Maker XP",
+          "https://rpgmakerofficial.com/product/products/rpgxp/tokucho/index.html"
+        ],
+        [
+          "RPG Maker XP · Map layers",
+          "https://store.rpgmakerofficial.com/ja/products/rpg-maker-xp"
+        ]
+      ]
+    },
+    "assets": {
+      "key": "assets",
+      "summary": "美术、声音与界面",
+      "steps": [
+        "用 sprites 核对行走图。分别清点工程文件与 RTP 依赖，在独立环境复测。"
+      ],
+      "version": "XP",
+      "manual": "https://rpgmakerofficial.com/product/products/rpgxp/tokucho/index.html",
+      "sources": [
+        [
+          "RPG Maker XP",
+          "https://rpgmakerofficial.com/product/products/rpgxp/tokucho/index.html"
+        ],
+        [
+          "RPG Maker XP · Map layers",
+          "https://store.rpgmakerofficial.com/ja/products/rpg-maker-xp"
+        ]
+      ]
+    },
+    "plugin": {
+      "key": "plugin",
+      "summary": "插件与版本",
+      "steps": [
+        "先记录 RGSS 脚本顺序、版本和存档依赖。在独立副本逐项复现。"
+      ],
+      "version": "XP",
+      "manual": "https://rpgmakerofficial.com/product/products/rpgxp/tokucho/index.html",
+      "sources": [
+        [
+          "RPG Maker XP",
+          "https://rpgmakerofficial.com/product/products/rpgxp/tokucho/index.html"
+        ],
+        [
+          "RPG Maker XP · Map layers",
+          "https://store.rpgmakerofficial.com/ja/products/rpg-maker-xp"
+        ]
+      ]
+    },
+    "opening": {
+      "key": "opening",
+      "summary": "开场与交还控制",
+      "steps": [
+        "从 System 出生图、坐标、队伍、初始透明度和开场事件查起。尽早让玩家知道目标和下一步能做什么。",
+        "列出暗场、淡入、人物可见性、移动路线等待、自动执行终止条件和操作权恢复。需要重访时设计完成页。"
+      ],
+      "version": "XP",
+      "manual": "https://rpgmakerofficial.com/product/products/rpgxp/tokucho/index.html",
+      "sources": [
+        [
+          "RPG Maker XP",
+          "https://rpgmakerofficial.com/product/products/rpgxp/tokucho/index.html"
+        ],
+        [
+          "RPG Maker XP · Map layers",
+          "https://store.rpgmakerofficial.com/ja/products/rpg-maker-xp"
+        ]
+      ]
+    },
+    "ending": {
+      "key": "ending",
+      "summary": "结局与回访",
+      "steps": [
+        "列出结局分支与互斥条件，区分单个存档与全局解锁。明确通关标记、存档时点和是否允许自由探索。检查提前到达和重复触发。",
+        "确认图片编号、字幕清除、淡出、声音停止和返回标题或后日谈的出口。跳过演出同样需要清理。",
+        "分支各自回归。重读临近结局存档并检查通关奖励只发一次。"
+      ],
+      "version": "XP",
+      "manual": "https://rpgmakerofficial.com/product/products/rpgxp/tokucho/index.html",
+      "sources": [
+        [
+          "RPG Maker XP",
+          "https://rpgmakerofficial.com/product/products/rpgxp/tokucho/index.html"
+        ],
+        [
+          "RPG Maker XP · Map layers",
+          "https://store.rpgmakerofficial.com/ja/products/rpg-maker-xp"
+        ]
+      ]
+    },
+    "release": {
+      "key": "release",
+      "summary": "发布检查",
+      "steps": [
+        "执行 audit、sprites 和 verify。检查 RTP 依赖与素材授权，在干净环境从新档和旧档分别试玩。"
+      ],
+      "version": "XP",
+      "manual": "https://rpgmakerofficial.com/product/products/rpgxp/tokucho/index.html",
+      "sources": [
+        [
+          "RPG Maker XP",
+          "https://rpgmakerofficial.com/product/products/rpgxp/tokucho/index.html"
+        ],
+        [
+          "RPG Maker XP · Map layers",
+          "https://store.rpgmakerofficial.com/ja/products/rpg-maker-xp"
+        ]
+      ]
+    },
+    "composition": {
+      "key": "composition",
+      "summary": "场景构图与引导",
+      "steps": [
+        "先用实际视口做灰阶草图，标出出生点、目标、出口和返回地标。主路留负空间，交互对象用轮廓、明度或动作形成焦点。",
+        "分出地面、墙体、可互动道具、前景。接触阴影贴脚，长直重复纹理做节奏变化。用同一光向、色板和像素密度统一角色与背景。",
+        "在原生倍率、缩小预览和低对比情况下检查。玩家从四向经过时分别看脚底、头部与门口标记，确认道具不被消息窗或前景长期遮挡。"
+      ],
+      "version": "XP",
+      "manual": "https://rpgmakerofficial.com/product/products/rpgxp/tokucho/index.html",
+      "sources": [
+        [
+          "RPG Maker XP",
+          "https://rpgmakerofficial.com/product/products/rpgxp/tokucho/index.html"
+        ],
+        [
+          "RPG Maker XP · Map layers",
+          "https://store.rpgmakerofficial.com/ja/products/rpg-maker-xp"
+        ]
+      ]
+    },
+    "layers": {
+      "key": "layers",
+      "summary": "绘制层与通行",
+      "steps": [
+        "XP 使用三个地图图层。逐层检查优先级和方向限制，不能把图块优先级当作 MV 星标。",
+        "用 review_layers 查初始可达区，再到问题格用 inspect_cell 比较四个方向。"
+      ],
+      "version": "XP",
+      "manual": "https://rpgmakerofficial.com/product/products/rpgxp/tokucho/index.html",
+      "sources": [
+        [
+          "RPG Maker XP",
+          "https://rpgmakerofficial.com/product/products/rpgxp/tokucho/index.html"
+        ],
+        [
+          "RPG Maker XP · Map layers",
+          "https://store.rpgmakerofficial.com/ja/products/rpg-maker-xp"
+        ]
+      ]
+    },
+    "spritesheet": {
+      "key": "spritesheet",
+      "summary": "角色动作与切帧",
+      "steps": [
+        "XP 每张角色图四列四行。检查行走序列、朝向和脚底对齐。",
+        "用 sprites 检查图像尺寸，再在编辑器逐帧预览。"
+      ],
+      "version": "XP",
+      "manual": "https://rpgmakerofficial.com/product/products/rpgxp/tokucho/index.html",
+      "sources": [
+        [
+          "RPG Maker XP",
+          "https://rpgmakerofficial.com/product/products/rpgxp/tokucho/index.html"
+        ],
+        [
+          "RPG Maker XP · Map layers",
+          "https://store.rpgmakerofficial.com/ja/products/rpg-maker-xp"
+        ]
+      ]
+    },
+    "portrait": {
+      "key": "portrait",
+      "summary": "立绘与消息构图",
+      "steps": [
+        "在编辑器中检查相关设置，并在独立副本中验证。"
+      ],
+      "version": "XP",
+      "manual": "https://rpgmakerofficial.com/product/products/rpgxp/tokucho/index.html",
+      "sources": [
+        [
+          "RPG Maker XP",
+          "https://rpgmakerofficial.com/product/products/rpgxp/tokucho/index.html"
+        ],
+        [
+          "RPG Maker XP · Map layers",
+          "https://store.rpgmakerofficial.com/ja/products/rpg-maker-xp"
+        ]
+      ]
+    },
+    "staging": {
+      "key": "staging",
+      "summary": "过场与操作权",
+      "steps": [
+        "每个镜头只传达一个主要变化。列出进入条件、角色位置及朝向、动作、玩家能看到的反馈和下一次可输入点。先排关键姿势再定间隔。",
+        "按依赖决定并行或等待。移动车道要能通过，检查两条路线相互堵住的情况。传送、淡入淡出与屏幕色调分别恢复。跳过也要执行结束状态。",
+        "用实机帧号核对消息出现前的动作、黑场持续与恢复。检查透明度、方向锁、穿透、跟随队伍、叠图和输入是否恢复，重进场景复查。"
+      ],
+      "version": "XP",
+      "manual": "https://rpgmakerofficial.com/product/products/rpgxp/tokucho/index.html",
+      "sources": [
+        [
+          "RPG Maker XP",
+          "https://rpgmakerofficial.com/product/products/rpgxp/tokucho/index.html"
+        ],
+        [
+          "RPG Maker XP · Map layers",
+          "https://store.rpgmakerofficial.com/ja/products/rpg-maker-xp"
+        ]
+      ]
+    },
+    "triggers": {
+      "key": "triggers",
+      "summary": "触发与状态分支",
+      "steps": [
+        "写出未接、进行、完成、已结算各状态的最高有效页。切换条件逐个反例测试，包含独立开关、物品消耗、队员变化和变量临界值。",
+        "固定起点、朝向和按键。区分脚下确认、面前确认、隔柜台、踩入、碰壁以及事件主动碰玩家。事件页优先级、穿透与移动路线分别取证。"
+      ],
+      "version": "XP",
+      "manual": "https://rpgmakerofficial.com/product/products/rpgxp/tokucho/index.html",
+      "sources": [
+        [
+          "RPG Maker XP",
+          "https://rpgmakerofficial.com/product/products/rpgxp/tokucho/index.html"
+        ],
+        [
+          "RPG Maker XP · Map layers",
+          "https://store.rpgmakerofficial.com/ja/products/rpg-maker-xp"
+        ]
+      ]
+    },
+    "sound": {
+      "key": "sound",
+      "summary": "环境声与反馈",
+      "steps": [
+        "按场景列出现有音频的用途与开始、恢复、停止条件。区分环境循环、背景音乐、短促音效与乐句。关键提示同时提供文字或画面变化。",
+        "实机 audio 只验支持的通道、播放缓冲和音量。区分设备实际发声、混音听感与运行记录。逐段检查突然截断、叠加与该停未停。"
+      ],
+      "version": "XP",
+      "manual": "https://rpgmakerofficial.com/product/products/rpgxp/tokucho/index.html",
+      "sources": [
+        [
+          "RPG Maker XP",
+          "https://rpgmakerofficial.com/product/products/rpgxp/tokucho/index.html"
+        ],
+        [
+          "RPG Maker XP · Map layers",
+          "https://store.rpgmakerofficial.com/ja/products/rpg-maker-xp"
+        ]
+      ]
+    },
+    "onboarding": {
+      "key": "onboarding",
+      "summary": "教学与可读性",
+      "steps": [
+        "设计一次安全练习，让玩家从场景和人物得知目标，先尝试再反馈。每次只引入一条新规则，下一处给玩家独立运用的机会。",
+        "用图形、位置和文字共同表达关键状态，避免仅靠颜色或声音。长文本在四种语言下分别检查字号、换行、头像占宽与选项溢出。",
+        "从新档检查首次移动、错误操作、撤销、重试、返回和读档。记录卡住时最后看见的反馈。从玩家能看到的信息判断下一步是否合理。"
+      ],
+      "version": "XP",
+      "manual": "https://rpgmakerofficial.com/product/products/rpgxp/tokucho/index.html",
+      "sources": [
+        [
+          "RPG Maker XP",
+          "https://rpgmakerofficial.com/product/products/rpgxp/tokucho/index.html"
+        ],
+        [
+          "RPG Maker XP · Map layers",
+          "https://store.rpgmakerofficial.com/ja/products/rpg-maker-xp"
+        ]
+      ]
+    }
+  },
+  "VXAce": {
+    "project": {
+      "key": "project",
+      "summary": "工程与制作范围",
+      "steps": [
+        "先确定版本、范围和最小可玩流程。把开场、目标、一次挑战、结果和返回标题连成一段能测试的体验。"
+      ],
+      "version": "VXAce",
+      "manual": "https://rpgmakerofficial.com/product/products/rpgvxace/lecture/006_002/index.html",
+      "sources": [
+        [
+          "VX Ace · イベントとは？",
+          "https://rpgmakerofficial.com/product/products/rpgvxace/lecture/006_002/index.html"
+        ],
+        [
+          "VX Ace · 変数について",
+          "https://rpgmakerofficial.com/product/products/rpgvxace/lecture/006_005a/"
+        ],
+        [
+          "Learn to RPG Maker II",
+          "https://steamcommunity.com/sharedfiles/filedetails/?id=311501514"
+        ]
+      ]
+    },
+    "maps": {
+      "key": "maps",
+      "summary": "地图与通路",
+      "steps": [
+        "确认起点、目标与回程。用 inspect_cell 检查双向通行和碰撞，用 journey 验证静态往返。"
+      ],
+      "version": "VXAce",
+      "manual": "https://rpgmakerofficial.com/product/products/rpgvxace/lecture/006_002/index.html",
+      "sources": [
+        [
+          "VX Ace · イベントとは？",
+          "https://rpgmakerofficial.com/product/products/rpgvxace/lecture/006_002/index.html"
+        ],
+        [
+          "VX Ace · 変数について",
+          "https://rpgmakerofficial.com/product/products/rpgvxace/lecture/006_005a/"
+        ],
+        [
+          "Learn to RPG Maker II",
+          "https://steamcommunity.com/sharedfiles/filedetails/?id=311501514"
+        ]
+      ]
+    },
+    "test": {
+      "key": "test",
+      "summary": "试玩与回归",
+      "steps": [
+        "在当前工程另存副本。对照初始位置与事件页，按 F12 进入试玩。",
+        "需要实测时用 rgss_playtest 检查开局或出生地图的指定 NPC，逐字对照回执。"
+      ],
+      "version": "VXAce",
+      "manual": "https://rpgmakerofficial.com/product/products/rpgvxace/lecture/006_002/index.html",
+      "sources": [
+        [
+          "VX Ace · イベントとは？",
+          "https://rpgmakerofficial.com/product/products/rpgvxace/lecture/006_002/index.html"
+        ],
+        [
+          "VX Ace · 変数について",
+          "https://rpgmakerofficial.com/product/products/rpgvxace/lecture/006_005a/"
+        ],
+        [
+          "Learn to RPG Maker II",
+          "https://steamcommunity.com/sharedfiles/filedetails/?id=311501514"
+        ]
+      ]
+    },
+    "actors": {
+      "key": "actors",
+      "summary": "人物、职业与成长",
+      "steps": [
+        "记录角色和职业的对应关系。在编辑器对比初期、中期、终期的能力与技能习得。"
+      ],
+      "version": "VXAce",
+      "manual": "https://rpgmakerofficial.com/product/products/rpgvxace/lecture/006_002/index.html",
+      "sources": [
+        [
+          "VX Ace · イベントとは？",
+          "https://rpgmakerofficial.com/product/products/rpgvxace/lecture/006_002/index.html"
+        ],
+        [
+          "VX Ace · 変数について",
+          "https://rpgmakerofficial.com/product/products/rpgvxace/lecture/006_005a/"
+        ],
+        [
+          "Learn to RPG Maker II",
+          "https://steamcommunity.com/sharedfiles/filedetails/?id=311501514"
+        ]
+      ]
+    },
+    "inventory": {
+      "key": "inventory",
+      "summary": "物品、装备与状态",
+      "steps": [
+        "区分消耗品、贵重物品、武器防具和状态。核查目标范围、使用场景、消耗和成功率。",
+        "关联商店价格、敌人掉落、角色装备槽、职业许可、状态抗性与解除时机。检查物品效果引用的公共事件。",
+        "检查满血、倒下、重复获得和数量不足。缺少对应写入工具时给出具体表、记录编号、字段和验证方法。"
+      ],
+      "version": "VXAce",
+      "manual": "https://rpgmakerofficial.com/product/products/rpgvxace/lecture/006_002/index.html",
+      "sources": [
+        [
+          "VX Ace · イベントとは？",
+          "https://rpgmakerofficial.com/product/products/rpgvxace/lecture/006_002/index.html"
+        ],
+        [
+          "VX Ace · 変数について",
+          "https://rpgmakerofficial.com/product/products/rpgvxace/lecture/006_005a/"
+        ],
+        [
+          "Learn to RPG Maker II",
+          "https://steamcommunity.com/sharedfiles/filedetails/?id=311501514"
+        ]
+      ]
+    },
+    "skills": {
+      "key": "skills",
+      "summary": "技能与习得",
+      "steps": [
+        "在编辑器核对技能习得、消耗、使用场合和效果，在不同等级、装备与状态下分别测试。"
+      ],
+      "version": "VXAce",
+      "manual": "https://rpgmakerofficial.com/product/products/rpgvxace/lecture/006_002/index.html",
+      "sources": [
+        [
+          "VX Ace · イベントとは？",
+          "https://rpgmakerofficial.com/product/products/rpgvxace/lecture/006_002/index.html"
+        ],
+        [
+          "VX Ace · 変数について",
+          "https://rpgmakerofficial.com/product/products/rpgvxace/lecture/006_005a/"
+        ],
+        [
+          "Learn to RPG Maker II",
+          "https://steamcommunity.com/sharedfiles/filedetails/?id=311501514"
+        ]
+      ]
+    },
+    "battle": {
+      "key": "battle",
+      "summary": "敌人、敌群与遭遇",
+      "steps": [
+        "在编辑器核对敌群、行动条件、遇敌范围和权重。比较正常战斗、逃跑、失败、重试后的状态与奖励。"
+      ],
+      "version": "VXAce",
+      "manual": "https://rpgmakerofficial.com/product/products/rpgvxace/lecture/006_002/index.html",
+      "sources": [
+        [
+          "VX Ace · イベントとは？",
+          "https://rpgmakerofficial.com/product/products/rpgvxace/lecture/006_002/index.html"
+        ],
+        [
+          "VX Ace · 変数について",
+          "https://rpgmakerofficial.com/product/products/rpgvxace/lecture/006_005a/"
+        ],
+        [
+          "Learn to RPG Maker II",
+          "https://steamcommunity.com/sharedfiles/filedetails/?id=311501514"
+        ]
+      ]
+    },
+    "events": {
+      "key": "events",
+      "summary": "事件页与剧情",
+      "steps": [
+        "先按开关、变量及独立开关确认哪一页生效，再核对图像、触发与穿透。",
+        "用 review_events 找到条件遮蔽和缺失的传送目标。离开地图再返回，验证奖励不会重复。"
+      ],
+      "version": "VXAce",
+      "manual": "https://rpgmakerofficial.com/product/products/rpgvxace/lecture/006_002/index.html",
+      "sources": [
+        [
+          "VX Ace · イベントとは？",
+          "https://rpgmakerofficial.com/product/products/rpgvxace/lecture/006_002/index.html"
+        ],
+        [
+          "VX Ace · 変数について",
+          "https://rpgmakerofficial.com/product/products/rpgvxace/lecture/006_005a/"
+        ],
+        [
+          "Learn to RPG Maker II",
+          "https://steamcommunity.com/sharedfiles/filedetails/?id=311501514"
+        ]
+      ]
+    },
+    "automation": {
+      "key": "automation",
+      "summary": "公共事件与自动执行",
+      "steps": [
+        "检查自动执行页每条分支的结束条件。并行页检查等待、开关重置和重复发奖。"
+      ],
+      "version": "VXAce",
+      "manual": "https://rpgmakerofficial.com/product/products/rpgvxace/lecture/006_002/index.html",
+      "sources": [
+        [
+          "VX Ace · イベントとは？",
+          "https://rpgmakerofficial.com/product/products/rpgvxace/lecture/006_002/index.html"
+        ],
+        [
+          "VX Ace · 変数について",
+          "https://rpgmakerofficial.com/product/products/rpgvxace/lecture/006_005a/"
+        ],
+        [
+          "Learn to RPG Maker II",
+          "https://steamcommunity.com/sharedfiles/filedetails/?id=311501514"
+        ]
+      ]
+    },
+    "assets": {
+      "key": "assets",
+      "summary": "美术、声音与界面",
+      "steps": [
+        "用 sprites 核对行走图。分别清点工程文件与 RTP 依赖，在独立环境复测。"
+      ],
+      "version": "VXAce",
+      "manual": "https://rpgmakerofficial.com/product/products/rpgvxace/lecture/006_002/index.html",
+      "sources": [
+        [
+          "VX Ace · イベントとは？",
+          "https://rpgmakerofficial.com/product/products/rpgvxace/lecture/006_002/index.html"
+        ],
+        [
+          "VX Ace · 変数について",
+          "https://rpgmakerofficial.com/product/products/rpgvxace/lecture/006_005a/"
+        ],
+        [
+          "Learn to RPG Maker II",
+          "https://steamcommunity.com/sharedfiles/filedetails/?id=311501514"
+        ]
+      ]
+    },
+    "plugin": {
+      "key": "plugin",
+      "summary": "插件与版本",
+      "steps": [
+        "先记录 RGSS 脚本顺序、版本和存档依赖。在独立副本逐项复现。"
+      ],
+      "version": "VXAce",
+      "manual": "https://rpgmakerofficial.com/product/products/rpgvxace/lecture/006_002/index.html",
+      "sources": [
+        [
+          "VX Ace · イベントとは？",
+          "https://rpgmakerofficial.com/product/products/rpgvxace/lecture/006_002/index.html"
+        ],
+        [
+          "VX Ace · 変数について",
+          "https://rpgmakerofficial.com/product/products/rpgvxace/lecture/006_005a/"
+        ],
+        [
+          "Learn to RPG Maker II",
+          "https://steamcommunity.com/sharedfiles/filedetails/?id=311501514"
+        ]
+      ]
+    },
+    "opening": {
+      "key": "opening",
+      "summary": "开场与交还控制",
+      "steps": [
+        "从 System 出生图、坐标、队伍、初始透明度和开场事件查起。尽早让玩家知道目标和下一步能做什么。",
+        "列出暗场、淡入、人物可见性、移动路线等待、自动执行终止条件和操作权恢复。需要重访时设计完成页。"
+      ],
+      "version": "VXAce",
+      "manual": "https://rpgmakerofficial.com/product/products/rpgvxace/lecture/006_002/index.html",
+      "sources": [
+        [
+          "VX Ace · イベントとは？",
+          "https://rpgmakerofficial.com/product/products/rpgvxace/lecture/006_002/index.html"
+        ],
+        [
+          "VX Ace · 変数について",
+          "https://rpgmakerofficial.com/product/products/rpgvxace/lecture/006_005a/"
+        ],
+        [
+          "Learn to RPG Maker II",
+          "https://steamcommunity.com/sharedfiles/filedetails/?id=311501514"
+        ]
+      ]
+    },
+    "ending": {
+      "key": "ending",
+      "summary": "结局与回访",
+      "steps": [
+        "列出结局分支与互斥条件，区分单个存档与全局解锁。明确通关标记、存档时点和是否允许自由探索。检查提前到达和重复触发。",
+        "确认图片编号、字幕清除、淡出、声音停止和返回标题或后日谈的出口。跳过演出同样需要清理。",
+        "分支各自回归。重读临近结局存档并检查通关奖励只发一次。"
+      ],
+      "version": "VXAce",
+      "manual": "https://rpgmakerofficial.com/product/products/rpgvxace/lecture/006_002/index.html",
+      "sources": [
+        [
+          "VX Ace · イベントとは？",
+          "https://rpgmakerofficial.com/product/products/rpgvxace/lecture/006_002/index.html"
+        ],
+        [
+          "VX Ace · 変数について",
+          "https://rpgmakerofficial.com/product/products/rpgvxace/lecture/006_005a/"
+        ],
+        [
+          "Learn to RPG Maker II",
+          "https://steamcommunity.com/sharedfiles/filedetails/?id=311501514"
+        ]
+      ]
+    },
+    "release": {
+      "key": "release",
+      "summary": "发布检查",
+      "steps": [
+        "执行 audit、sprites 和 verify。检查 RTP 依赖与素材授权，在干净环境从新档和旧档分别试玩。"
+      ],
+      "version": "VXAce",
+      "manual": "https://rpgmakerofficial.com/product/products/rpgvxace/lecture/006_002/index.html",
+      "sources": [
+        [
+          "VX Ace · イベントとは？",
+          "https://rpgmakerofficial.com/product/products/rpgvxace/lecture/006_002/index.html"
+        ],
+        [
+          "VX Ace · 変数について",
+          "https://rpgmakerofficial.com/product/products/rpgvxace/lecture/006_005a/"
+        ],
+        [
+          "Learn to RPG Maker II",
+          "https://steamcommunity.com/sharedfiles/filedetails/?id=311501514"
+        ]
+      ]
+    },
+    "composition": {
+      "key": "composition",
+      "summary": "场景构图与引导",
+      "steps": [
+        "先用实际视口做灰阶草图，标出出生点、目标、出口和返回地标。主路留负空间，交互对象用轮廓、明度或动作形成焦点。",
+        "分出地面、墙体、可互动道具、前景。接触阴影贴脚，长直重复纹理做节奏变化。用同一光向、色板和像素密度统一角色与背景。",
+        "在原生倍率、缩小预览和低对比情况下检查。玩家从四向经过时分别看脚底、头部与门口标记，确认道具不被消息窗或前景长期遮挡。"
+      ],
+      "version": "VXAce",
+      "manual": "https://rpgmakerofficial.com/product/products/rpgvxace/lecture/006_002/index.html",
+      "sources": [
+        [
+          "VX Ace · イベントとは？",
+          "https://rpgmakerofficial.com/product/products/rpgvxace/lecture/006_002/index.html"
+        ],
+        [
+          "VX Ace · 変数について",
+          "https://rpgmakerofficial.com/product/products/rpgvxace/lecture/006_005a/"
+        ],
+        [
+          "Learn to RPG Maker II",
+          "https://steamcommunity.com/sharedfiles/filedetails/?id=311501514"
+        ]
+      ]
+    },
+    "layers": {
+      "key": "layers",
+      "summary": "绘制层与通行",
+      "steps": [
+        "VX Ace 有三个图块层，另有阴影与区域。核对区域遇敌、地形和双向通行。",
+        "用 review_layers 查初始可达区，再到问题格用 inspect_cell 比较四个方向。"
+      ],
+      "version": "VXAce",
+      "manual": "https://rpgmakerofficial.com/product/products/rpgvxace/lecture/006_002/index.html",
+      "sources": [
+        [
+          "VX Ace · イベントとは？",
+          "https://rpgmakerofficial.com/product/products/rpgvxace/lecture/006_002/index.html"
+        ],
+        [
+          "VX Ace · 変数について",
+          "https://rpgmakerofficial.com/product/products/rpgvxace/lecture/006_005a/"
+        ],
+        [
+          "Learn to RPG Maker II",
+          "https://steamcommunity.com/sharedfiles/filedetails/?id=311501514"
+        ]
+      ]
+    },
+    "spritesheet": {
+      "key": "spritesheet",
+      "summary": "角色动作与切帧",
+      "steps": [
+        "VX Ace 检查单人图与八人图的列数、方向、文件名前缀和脚底位置。",
+        "用 sprites 检查图像尺寸，再在编辑器逐帧预览。"
+      ],
+      "version": "VXAce",
+      "manual": "https://rpgmakerofficial.com/product/products/rpgvxace/lecture/006_002/index.html",
+      "sources": [
+        [
+          "VX Ace · イベントとは？",
+          "https://rpgmakerofficial.com/product/products/rpgvxace/lecture/006_002/index.html"
+        ],
+        [
+          "VX Ace · 変数について",
+          "https://rpgmakerofficial.com/product/products/rpgvxace/lecture/006_005a/"
+        ],
+        [
+          "Learn to RPG Maker II",
+          "https://steamcommunity.com/sharedfiles/filedetails/?id=311501514"
+        ]
+      ]
+    },
+    "portrait": {
+      "key": "portrait",
+      "summary": "立绘与消息构图",
+      "steps": [
+        "在编辑器中检查相关设置，并在独立副本中验证。"
+      ],
+      "version": "VXAce",
+      "manual": "https://rpgmakerofficial.com/product/products/rpgvxace/lecture/006_002/index.html",
+      "sources": [
+        [
+          "VX Ace · イベントとは？",
+          "https://rpgmakerofficial.com/product/products/rpgvxace/lecture/006_002/index.html"
+        ],
+        [
+          "VX Ace · 変数について",
+          "https://rpgmakerofficial.com/product/products/rpgvxace/lecture/006_005a/"
+        ],
+        [
+          "Learn to RPG Maker II",
+          "https://steamcommunity.com/sharedfiles/filedetails/?id=311501514"
+        ]
+      ]
+    },
+    "staging": {
+      "key": "staging",
+      "summary": "过场与操作权",
+      "steps": [
+        "每个镜头只传达一个主要变化。列出进入条件、角色位置及朝向、动作、玩家能看到的反馈和下一次可输入点。先排关键姿势再定间隔。",
+        "按依赖决定并行或等待。移动车道要能通过，检查两条路线相互堵住的情况。传送、淡入淡出与屏幕色调分别恢复。跳过也要执行结束状态。",
+        "用实机帧号核对消息出现前的动作、黑场持续与恢复。检查透明度、方向锁、穿透、跟随队伍、叠图和输入是否恢复，重进场景复查。"
+      ],
+      "version": "VXAce",
+      "manual": "https://rpgmakerofficial.com/product/products/rpgvxace/lecture/006_002/index.html",
+      "sources": [
+        [
+          "VX Ace · イベントとは？",
+          "https://rpgmakerofficial.com/product/products/rpgvxace/lecture/006_002/index.html"
+        ],
+        [
+          "VX Ace · 変数について",
+          "https://rpgmakerofficial.com/product/products/rpgvxace/lecture/006_005a/"
+        ],
+        [
+          "Learn to RPG Maker II",
+          "https://steamcommunity.com/sharedfiles/filedetails/?id=311501514"
+        ]
+      ]
+    },
+    "triggers": {
+      "key": "triggers",
+      "summary": "触发与状态分支",
+      "steps": [
+        "写出未接、进行、完成、已结算各状态的最高有效页。切换条件逐个反例测试，包含独立开关、物品消耗、队员变化和变量临界值。",
+        "固定起点、朝向和按键。区分脚下确认、面前确认、隔柜台、踩入、碰壁以及事件主动碰玩家。事件页优先级、穿透与移动路线分别取证。"
+      ],
+      "version": "VXAce",
+      "manual": "https://rpgmakerofficial.com/product/products/rpgvxace/lecture/006_002/index.html",
+      "sources": [
+        [
+          "VX Ace · イベントとは？",
+          "https://rpgmakerofficial.com/product/products/rpgvxace/lecture/006_002/index.html"
+        ],
+        [
+          "VX Ace · 変数について",
+          "https://rpgmakerofficial.com/product/products/rpgvxace/lecture/006_005a/"
+        ],
+        [
+          "Learn to RPG Maker II",
+          "https://steamcommunity.com/sharedfiles/filedetails/?id=311501514"
+        ]
+      ]
+    },
+    "sound": {
+      "key": "sound",
+      "summary": "环境声与反馈",
+      "steps": [
+        "按场景列出现有音频的用途与开始、恢复、停止条件。区分环境循环、背景音乐、短促音效与乐句。关键提示同时提供文字或画面变化。",
+        "实机 audio 只验支持的通道、播放缓冲和音量。区分设备实际发声、混音听感与运行记录。逐段检查突然截断、叠加与该停未停。"
+      ],
+      "version": "VXAce",
+      "manual": "https://rpgmakerofficial.com/product/products/rpgvxace/lecture/006_002/index.html",
+      "sources": [
+        [
+          "VX Ace · イベントとは？",
+          "https://rpgmakerofficial.com/product/products/rpgvxace/lecture/006_002/index.html"
+        ],
+        [
+          "VX Ace · 変数について",
+          "https://rpgmakerofficial.com/product/products/rpgvxace/lecture/006_005a/"
+        ],
+        [
+          "Learn to RPG Maker II",
+          "https://steamcommunity.com/sharedfiles/filedetails/?id=311501514"
+        ]
+      ]
+    },
+    "onboarding": {
+      "key": "onboarding",
+      "summary": "教学与可读性",
+      "steps": [
+        "设计一次安全练习，让玩家从场景和人物得知目标，先尝试再反馈。每次只引入一条新规则，下一处给玩家独立运用的机会。",
+        "用图形、位置和文字共同表达关键状态，避免仅靠颜色或声音。长文本在四种语言下分别检查字号、换行、头像占宽与选项溢出。",
+        "从新档检查首次移动、错误操作、撤销、重试、返回和读档。记录卡住时最后看见的反馈。从玩家能看到的信息判断下一步是否合理。"
+      ],
+      "version": "VXAce",
+      "manual": "https://rpgmakerofficial.com/product/products/rpgvxace/lecture/006_002/index.html",
+      "sources": [
+        [
+          "VX Ace · イベントとは？",
+          "https://rpgmakerofficial.com/product/products/rpgvxace/lecture/006_002/index.html"
+        ],
+        [
+          "VX Ace · 変数について",
+          "https://rpgmakerofficial.com/product/products/rpgvxace/lecture/006_005a/"
+        ],
+        [
+          "Learn to RPG Maker II",
+          "https://steamcommunity.com/sharedfiles/filedetails/?id=311501514"
+        ]
+      ]
+    }
+  },
+  "MV": {
+    "project": {
+      "key": "project",
+      "summary": "工程与制作范围",
+      "steps": [
+        "先确定版本、范围和最小可玩流程。把开场、目标、一次挑战、结果和返回标题连成一段能测试的体验。",
+        "读 project 与游戏标题、起点、地图、现有角色、插件和草稿。把世界设定、ID 约定、明确禁改区域分开，缺口才询问。",
+        "需要多个会话时提议 plan_production。每阶段写清交付物及能验证它的工具。检查版本和备份后只改当前阶段。"
+      ],
+      "examples": [
+        "可先用 game_plan 得到适用于本工程的阶段清单，再按实际范围取舍，用 plan_production 提议可验收的计划。"
+      ],
+      "version": "MV",
+      "manual": "https://rpgmakerofficial.com/product/MV_Help/page/01_02.html",
+      "sources": [
+        [
+          "RPG Maker MV · 工程与制作范围",
+          "https://rpgmakerofficial.com/product/MV_Help/page/01_02.html"
+        ]
+      ]
+    },
+    "maps": {
+      "key": "maps",
+      "summary": "地图与通路",
+      "steps": [
+        "从玩家目标反推入口、目标、回程和关键交互站位。明确地标、视线方向、主通路及支路尽头的探索回报。查尺寸、循环、图块组、通行位、固定事件与区域。",
+        "通行要看出发格和目标格相反方向。星标层继续向下，视觉覆盖和阻挡分开。传送落点避开门和角色。",
+        "用 pathfind 或 journey 检查站位往返。新增门用 draft_link。单向或条件门单独核对触发页、方向、淡入、封路和绕行。"
+      ],
+      "examples": [],
+      "version": "MV",
+      "manual": "https://rpgmakerofficial.com/product/MV_Help/page/01_07_03.html",
+      "sources": [
+        [
+          "RPG Maker MV · 地图与通路",
+          "https://rpgmakerofficial.com/product/MV_Help/page/01_07_03.html"
+        ],
+        [
+          "Editing Map Designs",
+          "https://rpgmakerofficial.com/product/MV_Help/page/01_07_01.html"
+        ]
+      ]
+    },
+    "test": {
+      "key": "test",
+      "summary": "试玩与回归",
+      "steps": [
+        "记录复现前提、起点、输入、期望状态。静态检查、事件解释器推演与实际游戏运行分开报告。",
+        "验证新开局、旧存档、重复访问、相反分支、进入和离开场景。仅在用户要求实走且连接有效时操作试玩副本。",
+        "用 live_state 核对地图、事件页、变量、开关与执行轨迹。标明哪些需要编辑器战斗测试、存读档或手动操作。"
+      ],
+      "examples": [],
+      "version": "MV",
+      "manual": "https://rpgmakerofficial.com/product/MV_Help/page/01_06.html",
+      "sources": [
+        [
+          "RPG Maker MV · 试玩与回归",
+          "https://rpgmakerofficial.com/product/MV_Help/page/01_06.html"
+        ]
+      ]
+    },
+    "actors": {
+      "key": "actors",
+      "summary": "人物、职业与成长",
+      "steps": [
+        "先看初始队伍、职业、初始与最高等级、能力曲线、装备和特性。找共享职业的所有角色，明确调整范围。",
+        "用 actor_stats 对比关键等级的八项基础能力。用 balance_report 比较同等级同属性。不把基础值当作战斗最终值。",
+        "修改后以 actor 或 stat 登记的期望复核。复查初始形象、装备可用性、升级节点以及旧存档是否需要迁移。"
+      ],
+      "examples": [
+        "用 growth_scenario 比较关键等级与前后一级，记录共用职业的角色和曲线回落点。先在副本调整，再用相同装备和敌群对照。"
+      ],
+      "version": "MV",
+      "manual": "https://rpgmakerofficial.com/product/MV_Help/page/01_08_02.html",
+      "sources": [
+        [
+          "RPG Maker MV · 人物、职业与成长",
+          "https://rpgmakerofficial.com/product/MV_Help/page/01_08_02.html"
+        ]
+      ]
+    },
+    "inventory": {
+      "key": "inventory",
+      "summary": "物品、装备与状态",
+      "steps": [
+        "区分消耗品、贵重物品、武器防具和状态。核查目标范围、使用场景、消耗和成功率。",
+        "关联商店价格、敌人掉落、角色装备槽、职业许可、状态抗性与解除时机。检查物品效果引用的公共事件。",
+        "检查满血、倒下、重复获得和数量不足。缺少对应写入工具时给出具体表、记录编号、字段和验证方法。"
+      ],
+      "examples": [],
+      "version": "MV",
+      "manual": "https://rpgmakerofficial.com/product/MV_Help/page/01_08_04.html",
+      "sources": [
+        [
+          "RPG Maker MV · 物品、装备与状态",
+          "https://rpgmakerofficial.com/product/MV_Help/page/01_08_04.html"
+        ]
+      ]
+    },
+    "skills": {
+      "key": "skills",
+      "summary": "技能与习得",
+      "steps": [
+        "先查 Skills、Classes 与 Actors。区分随等级习得、特性追加、技能类型许可、封印和插件提供的菜单。",
+        "用 review_game 的 party 范围查角色、等级、技能类型、MP 与装备要求。按要求使用 draft_learning 登记现有技能的习得等级。",
+        "检查目标前一级和目标等级。核对技能类型出现在菜单、战斗场合、武器限制和资源。旧存档需另测，不能据此推断已补学。"
+      ],
+      "examples": [
+        "伤害公式可能读取变量。检查变量初始值、第一次使用、重复使用、切换角色与读档。不执行未知公式。"
+      ],
+      "version": "MV",
+      "manual": "https://rpgmakerofficial.com/product/MV_Help/page/01_08_03.html",
+      "sources": [
+        [
+          "RPG Maker MV · 技能与习得",
+          "https://rpgmakerofficial.com/product/MV_Help/page/01_08_03.html"
+        ],
+        [
+          "Variable Affected Skills",
+          "https://www.rpgmakerweb.com/blog/variable-affected-skills"
+        ]
+      ]
+    },
+    "battle": {
+      "key": "battle",
+      "summary": "敌人、敌群与遭遇",
+      "steps": [
+        "按地图、区域 ID、平均步数查遭遇。全域和匹配区域的条目共同计算权重。用 review_game 的 battle 范围获得各区域概率。",
+        "按 Troops → Enemies → Skills 核查出场、行动条件、评分、消耗和奖励。核对战斗事件的条件及执行跨度。瞬间执行注意重复触发。",
+        "只为存在的敌群新增遭遇，用 draft_encounter 指定区域和权重。复查新增前后概率、无怪区域及资源消耗。战斗平衡需实测。"
+      ],
+      "examples": [
+        "分别使用新手、预期和高等级队伍。用 growth_scenario 估算基础攻防和攒钱次数。在敌群的战斗测试中固定装备与技能，记录实战回合、消耗、奖励和失败分支。"
+      ],
+      "version": "MV",
+      "manual": "https://rpgmakerofficial.com/product/MV_Help/page/01_08_07.html",
+      "sources": [
+        [
+          "RPG Maker MV · 敌人、敌群与遭遇",
+          "https://rpgmakerofficial.com/product/MV_Help/page/01_08_07.html"
+        ]
+      ]
+    },
+    "events": {
+      "key": "events",
+      "summary": "事件页与剧情",
+      "steps": [
+        "列出前置、触发、状态改变、后果和再次访问。最高编号且全部条件满足的页生效，没有匹配页时事件不出现。",
+        "跨事件状态用开关或变量，单个事件进度优先独立开关。通过 impact 查现有读写和脚本盲区，避免抢占已用编号。",
+        "检查优先级、触发方式、分支闭合与奖励重复。用 simulate_events 验证提前触发、正常推进、再次交付和回访。"
+      ],
+      "examples": [
+        "逐页列出所有成立条件，再从最大页号向前找第一张成立页。用 review_events 查永远被后页覆盖的分支。以一次性宝箱为例，开箱后切独立开关 A，离图再回并二次交互，比较道具差额。"
+      ],
+      "version": "MV",
+      "manual": "https://rpgmakerofficial.com/product/MV_Help/page/01_09_03.html",
+      "sources": [
+        [
+          "RPG Maker MV · 事件页与剧情",
+          "https://rpgmakerofficial.com/product/MV_Help/page/01_09_03.html"
+        ],
+        [
+          "Map Event System",
+          "https://rpgmakerofficial.com/product/MV_Help/page/01_09_01.html"
+        ]
+      ]
+    },
+    "automation": {
+      "key": "automation",
+      "summary": "公共事件与自动执行",
+      "steps": [
+        "区分主动调用、自动执行和并行事件。查启用开关、调用源、返回路径和公共事件嵌套。",
+        "自动执行必须有明确的退出状态。退出事件处理、临时消除与持久关闭触发条件的效果不同。并行轮询要看等待和重复副作用。",
+        "用 review_game 的 events 范围定位页或公共事件。回到同一地图并重读存档，复核移动、菜单、透明度、画面色调和控制权。"
+      ],
+      "examples": [
+        "自动执行期间玩家可能无法行动。列出正常、取消、失败各出口，检查是否都能关掉启用条件。并行处理重复执行时另查等待和重复发奖。"
+      ],
+      "version": "MV",
+      "manual": "https://rpgmakerofficial.com/product/MV_Help/page/01_08_11.html",
+      "sources": [
+        [
+          "RPG Maker MV · 公共事件与自动执行",
+          "https://rpgmakerofficial.com/product/MV_Help/page/01_08_11.html"
+        ],
+        [
+          "Watch the Clock",
+          "https://www.rpgmakerweb.com/blog/watch-the-clock-time-based-events"
+        ]
+      ]
+    },
+    "assets": {
+      "key": "assets",
+      "summary": "美术、声音与界面",
+      "steps": [
+        "先读工程同类素材、使用目录和实际引擎版本。行走图看文件名前缀、帧布局和角色索引，区分头像、侧视战斗和静态图片。",
+        "单人行走图为三列四行，方向为下左右上。八人图按四组横向两组纵向分布。检查每帧锚点、透明边缘和步态。",
+        "查音频文件引用、实际可用格式、资源许可与部署依赖。用 sprites、asset_catalog、music_audit 核对文件，再检查窗口缩放、文字截断与触控。"
+      ],
+      "examples": [],
+      "version": "MV",
+      "manual": "https://rpgmakerofficial.com/product/MV_Help/page/01_11_01.html",
+      "sources": [
+        [
+          "RPG Maker MV · 美术、声音与界面",
+          "https://rpgmakerofficial.com/product/MV_Help/page/01_11_01.html"
+        ]
+      ]
+    },
+    "plugin": {
+      "key": "plugin",
+      "summary": "插件与版本",
+      "steps": [
+        "查实际启用状态、文件名、加载顺序、依赖和参数。MV 字符串命令与 MZ 的注册命令处理不同。",
+        "用 engine 对照工程方法、原型覆盖及调用顺序。不要执行未知脚本。区分语法通过、实际启用、兼容旧存档和运行验证。",
+        "检查插件读取的外部文件。先测最小复现，再按原顺序逐一恢复，核对新旧存档与缺少可选插件时的行为。扩展通常在依赖的核心插件之后加载，参数字符串需按声明还原类型。"
+      ],
+      "examples": [],
+      "version": "MV",
+      "manual": "https://rpgmakerofficial.com/product/MV_Help/page/01_05.html",
+      "sources": [
+        [
+          "RPG Maker MV · 插件与版本",
+          "https://rpgmakerofficial.com/product/MV_Help/page/01_05.html"
+        ]
+      ]
+    },
+    "opening": {
+      "key": "opening",
+      "summary": "开场与交还控制",
+      "steps": [
+        "从 System 出生图、坐标、队伍、初始透明度和开场事件查起。尽早让玩家知道目标和下一步能做什么。",
+        "列出暗场、淡入、人物可见性、移动路线等待、自动执行终止条件和操作权恢复。需要重访时设计完成页。",
+        "先用 review_game 查出生和自动执行。再实际新开局，检查第一步、第一次交互、再次返回与跳过演出后的状态。"
+      ],
+      "examples": [],
+      "version": "MV",
+      "manual": "https://rpgmakerofficial.com/product/MV_Help/page/01_09_03.html",
+      "sources": [
+        [
+          "RPG Maker MV · 开场与交还控制",
+          "https://rpgmakerofficial.com/product/MV_Help/page/01_09_03.html"
+        ],
+        [
+          "Basic Anatomy of a Cutscene",
+          "https://www.rpgmakerweb.com/blog/basic-anatomy-of-a-cutscene"
+        ]
+      ]
+    },
+    "ending": {
+      "key": "ending",
+      "summary": "结局与回访",
+      "steps": [
+        "列出结局分支与互斥条件，区分单个存档与全局解锁。明确通关标记、存档时点和是否允许自由探索。检查提前到达和重复触发。",
+        "确认图片编号、字幕清除、淡出、声音停止和返回标题或后日谈的出口。跳过演出同样需要清理。",
+        "分支各自回归。重读临近结局存档并检查通关奖励只发一次。"
+      ],
+      "examples": [],
+      "version": "MV",
+      "manual": "https://rpgmakerofficial.com/product/MV_Help/page/01_10_12.html",
+      "sources": [
+        [
+          "RPG Maker MV · 结局与回访",
+          "https://rpgmakerofficial.com/product/MV_Help/page/01_10_12.html"
+        ]
+      ]
+    },
+    "release": {
+      "key": "release",
+      "summary": "发布检查",
+      "steps": [
+        "用 review_game 的 release 范围配合 audit、sprites、plugins 和 music_audit 核对静态问题。记录动态引用和未验证项。",
+        "核对初始位置、正式队伍、调试道具、开场与结局、插件依赖、素材授权和文件名大小写。排除未使用文件前单独检查动态加载。",
+        "在干净的游戏副本测试新档、旧档、全流程、各结局、存读档、输入设备和分辨率。只对实际运行过的目标平台给出结论。"
+      ],
+      "examples": [
+        "分别列出编辑器能识别的引用和插件运行时拼接的文件名。对比完整包与排除未使用文件的副本，在干净目录回归开场、转场、战斗和结局。"
+      ],
+      "version": "MV",
+      "manual": "https://rpgmakerofficial.com/product/MV_Help/page/01_11_04.html",
+      "sources": [
+        [
+          "RPG Maker MV · 发布检查",
+          "https://rpgmakerofficial.com/product/MV_Help/page/01_11_04.html"
+        ]
+      ]
+    },
+    "composition": {
+      "key": "composition",
+      "summary": "场景构图与引导",
+      "steps": [
+        "先用实际视口做灰阶草图，标出出生点、目标、出口和返回地标。主路留负空间，交互对象用轮廓、明度或动作形成焦点。",
+        "分出地面、墙体、可互动道具、前景。接触阴影贴脚，长直重复纹理做节奏变化。用同一光向、色板和像素密度统一角色与背景。",
+        "在原生倍率、缩小预览和低对比情况下检查。玩家从四向经过时分别看脚底、头部与门口标记，确认道具不被消息窗或前景长期遮挡。"
+      ],
+      "examples": [],
+      "version": "MV",
+      "manual": "https://rpgmakerofficial.com/product/MV_Help/page/01_07_03.html",
+      "sources": [
+        [
+          "RPG Maker MV · 场景构图与引导",
+          "https://rpgmakerofficial.com/product/MV_Help/page/01_07_03.html"
+        ],
+        [
+          "Editing Map Designs",
+          "https://rpgmakerofficial.com/product/MV_Help/page/01_07_01.html"
+        ]
+      ]
+    },
+    "layers": {
+      "key": "layers",
+      "summary": "绘制层与通行",
+      "steps": [
+        "选一对相邻格，先预测双方能否互走。inspect_cell 自上而下核对有效的图块事件、3 到 0 层和首个非星标。4 层阴影与 5 层区域单独查。",
+        "对照双向通行位、同层非穿透事件和载具。区分绘制 z、同层脚底排序、前景遮挡与可走边界。自动图块拼接检查边角邻接。",
+        "修复时只改变已定位的层或页。用同一站位复测进出、面朝、转角、折返，再切换开关复测。插件改写的碰撞查实机 probe。"
+      ],
+      "examples": [
+        "先用 review_layers 查图层占用与初始可达格。星标控制前景显示，下方图块仍可能挡路。逐格比较入口、出口与人物同层的阻挡事件。"
+      ],
+      "version": "MV",
+      "manual": "https://rpgmakerofficial.com/product/MV_Help/page/01_08_10.html",
+      "sources": [
+        [
+          "RPG Maker MV · 绘制层与通行",
+          "https://rpgmakerofficial.com/product/MV_Help/page/01_08_10.html"
+        ],
+        [
+          "Editing Map Designs",
+          "https://rpgmakerofficial.com/product/MV_Help/page/01_07_01.html"
+        ]
+      ]
+    },
+    "spritesheet": {
+      "key": "spritesheet",
+      "summary": "角色动作与切帧",
+      "steps": [
+        "明确视角、帧宽高、足底和头身。先设计静止剪影与辨识色块，按下、左、右、上画中立姿态。非对称配饰随转身换边。",
+        "按接触、支撑、换脚拆动作，观察左右手脚反相。单角色 $ 文件为三列四行，普通合集是三乘四帧的八组角色。不要混淆步行动画和设定四视图。",
+        "按引擎节拍循环左右脚，检查脚底漂移、残边、空帧和抖动。用实际地面和门框测试遮挡，复核 ! 前缀带来的贴地变化。"
+      ],
+      "examples": [],
+      "version": "MV",
+      "manual": "https://rpgmakerofficial.com/product/MV_Help/page/01_11_01.html",
+      "sources": [
+        [
+          "RPG Maker MV · 角色动作与切帧",
+          "https://rpgmakerofficial.com/product/MV_Help/page/01_11_01.html"
+        ]
+      ]
+    },
+    "portrait": {
+      "key": "portrait",
+      "summary": "立绘与消息构图",
+      "steps": [
+        "区分 101 的脸图索引与图片立绘。asset_catalog 查尺寸，inspect_map 核对说话人、消息窗位置和分支。闭合连续对白后再退场。",
+        "先给文字和选项留位置，再算人物眼睛、手势与画框的关系。stage_portrait 使用空闲槽和首条 101 行，保持原台词。核对 231、232、等待和 235。",
+        "review_scene 查占槽和清理。实机按 show、motion_end、dialogue.portrait、erase、control.absent 检查。采样只能证明部分可见，另看面部、表情与文本归属。"
+      ],
+      "examples": [],
+      "version": "MV",
+      "manual": "https://rpgmakerofficial.com/product/MV_Help/page/01_10_08.html",
+      "sources": [
+        [
+          "RPG Maker MV · 立绘与消息构图",
+          "https://rpgmakerofficial.com/product/MV_Help/page/01_10_08.html"
+        ]
+      ]
+    },
+    "staging": {
+      "key": "staging",
+      "summary": "过场与操作权",
+      "steps": [
+        "每个镜头只传达一个主要变化。列出进入条件、角色位置及朝向、动作、玩家能看到的反馈和下一次可输入点。先排关键姿势再定间隔。",
+        "按依赖决定并行或等待。移动车道要能通过，检查两条路线相互堵住的情况。传送、淡入淡出与屏幕色调分别恢复。跳过也要执行结束状态。",
+        "用实机帧号核对消息出现前的动作、黑场持续与恢复。检查透明度、方向锁、穿透、跟随队伍、叠图和输入是否恢复，重进场景复查。"
+      ],
+      "examples": [
+        "由同一控制事件安排角色进场、移动等待、对白和退场。不要让多个并行事件争用相同的角色或图片编号。检查中途跳过、读档和再次入场。"
+      ],
+      "version": "MV",
+      "manual": "https://rpgmakerofficial.com/product/MV_Help/page/01_10_10.html",
+      "sources": [
+        [
+          "RPG Maker MV · 过场与操作权",
+          "https://rpgmakerofficial.com/product/MV_Help/page/01_10_10.html"
+        ],
+        [
+          "Cutscene Basics",
+          "https://www.rpgmakerweb.com/blog/cutscene-basics"
+        ]
+      ]
+    },
+    "triggers": {
+      "key": "triggers",
+      "summary": "触发与状态分支",
+      "steps": [
+        "写出未接、进行、完成、已结算各状态的最高有效页。切换条件逐个反例测试，包含独立开关、物品消耗、队员变化和变量临界值。",
+        "固定起点、朝向和按键。区分脚下确认、面前确认、隔柜台、踩入、碰壁以及事件主动碰玩家。事件页优先级、穿透与移动路线分别取证。",
+        "trace_quest 给出可达站位。实机验证抢先抵达、错误方向、取消、重试和二次结算。任务提示和奖励要与玩家此时已知的信息相符。"
+      ],
+      "examples": [
+        "柜台交互要区分人物前方格和再前一格。用 inspect_cell 核对柜台标志、优先级和朝向，用 trace_quest 复现按键。"
+      ],
+      "version": "MV",
+      "manual": "https://rpgmakerofficial.com/product/MV_Help/page/01_09_03.html",
+      "sources": [
+        [
+          "RPG Maker MV · 触发与状态分支",
+          "https://rpgmakerofficial.com/product/MV_Help/page/01_09_03.html"
+        ],
+        [
+          "Map Event System",
+          "https://rpgmakerofficial.com/product/MV_Help/page/01_09_01.html"
+        ]
+      ]
+    },
+    "sound": {
+      "key": "sound",
+      "summary": "环境声与反馈",
+      "steps": [
+        "按场景列出现有音频的用途与开始、恢复、停止条件。区分环境循环、背景音乐、短促音效与乐句。关键提示同时提供文字或画面变化。",
+        "用 music_audit、review_scene 逐项核对资源、音量和事件。地图切换、战斗、重复进场和静音分别检查。不要只凭文件存在断定播放成功。",
+        "实机 audio 只验支持的通道、播放缓冲和音量。区分设备实际发声、混音听感与运行记录。逐段检查突然截断、叠加与该停未停。"
+      ],
+      "examples": [],
+      "version": "MV",
+      "manual": "https://rpgmakerofficial.com/product/MV_Help/page/01_10_11.html",
+      "sources": [
+        [
+          "RPG Maker MV · 环境声与反馈",
+          "https://rpgmakerofficial.com/product/MV_Help/page/01_10_11.html"
+        ]
+      ]
+    },
+    "onboarding": {
+      "key": "onboarding",
+      "summary": "教学与可读性",
+      "steps": [
+        "设计一次安全练习，让玩家从场景和人物得知目标，先尝试再反馈。每次只引入一条新规则，下一处给玩家独立运用的机会。",
+        "用图形、位置和文字共同表达关键状态，避免仅靠颜色或声音。长文本在四种语言下分别检查字号、换行、头像占宽与选项溢出。",
+        "从新档检查首次移动、错误操作、撤销、重试、返回和读档。记录卡住时最后看见的反馈。从玩家能看到的信息判断下一步是否合理。"
+      ],
+      "examples": [],
+      "version": "MV",
+      "manual": "https://rpgmakerofficial.com/product/MV_Help/page/01_10_01.html",
+      "sources": [
+        [
+          "RPG Maker MV · 教学与可读性",
+          "https://rpgmakerofficial.com/product/MV_Help/page/01_10_01.html"
+        ]
+      ]
+    }
+  },
+  "MZ": {
+    "project": {
+      "key": "project",
+      "summary": "工程与制作范围",
+      "steps": [
+        "先确定版本、范围和最小可玩流程。把开场、目标、一次挑战、结果和返回标题连成一段能测试的体验。",
+        "读 project 与游戏标题、起点、地图、现有角色、插件和草稿。把世界设定、ID 约定、明确禁改区域分开，缺口才询问。",
+        "需要多个会话时提议 plan_production。每阶段写清交付物及能验证它的工具。检查版本和备份后只改当前阶段。"
+      ],
+      "examples": [
+        "可先用 game_plan 得到适用于本工程的阶段清单，再按实际范围取舍，用 plan_production 提议可验收的计划。"
+      ],
+      "version": "MZ",
+      "manual": "https://rpgmakerofficial.com/product/MZ_help-en/01_02.html",
+      "sources": [
+        [
+          "RPG Maker MZ · 工程与制作范围",
+          "https://rpgmakerofficial.com/product/MZ_help-en/01_02.html"
+        ]
+      ]
+    },
+    "maps": {
+      "key": "maps",
+      "summary": "地图与通路",
+      "steps": [
+        "从玩家目标反推入口、目标、回程和关键交互站位。明确地标、视线方向、主通路及支路尽头的探索回报。查尺寸、循环、图块组、通行位、固定事件与区域。",
+        "通行要看出发格和目标格相反方向。星标层继续向下，视觉覆盖和阻挡分开。传送落点避开门和角色。",
+        "用 pathfind 或 journey 检查站位往返。新增门用 draft_link。单向或条件门单独核对触发页、方向、淡入、封路和绕行。"
+      ],
+      "examples": [],
+      "version": "MZ",
+      "manual": "https://rpgmakerofficial.com/product/MZ_help-en/01_07_03.html",
+      "sources": [
+        [
+          "RPG Maker MZ · 地图与通路",
+          "https://rpgmakerofficial.com/product/MZ_help-en/01_07_03.html"
+        ],
+        [
+          "Editing Map Designs",
+          "https://rpgmakerofficial.com/product/MZ_help-en/01_07_01.html"
+        ]
+      ]
+    },
+    "test": {
+      "key": "test",
+      "summary": "试玩与回归",
+      "steps": [
+        "记录复现前提、起点、输入、期望状态。静态检查、事件解释器推演与实际游戏运行分开报告。",
+        "验证新开局、旧存档、重复访问、相反分支、进入和离开场景。仅在用户要求实走且连接有效时操作试玩副本。",
+        "在 MZ 编辑器中手动试玩。用 F9 调出调试窗口核对开关和变量，保存复现路线与状态。"
+      ],
+      "examples": [],
+      "version": "MZ",
+      "manual": "https://rpgmakerofficial.com/product/MZ_help-en/01_06.html",
+      "sources": [
+        [
+          "RPG Maker MZ · 试玩与回归",
+          "https://rpgmakerofficial.com/product/MZ_help-en/01_06.html"
+        ]
+      ]
+    },
+    "actors": {
+      "key": "actors",
+      "summary": "人物、职业与成长",
+      "steps": [
+        "先看初始队伍、职业、初始与最高等级、能力曲线、装备和特性。找共享职业的所有角色，明确调整范围。",
+        "用 actor_stats 对比关键等级的八项基础能力。用 balance_report 比较同等级同属性。不把基础值当作战斗最终值。",
+        "修改后以 actor 或 stat 登记的期望复核。复查初始形象、装备可用性、升级节点以及旧存档是否需要迁移。"
+      ],
+      "examples": [
+        "用 growth_scenario 比较关键等级与前后一级，记录共用职业的角色和曲线回落点。先在副本调整，再用相同装备和敌群对照。"
+      ],
+      "version": "MZ",
+      "manual": "https://rpgmakerofficial.com/product/MZ_help-en/01_08_02.html",
+      "sources": [
+        [
+          "RPG Maker MZ · 人物、职业与成长",
+          "https://rpgmakerofficial.com/product/MZ_help-en/01_08_02.html"
+        ]
+      ]
+    },
+    "inventory": {
+      "key": "inventory",
+      "summary": "物品、装备与状态",
+      "steps": [
+        "区分消耗品、贵重物品、武器防具和状态。核查目标范围、使用场景、消耗和成功率。",
+        "关联商店价格、敌人掉落、角色装备槽、职业许可、状态抗性与解除时机。检查物品效果引用的公共事件。",
+        "检查满血、倒下、重复获得和数量不足。缺少对应写入工具时给出具体表、记录编号、字段和验证方法。"
+      ],
+      "examples": [],
+      "version": "MZ",
+      "manual": "https://rpgmakerofficial.com/product/MZ_help-en/01_08_04.html",
+      "sources": [
+        [
+          "RPG Maker MZ · 物品、装备与状态",
+          "https://rpgmakerofficial.com/product/MZ_help-en/01_08_04.html"
+        ]
+      ]
+    },
+    "skills": {
+      "key": "skills",
+      "summary": "技能与习得",
+      "steps": [
+        "先查 Skills、Classes 与 Actors。区分随等级习得、特性追加、技能类型许可、封印和插件提供的菜单。",
+        "用 review_game 的 party 范围查角色、等级、技能类型、MP 与装备要求。按要求使用 draft_learning 登记现有技能的习得等级。",
+        "检查目标前一级和目标等级。核对技能类型出现在菜单、战斗场合、武器限制和资源。旧存档需另测，不能据此推断已补学。"
+      ],
+      "examples": [
+        "伤害公式可能读取变量。检查变量初始值、第一次使用、重复使用、切换角色与读档。不执行未知公式。"
+      ],
+      "version": "MZ",
+      "manual": "https://rpgmakerofficial.com/product/MZ_help-en/01_08_03.html",
+      "sources": [
+        [
+          "RPG Maker MZ · 技能与习得",
+          "https://rpgmakerofficial.com/product/MZ_help-en/01_08_03.html"
+        ],
+        [
+          "Variable Affected Skills",
+          "https://www.rpgmakerweb.com/blog/variable-affected-skills"
+        ]
+      ]
+    },
+    "battle": {
+      "key": "battle",
+      "summary": "敌人、敌群与遭遇",
+      "steps": [
+        "按地图、区域 ID、平均步数查遭遇。全域和匹配区域的条目共同计算权重。用 review_game 的 battle 范围获得各区域概率。",
+        "按 Troops → Enemies → Skills 核查出场、行动条件、评分、消耗和奖励。核对战斗事件的条件及执行跨度。瞬间执行注意重复触发。",
+        "只为存在的敌群新增遭遇，用 draft_encounter 指定区域和权重。复查新增前后概率、无怪区域及资源消耗。战斗平衡需实测。"
+      ],
+      "examples": [
+        "分别使用新手、预期和高等级队伍。用 growth_scenario 估算基础攻防和攒钱次数。在敌群的战斗测试中固定装备与技能，记录实战回合、消耗、奖励和失败分支。"
+      ],
+      "version": "MZ",
+      "manual": "https://rpgmakerofficial.com/product/MZ_help-en/01_08_07.html",
+      "sources": [
+        [
+          "RPG Maker MZ · 敌人、敌群与遭遇",
+          "https://rpgmakerofficial.com/product/MZ_help-en/01_08_07.html"
+        ]
+      ]
+    },
+    "events": {
+      "key": "events",
+      "summary": "事件页与剧情",
+      "steps": [
+        "列出前置、触发、状态改变、后果和再次访问。最高编号且全部条件满足的页生效，没有匹配页时事件不出现。",
+        "跨事件状态用开关或变量，单个事件进度优先独立开关。通过 impact 查现有读写和脚本盲区，避免抢占已用编号。",
+        "检查优先级、触发方式、分支闭合与奖励重复。用 simulate_events 验证提前触发、正常推进、再次交付和回访。"
+      ],
+      "examples": [
+        "逐页列出所有成立条件，再从最大页号向前找第一张成立页。用 review_events 查永远被后页覆盖的分支。以一次性宝箱为例，开箱后切独立开关 A，离图再回并二次交互，比较道具差额。"
+      ],
+      "version": "MZ",
+      "manual": "https://rpgmakerofficial.com/product/MZ_help-en/01_09_03.html",
+      "sources": [
+        [
+          "RPG Maker MZ · 事件页与剧情",
+          "https://rpgmakerofficial.com/product/MZ_help-en/01_09_03.html"
+        ],
+        [
+          "Map Event System",
+          "https://rpgmakerofficial.com/product/MZ_help-en/01_09_01.html"
+        ]
+      ]
+    },
+    "automation": {
+      "key": "automation",
+      "summary": "公共事件与自动执行",
+      "steps": [
+        "区分主动调用、自动执行和并行事件。查启用开关、调用源、返回路径和公共事件嵌套。",
+        "自动执行必须有明确的退出状态。退出事件处理、临时消除与持久关闭触发条件的效果不同。并行轮询要看等待和重复副作用。",
+        "用 review_game 的 events 范围定位页或公共事件。回到同一地图并重读存档，复核移动、菜单、透明度、画面色调和控制权。"
+      ],
+      "examples": [
+        "自动执行期间玩家可能无法行动。列出正常、取消、失败各出口，检查是否都能关掉启用条件。并行处理重复执行时另查等待和重复发奖。"
+      ],
+      "version": "MZ",
+      "manual": "https://rpgmakerofficial.com/product/MZ_help-en/01_08_11.html",
+      "sources": [
+        [
+          "RPG Maker MZ · 公共事件与自动执行",
+          "https://rpgmakerofficial.com/product/MZ_help-en/01_08_11.html"
+        ],
+        [
+          "Watch the Clock",
+          "https://www.rpgmakerweb.com/blog/watch-the-clock-time-based-events"
+        ]
+      ]
+    },
+    "assets": {
+      "key": "assets",
+      "summary": "美术、声音与界面",
+      "steps": [
+        "先读工程同类素材、使用目录和实际引擎版本。行走图看文件名前缀、帧布局和角色索引，区分头像、侧视战斗和静态图片。",
+        "单人行走图为三列四行，方向为下左右上。八人图按四组横向两组纵向分布。检查每帧锚点、透明边缘和步态。",
+        "查音频文件引用、实际可用格式、资源许可与部署依赖。用 sprites、asset_catalog、music_audit 核对文件，再检查窗口缩放、文字截断与触控。"
+      ],
+      "examples": [],
+      "version": "MZ",
+      "manual": "https://rpgmakerofficial.com/product/MZ_help-en/01_11_01.html",
+      "sources": [
+        [
+          "RPG Maker MZ · 美术、声音与界面",
+          "https://rpgmakerofficial.com/product/MZ_help-en/01_11_01.html"
+        ]
+      ]
+    },
+    "plugin": {
+      "key": "plugin",
+      "summary": "插件与版本",
+      "steps": [
+        "查实际启用状态、文件名、加载顺序、依赖和参数。MV 字符串命令与 MZ 的注册命令处理不同。",
+        "用 engine 对照工程方法、原型覆盖及调用顺序。不要执行未知脚本。区分语法通过、实际启用、兼容旧存档和运行验证。",
+        "检查插件读取的外部文件。先测最小复现，再按原顺序逐一恢复，核对新旧存档与缺少可选插件时的行为。扩展通常在依赖的核心插件之后加载，参数字符串需按声明还原类型。"
+      ],
+      "examples": [],
+      "version": "MZ",
+      "manual": "https://rpgmakerofficial.com/product/MZ_help-en/01_05.html",
+      "sources": [
+        [
+          "RPG Maker MZ · 插件与版本",
+          "https://rpgmakerofficial.com/product/MZ_help-en/01_05.html"
+        ]
+      ]
+    },
+    "opening": {
+      "key": "opening",
+      "summary": "开场与交还控制",
+      "steps": [
+        "从 System 出生图、坐标、队伍、初始透明度和开场事件查起。尽早让玩家知道目标和下一步能做什么。",
+        "列出暗场、淡入、人物可见性、移动路线等待、自动执行终止条件和操作权恢复。需要重访时设计完成页。",
+        "先用 review_game 查出生和自动执行。再实际新开局，检查第一步、第一次交互、再次返回与跳过演出后的状态。"
+      ],
+      "examples": [],
+      "version": "MZ",
+      "manual": "https://rpgmakerofficial.com/product/MZ_help-en/01_09_03.html",
+      "sources": [
+        [
+          "RPG Maker MZ · 开场与交还控制",
+          "https://rpgmakerofficial.com/product/MZ_help-en/01_09_03.html"
+        ],
+        [
+          "Basic Anatomy of a Cutscene",
+          "https://www.rpgmakerweb.com/blog/basic-anatomy-of-a-cutscene"
+        ]
+      ]
+    },
+    "ending": {
+      "key": "ending",
+      "summary": "结局与回访",
+      "steps": [
+        "列出结局分支与互斥条件，区分单个存档与全局解锁。明确通关标记、存档时点和是否允许自由探索。检查提前到达和重复触发。",
+        "确认图片编号、字幕清除、淡出、声音停止和返回标题或后日谈的出口。跳过演出同样需要清理。",
+        "分支各自回归。重读临近结局存档并检查通关奖励只发一次。"
+      ],
+      "examples": [],
+      "version": "MZ",
+      "manual": "https://rpgmakerofficial.com/product/MZ_help-en/01_10_12.html",
+      "sources": [
+        [
+          "RPG Maker MZ · 结局与回访",
+          "https://rpgmakerofficial.com/product/MZ_help-en/01_10_12.html"
+        ]
+      ]
+    },
+    "release": {
+      "key": "release",
+      "summary": "发布检查",
+      "steps": [
+        "用 review_game 的 release 范围配合 audit、sprites、plugins 和 music_audit 核对静态问题。记录动态引用和未验证项。",
+        "核对初始位置、正式队伍、调试道具、开场与结局、插件依赖、素材授权和文件名大小写。排除未使用文件前单独检查动态加载。",
+        "在干净的游戏副本测试新档、旧档、全流程、各结局、存读档、输入设备和分辨率。只对实际运行过的目标平台给出结论。"
+      ],
+      "examples": [
+        "分别列出编辑器能识别的引用和插件运行时拼接的文件名。对比完整包与排除未使用文件的副本，在干净目录回归开场、转场、战斗和结局。"
+      ],
+      "version": "MZ",
+      "manual": "https://rpgmakerofficial.com/product/MZ_help-en/01_11_03.html",
+      "sources": [
+        [
+          "RPG Maker MZ · 发布检查",
+          "https://rpgmakerofficial.com/product/MZ_help-en/01_11_03.html"
+        ]
+      ]
+    },
+    "composition": {
+      "key": "composition",
+      "summary": "场景构图与引导",
+      "steps": [
+        "先用实际视口做灰阶草图，标出出生点、目标、出口和返回地标。主路留负空间，交互对象用轮廓、明度或动作形成焦点。",
+        "分出地面、墙体、可互动道具、前景。接触阴影贴脚，长直重复纹理做节奏变化。用同一光向、色板和像素密度统一角色与背景。",
+        "在原生倍率、缩小预览和低对比情况下检查。玩家从四向经过时分别看脚底、头部与门口标记，确认道具不被消息窗或前景长期遮挡。"
+      ],
+      "examples": [],
+      "version": "MZ",
+      "manual": "https://rpgmakerofficial.com/product/MZ_help-en/01_07_03.html",
+      "sources": [
+        [
+          "RPG Maker MZ · 场景构图与引导",
+          "https://rpgmakerofficial.com/product/MZ_help-en/01_07_03.html"
+        ],
+        [
+          "Editing Map Designs",
+          "https://rpgmakerofficial.com/product/MZ_help-en/01_07_01.html"
+        ]
+      ]
+    },
+    "layers": {
+      "key": "layers",
+      "summary": "绘制层与通行",
+      "steps": [
+        "编辑器第 1–4 层对应工程数据的 L0–L3。局部修订先选定目标层，避免自动模式改变其他层。",
+        "选一对相邻格，先预测双方能否互走。inspect_cell 自上而下核对有效的图块事件、3 到 0 层和首个非星标。4 层阴影与 5 层区域单独查。",
+        "对照双向通行位、同层非穿透事件和载具。区分绘制 z、同层脚底排序、前景遮挡与可走边界。自动图块拼接检查边角邻接。",
+        "修复时只改变已定位的层或页。用同一站位复测进出、面朝、转角、折返，再切换开关复测。插件改写的碰撞查实机 probe。"
+      ],
+      "examples": [
+        "先用 review_layers 查图层占用与初始可达格。星标控制前景显示，下方图块仍可能挡路。逐格比较入口、出口与人物同层的阻挡事件。"
+      ],
+      "version": "MZ",
+      "manual": "https://rpgmakerofficial.com/product/MZ_help-en/01_08_10.html",
+      "sources": [
+        [
+          "RPG Maker MZ · 绘制层与通行",
+          "https://rpgmakerofficial.com/product/MZ_help-en/01_08_10.html"
+        ],
+        [
+          "Editing Map Designs",
+          "https://rpgmakerofficial.com/product/MZ_help-en/01_07_01.html"
+        ]
+      ]
+    },
+    "spritesheet": {
+      "key": "spritesheet",
+      "summary": "角色动作与切帧",
+      "steps": [
+        "明确视角、帧宽高、足底和头身。先设计静止剪影与辨识色块，按下、左、右、上画中立姿态。非对称配饰随转身换边。",
+        "按接触、支撑、换脚拆动作，观察左右手脚反相。单角色 $ 文件为三列四行，普通合集是三乘四帧的八组角色。不要混淆步行动画和设定四视图。",
+        "按引擎节拍循环左右脚，检查脚底漂移、残边、空帧和抖动。用实际地面和门框测试遮挡，复核 ! 前缀带来的贴地变化。"
+      ],
+      "examples": [],
+      "version": "MZ",
+      "manual": "https://rpgmakerofficial.com/product/MZ_help-en/01_11_01.html",
+      "sources": [
+        [
+          "RPG Maker MZ · 角色动作与切帧",
+          "https://rpgmakerofficial.com/product/MZ_help-en/01_11_01.html"
+        ]
+      ]
+    },
+    "portrait": {
+      "key": "portrait",
+      "summary": "立绘与消息构图",
+      "steps": [
+        "区分 101 的脸图索引与图片立绘。asset_catalog 查尺寸，inspect_map 核对说话人、消息窗位置和分支。闭合连续对白后再退场。",
+        "先给文字和选项留位置，再算人物眼睛、手势与画框的关系。stage_portrait 使用空闲槽和首条 101 行，保持原台词。核对 231、232、等待和 235。",
+        "review_scene 查占槽和清理。实机按 show、motion_end、dialogue.portrait、erase、control.absent 检查。采样只能证明部分可见，另看面部、表情与文本归属。"
+      ],
+      "examples": [],
+      "version": "MZ",
+      "manual": "https://rpgmakerofficial.com/product/MZ_help-en/01_10_08.html",
+      "sources": [
+        [
+          "RPG Maker MZ · 立绘与消息构图",
+          "https://rpgmakerofficial.com/product/MZ_help-en/01_10_08.html"
+        ]
+      ]
+    },
+    "staging": {
+      "key": "staging",
+      "summary": "过场与操作权",
+      "steps": [
+        "每个镜头只传达一个主要变化。列出进入条件、角色位置及朝向、动作、玩家能看到的反馈和下一次可输入点。先排关键姿势再定间隔。",
+        "按依赖决定并行或等待。移动车道要能通过，检查两条路线相互堵住的情况。传送、淡入淡出与屏幕色调分别恢复。跳过也要执行结束状态。",
+        "用实机帧号核对消息出现前的动作、黑场持续与恢复。检查透明度、方向锁、穿透、跟随队伍、叠图和输入是否恢复，重进场景复查。"
+      ],
+      "examples": [
+        "由同一控制事件安排角色进场、移动等待、对白和退场。不要让多个并行事件争用相同的角色或图片编号。检查中途跳过、读档和再次入场。"
+      ],
+      "version": "MZ",
+      "manual": "https://rpgmakerofficial.com/product/MZ_help-en/01_10_10.html",
+      "sources": [
+        [
+          "RPG Maker MZ · 过场与操作权",
+          "https://rpgmakerofficial.com/product/MZ_help-en/01_10_10.html"
+        ],
+        [
+          "Cutscene Basics",
+          "https://www.rpgmakerweb.com/blog/cutscene-basics"
+        ]
+      ]
+    },
+    "triggers": {
+      "key": "triggers",
+      "summary": "触发与状态分支",
+      "steps": [
+        "写出未接、进行、完成、已结算各状态的最高有效页。切换条件逐个反例测试，包含独立开关、物品消耗、队员变化和变量临界值。",
+        "固定起点、朝向和按键。区分脚下确认、面前确认、隔柜台、踩入、碰壁以及事件主动碰玩家。事件页优先级、穿透与移动路线分别取证。",
+        "trace_quest 给出可达站位。实机验证抢先抵达、错误方向、取消、重试和二次结算。任务提示和奖励要与玩家此时已知的信息相符。"
+      ],
+      "examples": [
+        "柜台交互要区分人物前方格和再前一格。用 inspect_cell 核对柜台标志、优先级和朝向，用 trace_quest 复现按键。"
+      ],
+      "version": "MZ",
+      "manual": "https://rpgmakerofficial.com/product/MZ_help-en/01_09_03.html",
+      "sources": [
+        [
+          "RPG Maker MZ · 触发与状态分支",
+          "https://rpgmakerofficial.com/product/MZ_help-en/01_09_03.html"
+        ],
+        [
+          "Map Event System",
+          "https://rpgmakerofficial.com/product/MZ_help-en/01_09_01.html"
+        ]
+      ]
+    },
+    "sound": {
+      "key": "sound",
+      "summary": "环境声与反馈",
+      "steps": [
+        "按场景列出现有音频的用途与开始、恢复、停止条件。区分环境循环、背景音乐、短促音效与乐句。关键提示同时提供文字或画面变化。",
+        "用 music_audit、review_scene 逐项核对资源、音量和事件。地图切换、战斗、重复进场和静音分别检查。不要只凭文件存在断定播放成功。",
+        "实机 audio 只验支持的通道、播放缓冲和音量。区分设备实际发声、混音听感与运行记录。逐段检查突然截断、叠加与该停未停。"
+      ],
+      "examples": [],
+      "version": "MZ",
+      "manual": "https://rpgmakerofficial.com/product/MZ_help-en/01_10_11.html",
+      "sources": [
+        [
+          "RPG Maker MZ · 环境声与反馈",
+          "https://rpgmakerofficial.com/product/MZ_help-en/01_10_11.html"
+        ]
+      ]
+    },
+    "onboarding": {
+      "key": "onboarding",
+      "summary": "教学与可读性",
+      "steps": [
+        "设计一次安全练习，让玩家从场景和人物得知目标，先尝试再反馈。每次只引入一条新规则，下一处给玩家独立运用的机会。",
+        "用图形、位置和文字共同表达关键状态，避免仅靠颜色或声音。长文本在四种语言下分别检查字号、换行、头像占宽与选项溢出。",
+        "从新档检查首次移动、错误操作、撤销、重试、返回和读档。记录卡住时最后看见的反馈。从玩家能看到的信息判断下一步是否合理。"
+      ],
+      "examples": [],
+      "version": "MZ",
+      "manual": "https://rpgmakerofficial.com/product/MZ_help-en/01_10_01.html",
+      "sources": [
+        [
+          "RPG Maker MZ · 教学与可读性",
+          "https://rpgmakerofficial.com/product/MZ_help-en/01_10_01.html"
+        ]
+      ]
+    }
+  }
+}

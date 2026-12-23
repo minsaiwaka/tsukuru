@@ -3,16 +3,13 @@
 import asyncio
 import hmac
 import json
-import os
 import secrets
-import sys
-import threading
-import webbrowser
 
 from aiohttp import web
 
 from .agent import Agent
-from .engine import ROOT, EngineError, dump
+from .engine import EngineError
+from .store import dump
 from .tools import check
 from .workspace import Workspace
 
@@ -22,13 +19,7 @@ HEADERS = {
     "Referrer-Policy": "no-referrer",
     "Content-Security-Policy": "default-src 'self'; img-src 'self' data:; media-src 'self' data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'",
 }
-LIMITS = {"run": 17_000_000, "avatar": 1_450_000, "vault": 250_000}
-TYPES = {
-    ".html": "text/html",
-    ".svg": "image/svg+xml",
-    ".js": "text/javascript",
-    ".css": "text/css",
-}
+LIMITS = {"run": 500_000, "production": 250_000}
 
 
 async def stream(request, agent):
@@ -59,11 +50,6 @@ class Server:
         self.secret = secrets.token_hex(28)
         self.lock = asyncio.Lock()
         self.host = ""
-        self.assets = {
-            ("/" if p.name == "index.html" else "/" + p.name): p
-            for p in (ROOT / "web").iterdir()
-            if p.is_file() and p.suffix in TYPES and not p.is_symlink()
-        }
 
     async def route(self, session, op, body):
         async with self.lock:
@@ -94,14 +80,10 @@ class Server:
         try:
             check(request.headers.get("Host") == self.host, "Host 不匹配")
             if request.method == "GET":
-                path = self.assets.get(request.path)
-                if not path:
-                    return web.Response(status=404, headers=HEADERS)
                 return web.Response(
-                    body=path.read_bytes(),
+                    text="Tsukuru · Local API",
                     headers=HEADERS,
-                    content_type=TYPES[path.suffix],
-                    charset="utf-8",
+                    status=200 if request.path == "/" else 404,
                 )
             origin = "http://" + self.host
             check(
@@ -160,16 +142,6 @@ async def serve(engine, opts):
     url = f"http://{server.host}/#{server.secret}"
     print(url, flush=True)
     stop = asyncio.Event()
-    loop = asyncio.get_running_loop()
-    if os.getenv("TSUKURU_DESKTOP") == "1":
-
-        def watch():
-            sys.stdin.buffer.read()
-            loop.call_soon_threadsafe(stop.set)
-
-        threading.Thread(target=watch, daemon=True).start()
-    elif not opts.no_open:
-        webbrowser.open(url)
     try:
         await stop.wait()
     finally:

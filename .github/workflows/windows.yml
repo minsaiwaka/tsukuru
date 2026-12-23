@@ -5,16 +5,19 @@ permissions:
 jobs:
   scenarios:
     runs-on: windows-latest
-    timeout-minutes: 10
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '24.14.1'
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: python -m pip install -r requirements.txt
       - run: python -X utf8 -m unittest discover -s rma/test -v
-      - run: node.exe --test rma/test/production.test.mjs rma/test/systems.test.mjs rma/test/spatial.test.mjs
-      - run: node.exe continuity-sim.mjs
+      - run: python -X utf8 rma/test/probes.py
+      - run: python -X utf8 rma/server.py --demo --battle 1 1 --level 5 --trials 500
+      - name: Desktop smoke test
+        shell: pwsh
+        run: |
+          $env:PYTHONPATH = "rma"
+          python -X utf8 desktop/entry.py --self-test desktop/screens
+          if ($LASTEXITCODE) { Get-Content desktop/screens/check.json; exit 1 }

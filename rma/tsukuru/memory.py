@@ -21,6 +21,16 @@ def tokens(text):
 def rank(query, documents):
     """BM25 ranking, with short CJK n-grams and exact identifier matching."""
     terms = set(tokens(query))
+    for group in (
+        ("车票", "乘车凭证", "乘车券"),
+        ("金币", "金钱", "货币"),
+        ("传送", "场所移动", "转移玩家"),
+        ("角色", "队员", "伙伴"),
+        ("对白", "台词", "对话"),
+    ):
+        if any(word in query for word in group):
+            for word in group:
+                terms.update(tokens(word))
     if not terms or not documents:
         return []
     # A one-character place or character name can be embedded in a longer CJK word.

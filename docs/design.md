@@ -34,6 +34,8 @@ MZ 编辑器的第 1 至 4 层对应报告原始数据的图块层 0 至 3，阴
 
 ## 成长、战斗和商店
 
+下表用于成长曲线的基础估算。逐回合试验见[模拟配置与验证记录](validation.md)。
+
 先确定第一场战斗、中期换装、首领战三个节点。用「数值」输入对应等级、职业 ID、敌人 ID 和目标价格。工具 `growth_scenario` 还可以指定 `attackFactor`、`defenseFactor`，对比不同的攻击和防御系数。
 
 | 指标 | 估算口径 | 示例 |
@@ -43,10 +45,10 @@ MZ 编辑器的第 1 至 4 层对应报告原始数据的图块层 0 至 3，阴
 | 承伤至倒下 | 交换双方攻击、防御与目标 HP，再计算一次 | 敌方攻击 15、我方防御 12、HP 100，第 3 次命中时倒下 |
 | 购买所需战斗 | 从零存款开始，每战击败一个指定敌人，价格除以金币奖励后向上取整 | 售价 120 G，每次获得 25 G，需要 5 战 |
 
-伤害为零时，界面用 ∞ 表示无法按此模型击倒。实际战斗在数据库的敌群测试中复核命中、暴击、属性、状态、技能消耗、装备和行动顺序。若战斗节奏合适，换装又太慢，先单独调整价格或金币，再测同一批敌群。参见 [MZ 职业曲线](https://rpgmakerofficial.com/product/MZ_help-en/01_08_02.html)、[敌群测试](https://rpgmakerofficial.com/product/MZ_help-en/01_08_07.html)和[变量驱动的技能](https://www.rpgmakerweb.com/blog/variable-affected-skills)。
+伤害为零时，基础估算无法得出有限的击倒次数。实际战斗在数据库的敌群测试中复核命中、暴击、属性、状态、技能消耗、装备和行动顺序。若战斗节奏合适，换装又太慢，先单独调整价格或金币，再测同一批敌群。参见 [MZ 职业曲线](https://rpgmakerofficial.com/product/MZ_help-en/01_08_02.html)、[敌群测试](https://rpgmakerofficial.com/product/MZ_help-en/01_08_07.html)和[变量驱动的技能](https://www.rpgmakerweb.com/blog/variable-affected-skills)。
 
 ## 跨会话与发布
 
-固定设定放进制作计划，频繁修改的台词和清单放进项目知识库。任务检索先限定工程和交付状态，使用 [BM25](https://nlp.stanford.edu/IR-book/html/htmledition/okapi-bm25-a-non-binary-model-1.html) 匹配文本。配置嵌入服务后，笔记检索按 [RRF](https://learn.microsoft.com/en-us/azure/search/hybrid-search-ranking) 合并关键词和向量结果。涉及对象被手工修改时，先重读当前记录，再沿用前次结论。
+固定设定放进「项目记忆」的设定版本，频繁修改的台词和清单放进笔记。任务检索先限定工程和交付状态，使用 [BM25](https://nlp.stanford.edu/IR-book/html/htmledition/okapi-bm25-a-non-binary-model-1.html) 匹配文本。配置嵌入服务后，笔记检索按 [RRF](https://learn.microsoft.com/en-us/azure/search/hybrid-search-ranking) 合并关键词和向量结果。涉及对象被手工修改时，先重读当前记录，再沿用前次结论。
 
 发布前在独立目录运行打包成品，分别检查新档、旧档、分支结局、失败重试和退出重启。检查按文件名动态加载的图片、音频与插件依赖，尤其是启用「排除未使用文件」的构建。参见 [MV 部署](https://rpgmakerofficial.com/product/MV_Help/page/01_11_04.html)和 [MZ 部署](https://rpgmakerofficial.com/product/MZ_help-en/01_11_03.html)。

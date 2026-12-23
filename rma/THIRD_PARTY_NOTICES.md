@@ -11,4 +11,6 @@ The application includes code or reference material under the following licenses
 | [MV CoreScript](https://github.com/rpgtkoolmv/corescript) | [MIT](vendor/MV-Core-LICENSE.txt) |
 | [RPG Maker Agent Skills](https://github.com/nightquill/rpgmaker-agent-skills) | [MIT](vendor/nightquill-LICENSE.txt) |
 
-The Windows package includes Python, aiohttp and its dependencies, Node.js and the WebView2 SDK loader. Their license files are in the installed app’s licenses directory. The optional media tools use a separately installed FFmpeg.
+The Windows build uses CPython, aiohttp, cryptography, Pillow, pywin32, psutil, PyInstaller and their dependencies. The embedded licenses directory contains distribution notices.
+
+Qt, PySide6 Essentials and Shiboken use the GNU Lesser General Public License version 3. See [LGPLv3](vendor/lgpl-3.0.txt), [GPLv3](vendor/gpl-3.0.txt) and [component notices](https://doc.qt.io/qtforpython-6/licenses.html). The v0.10.0 Windows build uses unmodified 6.12.1 packages. [Qt sources](https://download.qt.io/archive/qt/6.12/6.12.1/single/) and [Qt for Python sources](https://download.qt.io/official_releases/QtForPython/pyside6/) are available from Qt. For a replacement library, install the compatible wheel in the Python environment and run `python desktop/build.py`. Modification and reverse engineering for debugging those modifications are permitted.

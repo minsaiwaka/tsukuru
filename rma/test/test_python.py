@@ -4,10 +4,10 @@ import asyncio
 import copy
 import json
 import os
-from pathlib import Path
 import sys
 import tempfile
 import unittest
+from pathlib import Path
 from unittest.mock import patch
 
 from aiohttp import web
@@ -19,9 +19,9 @@ from tsukuru.design import (
     balance,
     covers,
     event_review,
+    finding_text,
     layer_review,
     regressions,
-    finding_text,
 )
 from tsukuru.engine import Engine
 from tsukuru.memory import hybrid_notes, recall

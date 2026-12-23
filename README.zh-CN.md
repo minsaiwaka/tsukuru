@@ -1,146 +1,103 @@
-<p align="center">
-  <a href="README.md">English</a> &nbsp;·&nbsp; <strong>简体中文</strong> &nbsp;·&nbsp; <a href="README.ja.md">日本語</a> &nbsp;·&nbsp; <a href="README.ko.md">한국어</a>
-</p>
+[English](README.md)　·　**简体中文**　·　[日本語](README.ja.md)　·　[한국어](README.ko.md)
 
-<p align="center">
-  <img src="rma/web/Tsukuru.svg" width="64" height="64" alt="">
-</p>
-<h1 align="center">Tsukuru</h1>
-<p align="center"><strong>面向 RPG Maker 的游戏制作 Agent</strong></p>
+# Tsukuru
 
-[下载 Windows x64](https://github.com/minsaiwaka/tsukuru/releases/download/v0.9.0/Tsukuru-0.9.0-windows-x64.exe) · [0.9.0 预览版](https://github.com/minsaiwaka/tsukuru/releases/tag/v0.9.0) · [更新日志](CHANGELOG.zh-CN.md) · [桌面构建](docs/windows.md) · [旧版 0.7.0](https://github.com/minsaiwaka/tsukuru/releases/tag/v0.7.0)
+RPG Maker 的游戏制作助手。打开工程后，可以沿玩家动线检查地图，推演事件分支，模拟战斗，管理设定，按制作计划修改和验收工程。
 
-Tsukuru 可以和你一起写企划、编排剧情、搭建地图、设计角色成长、检查事件，再从新游戏开始试玩。它直接读取工程中的地图、事件页、图块组和数据库。改动先存为草稿，可以逐项查看差异、撤销或写回。
+**[下载 Windows x64 预览版](https://github.com/minsaiwaka/tsukuru/releases/download/v0.10.0/Tsukuru-0.10.0-windows-x64.exe)**　·　[校验文件](https://github.com/minsaiwaka/tsukuru/releases/download/v0.10.0/Tsukuru-0.10.0-windows-x64.exe.sha256)　·　[0.10.0 更新日志](CHANGELOG.zh-CN.md)　·　[使用示例](docs/design.md)
 
-![Tsukuru 工作区与地图检视器](docs/workspace.png)
+![雾镇手记的工程检查](docs/workspace.png)
 
-## 快速开始
+## 第一次使用
 
-1. 下载 Windows x64 程序，双击运行。桌面版内置 Python 和 Node.js，界面使用 Microsoft Edge WebView2。
-2. 创建本地账户，保存恢复码。在左下角选择「简体中文」。
-3. 打开「工程检查」，在「查找」中输入「晚报」。点击结果右侧的坐标，查看从出生点走到报刊亭的路线。
-4. 按 **Ctrl+,** 打开「模型设置」。选择服务商，填写模型 ID 和密钥。要让 Agent 操作工程，选择支持工具调用的模型。
-5. 按 **Ctrl+O** 选择自己的工程。写回前先在 RPG Maker 里保存正在编辑的内容。
+1. 启动 Tsukuru，创建本地账户。密码至少 15 个字符，单独保存恢复码。
+2. 打开示例《雾镇手记》。选取钟楼街，运行「事件页检查」。旧路标第 1 页第 1 行的目标是不存在的地图 9。
+3. 选取报刊亭，运行「交互路线」。实线为首条路线，虚线为局部受阻后找到的替代路线。点选格子可查看图块、阴影、区域和通行方向。
+4. 打开「战斗与经济」，选取 5 级学徒和雾林守卫，运行 500 场战斗。尝试改变等级、命中率或商店售价，对比战斗回合和购买成本。
+5. 点「打开工程」选择项目文件。制作助手的模型、接口、密钥和回复语言在「模型设置」中配置。检查、模拟、笔记和制作手册均可离线使用。
 
-演示工程、工程检查、制作流程模板和引擎资料库可以离线使用。对话、联网检索和素材服务分别配置。
+## 工程版本
 
-## 支持范围
+| 引擎 | 项目文件 | 主要功能 |
+| --- | --- | --- |
+| RPG Maker MV | `.rpgproject` | 数据库、地图、事件、素材、插件检查、战斗模拟、模板建项、独立副本试玩 |
+| RPG Maker MZ | `.rmmzproject` | 数据库、地图、事件、素材、插件检查、战斗模拟 |
+| RPG Maker VX Ace | `.rvproj2` | 读取 RGSS3 数据，检查地图、区域、事件，修改图块与事件 |
+| RPG Maker XP | `.rxproj` | 读取 RGSS 数据，检查三层地图、通行与事件，修改图块与事件 |
 
-| RPG Maker | 工程入口 | 编辑和检查 | 试玩 |
-| --- | --- | --- | --- |
-| XP | `.rxproj` | 新建工程、图块、事件、对白 | 编辑器 F12，核对起点和 NPC 对话 |
-| VX Ace | `.rvproj2` | 新建工程、图块、事件、对白 | 编辑器 F12，核对起点和 NPC 对话 |
-| MV | `.rpgproject` | 新建工程、地图、事件、数据库、素材、插件 | 在副本中行走、操作菜单、记录任务结果 |
-| MZ | `.rmmzproject` | 工程读写、地图、事件、数据库和静态检查 | 在 MZ 编辑器中手动试玩 |
+XP、VX Ace 的新建和 F12 试玩需要对应的 Windows 编辑器。[RGSS 数据与试玩](docs/rgss.md)
 
-**后续适配**　RPG Maker VX、RPG Maker 2003、RPG Maker 2000。
+计划适配 RPG Maker VX、RPG Maker 2003、RPG Maker 2000。支持范围不含 ACTION GAME MAKER、RPG MAKER U2U、Pixel Game Maker MV / アクションゲームツクールMV。
 
-**不适用**　ACTION GAME MAKER、RPG MAKER U2U、Pixel Game Maker MV／アクションゲームツクールMV。
+## 从企划到交付
 
-## 从立项到发布
+「制作计划」的流程模板包含企划、世界观、开场原型、地图、事件、剧情、角色、战斗、素材、交互、回归和发布检查。可调整顺序，删去无关阶段。每行依次写阶段目标、必查工具和可选的 JSON 条件，用 `|` 分隔。
 
-打开「制作计划」，选择「载入完整制作流程」。MV 和 MZ 提供 12 个阶段，XP 和 VX Ace 提供 8 个阶段。可以删改阶段、调整顺序。打开自己的 MV、XP 或 VX Ace 工程后，还可以加入实机试玩。每行竖线右侧填写验收工具，多个工具用逗号分隔。
+```text
+地图 2 传送目标有效 | review_events | [{"kind":"valid_transfers","mapId":2}]
+地图 2 在入口设置售票员 | draft_event review_events | [{"kind":"event","mapId":2,"x":4,"y":4,"name":"售票员"}]
+地图 2 复核动线与奖励 | map_layout route_trials explore_event
+```
 
-~~~text
-写出试玩版的核心玩法、成功条件和失败后的返回点 | draft_document
-核对车站入口、柜台和离站路线 | review_layers, inspect_cell
-给售票员添加首次购票和再次询问的对白 | draft_event, review_events
-从出生点买票，再次交谈，核对扣款次数 | trace_quest
-~~~
+保存计划，点「执行下一阶段」。助手先登记修改目标，生成草稿，再读取修改后的内容。缺少本版本的检查、查错地图、结果异常或目标值不符都会阻止验收。任务记录列出调用参数、检查结果和涉及文件的版本。草稿写入后重开工程，后续的外部修改可能使已完成阶段转为「需复验」。
 
-| 制作环节 | 可以交给 Tsukuru 的任务 |
-| --- | --- |
-| 企划与原型 | 把「末班车前找回车票」做成十分钟的试玩流程，列出目标、阻碍和失败分支。 |
-| 世界观与剧情 | 整理人物关系和分支条件。统一站名，保留原有换行、说话人和颜色控制符。 |
-| 地图与关卡 | 设计入口、地标和回程。检查门口、柜台、前景遮挡、区域和传送落点。 |
-| 事件与任务 | 列出领取、进行、交付和结算后的生效页。检查提前到达、取消、重试和重复领奖。 |
-| 角色与战斗 | 对比关键等级的能力、装备与技能习得，估算击倒敌人和购买下一把武器的成本。 |
-| 美术与演出 | 核对行走图规格、立绘位置、对话窗和音频引用，检查退场后是否交还操作权。 |
-| 试玩与发布 | 回归新档、旧档、关键分支和结局。检查缺失资源、插件顺序与发布依赖。 |
+在「草稿与备份」查看差异、撤销上一批修改或写入工程。写入前保存原文件，写入后重读工程。点「读取备份」并选择记录，可将 `before`、`after` 导出到本机。修改过的工程需要在编辑器中重新打开。
 
-阶段验收使用工具记录。暂停后可以继续，也可以在执行中补充指令。原工程被其他窗口修改后，受影响的阶段会标记为「需复核」。
+## 项目记忆
 
-## 工程检查
+- **设定版本**保留取值、来源和替换关系。同名异值进入待审。采纳后旧值保留在历史中。助手提出的设定需要手动采纳。
+- **工程约定**保存全局规则，如变量编号、文本格式、禁用的插件接口。同义词可填 `翡翠港=故乡=旧港`。
+- **笔记与检索**按项目检索已交付任务、设定、笔记和经验。可选用兼容 embeddings 的服务，将相似度排序与关键词排序合并。启用后，检索会向该服务发送查询和笔记片段。
+- **经验与反馈**记录试玩成败和人工意见。下次处理相关任务时检索这些记录。可删除不再适用的经验。
 
-- **体检**　汇总传送、事件结构、行走图和插件问题。报告可导出为 JSON，也可加入对话。
-- **查找与引用**　搜索地图、事件名、台词、选项、注释、公共事件和数据库名称。按开关、变量、角色或地图 ID 追踪引用。
-- **事件**　检查高编号页覆盖、自动执行循环、并行处理、阻挡事件重叠和失效传送。
-- **图层**　按层统计图块，核对通行标记、阴影、区域和出生点可达范围。用「工程 → 查格」检查某一格的进出方向和触发条件。
-- **路线**　从新游戏起点推演到指定事件的路径，显示步数、最终站位和朝向。
-- **数值（MV、MZ）**　按职业和等级对比八项基础能力。填写敌人 ID 与目标价格，估算双方所需命中次数和购买所需战斗数。基准伤害取攻击力的四倍减防御力的两倍，下限为零。装备、特性、技能公式、波动和暴击在战斗测试中核对。
+## 事件、地图与试玩
 
-演示工程里，玩家从 (9, 12) 向上走五格，再向左走一格，在 (8, 7) 朝左确认即可与报刊亭对话。
+![报刊亭的三条交互路线](docs/route.png)
 
-![报刊亭交互路线与朝向](docs/route.png)
+「事件分支与奖励」从生效页开始，跟踪选择、条件、开关、独立开关、变量、物品、金币、公共事件和战斗结果分支。默认回访 3 次，最多 8 次、128 条轨迹。循环、重复奖励和未支持的脚本会出现在待核查项中。原始数据保留分支选择和每次访问的状态。
 
-## 长期记忆与草稿
+「区域与构图」统计独立步行区、跨区标记、死胡同、上层覆盖率和九宫格分布。「节奏与引导」列出从出生点到交互目标的步数、长对白、重复选项和长等待。图层分布用于检查空间结构，画面观感和叙事效果仍要结合试玩判断。
 
-| 位置 | 用途 |
-| --- | --- |
-| 工程约定 | 固定角色称谓、开关编号、命名规则和保留区域。 |
-| 制作计划 → 长期设定 | 保存跨阶段沿用的目标、约束和剧情设定。 |
-| 项目知识库 | 整理 Markdown 文档、标签和双向链接，可选用向量服务检索。 |
-| 任务归档 | 追溯会话、工具结果、改动文件、交付状态和模型用量。 |
+MV 试玩使用本机安装的游戏运行时。只启动信任的工程，副本会执行游戏脚本与插件。多路线试玩每条路线从新游戏开始，失败时桌面端另起副本重试一次。下例用两条独立路线验证事件页和最终金币，编号与金额需换成工程里的实际值。
 
-跨会话检索按工程隔离。涉及改动的任务在写入后进入长期记忆。撤销、放弃的草稿不会作为已完成工作带入新任务。对象发生变化时，Agent 会收到重读提示。
+```json
+[
+  {"steps":[{"mapId":1,"eventId":1,"page":1,"expectedGold":15}]},
+  {"steps":[{"mapId":1,"eventId":2,"page":1,"expectedGold":30}]}
+]
+```
 
-标准权限下，点击草稿查看差异，再选择撤销、导出或写入。完全权限允许 Agent 自动交付当前工程的改动。发现新增的地图风险时，改动保留为草稿。写回前的备份保存在交付记录的 `before` 目录。
+每条路线可串联 1–16 个事件。选项用 `choices` 数组，从 0 编号。`switchesOn` 列出应开启的开关，`expectedVariables` 按变量编号给出预期值。可在「原始数据」核对进程、位置、事件页和收益。
 
-## 试玩与资料
+## 战斗与经济
 
-MV 用户先保存工程，Steam 版先启动 Steam。自动定位失败时，将 `RMA_MV_HOME` 设为包含 `RPGMV.exe` 的目录。XP 和 VX Ace 见[编辑器与 F12 试玩](docs/rgss.md)。
+![战斗试验与商店测算](docs/battle.png)
 
-`trace_quest` 根据指定状态推演路线。`live_quest` 读取 MV 试玩副本的实际事件、变量、奖励和停止位置。自定义战斗菜单可能需要手动输入。
+模拟器读取 MV/MZ 职业曲线、装备参数、技能伤害公式和敌人的无条件行动，按行动顺序、命中、暴击、伤害浮动、MP 消耗和重复次数逐回合结算。当前为一对一模型，双方共用命中与暴击参数，单场上限 60 回合。状态、属性相性和插件战斗规则需在编辑器中复测。
 
-「引擎资料库」提供 22 个制作主题。选择主题可查看步骤、对应版本的手册和实例教程。[制作参考与检查方法](docs/design.md)
+每批 10–3000 场。结果含胜负和超时场次、胜率与 Wilson 95% 区间、回合中位数、90 分位数、剩余 HP 和净收益。场均净收益等于胜率乘以敌人金币奖励，再减去场均支出。购入场次按资金缺口和平均净收益估算。
 
-## 模型与数据
+## Python 与命令行
 
-对话支持 Chat Completions、OpenAI Responses、Anthropic Messages 和 Google Gemini。本地兼容服务默认地址为 `http://127.0.0.1:11434/v1/chat/completions`。视觉、图像生成、转写、语音和向量服务使用独立配置。图片与音频转换需要 FFmpeg，可设置 `TSUKURU_FFMPEG` 指向程序。
-
-本地账户加密工作区、模型配置和交付记录。外部工程、导出文件和试玩副本保存在工作区外。调用模型时，选定的接口会收到请求和相关工程上下文。[账户与恢复码](rma/本地账户.md) · [模型接口](rma/lib/providers.mjs)
-
-## 从源码启动
-
-Windows x64，Python 3.11 或更高版本。依赖文件包含引擎使用的 Node.js 24 运行时。
-
-~~~powershell
-git clone https://github.com/minsaiwaka/tsukuru.git
-cd tsukuru
+```powershell
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe .\rma\server.py --demo
-~~~
+.\.venv\Scripts\python.exe -X utf8 rma\server.py --demo
+```
 
-把 `--demo` 换成工程目录或入口文件即可打开自己的工程。按 **Ctrl+C** 停止服务。
+```powershell
+$py = ".\.venv\Scripts\python.exe"
+& $py rma/server.py --demo --audit
+& $py rma/server.py --demo --events 1
+& $py rma/server.py --demo --explore 1 1
+& $py rma/server.py --demo --layout 1
+& $py rma/server.py --demo --alternatives 1 1
+& $py rma/server.py --demo --experience 1
+& $py rma/server.py --demo --battle 1 1 --level 5 --trials 500 --seed 42 --price 400
+& $py rma/server.py "D:\Games\MyProject" --refs switch 12
+& $py rma/server.py "D:\Games\MyProject" --mcp
+```
 
-### 命令行与 MCP
+用工程目录或项目文件替换 `--demo`。`--mcp` 通过标准输入输出提供工具，修改保留在进程内。`--no-open` 启动本机 HTTP 接口。桌面程序使用 PySide6，界面为简体中文，助手可用中文、英语、日语和韩语回复。
 
-下列命令依次执行体检、查找、事件检查、图层检查、路线推演、引用追踪、成长比较、制作计划和 MCP 服务。MCP 客户端使用标准输入输出，工作目录指向仓库根目录。
-
-~~~powershell
-$python = ".\.venv\Scripts\python.exe"
-$game = "D:\Games\MyProject\Game.rpgproject"
-& $python rma/server.py $game --audit
-& $python rma/server.py $game --search "车站"
-& $python rma/server.py $game --events 1
-& $python rma/server.py $game --layers 1
-& $python rma/server.py $game --route 1 2
-& $python rma/server.py $game --refs switch 12
-& $python rma/server.py $game --growth 1
-& $python rma/server.py $game --plan
-& $python rma/server.py $game --mcp
-~~~
-
-### 常见问题
-
-| 情况 | 操作 |
-| --- | --- |
-| 模型可以聊天，无法调用工具 | 关闭纯对话模式，确认接口与模型支持工具调用。 |
-| 编辑器刚保存过工程 | 等待同步。出现冲突时在新会话载入工程，核对旧草稿。 |
-| 忘记密码 | 退出 Tsukuru，运行 `%LOCALAPPDATA%\Tsukuru\config\reset.cmd`，输入账户 ID 和恢复码。 |
-| 想添加工具 | 参考[对白检索插件](rma/extensions/dialogue)和[事件技能](rma/skills/rm-events/SKILL.md)。仅启用可信插件。 |
-
-**快捷键**　Ctrl+K 搜索 · Ctrl+N 新任务 · Ctrl+O 打开工程 · Ctrl+J 工程面板 · Ctrl+B 侧栏 · Ctrl+, 模型设置
-
-[构建与测试](docs/windows.md) · [第三方声明](rma/THIRD_PARTY_NOTICES.md)
+[Windows 构建与测试](docs/windows.md)　·　[本地账户](rma/本地账户.md)　·　[模型与接口](rma/多模态与平台.md)　·　[测试记录](docs/validation.md)　·　[第三方许可](rma/THIRD_PARTY_NOTICES.md)
