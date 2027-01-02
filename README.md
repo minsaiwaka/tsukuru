@@ -110,4 +110,4 @@ XP and VX Ace project creation and F12 tests require the corresponding Windows e
 
 Found a bug? [Open an issue](https://github.com/minsaiwaka/Tsukuru/issues) with your RPG Maker version, the steps you took and what happened. For questions, feature ideas or a look at the game you're making, head to [Discussions](https://github.com/minsaiwaka/Tsukuru/discussions).
 
-If Tsukuru saved you some time, a **Star** is always appreciated.
+If Tsukuru saved you some time, a **Star⭐** is always appreciated.
